@@ -96,8 +96,14 @@ internal fun ProfileSectionCard(
 @Composable
 internal fun ProfileStatisticsSectionCard(
     stats: com.example.util.HikingStatisticsSummary,
-    locale: Locale
+    locale: Locale,
+    onExploreTrails: () -> Unit = {}
 ) {
+    // UX batch 1: a new user sees an invitation, not a card of zeros; the stats appear after the first walk
+    if (stats.totalKmWalked <= 0.0 && stats.hikingDaysCount == 0 && stats.completedTrails.isEmpty()) {
+        ProfileFirstTripCard(onExploreTrails = onExploreTrails)
+        return
+    }
     ProfileSectionCard(title = stringResource(R.string.profile_section_my_statistics)) {
         Column(
             modifier = Modifier
@@ -723,3 +729,34 @@ internal fun ProfileAboutSectionCard(
 
 
 
+
+/** Shown on Profil until the first recorded walk (UX batch 1). */
+@Composable
+internal fun ProfileFirstTripCard(onExploreTrails: () -> Unit) {
+    androidx.compose.material3.Card(
+        shape = com.example.ui.theme.CardShape,
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)),
+        modifier = Modifier.fillMaxWidth().testTag("profile_first_trip_card")
+    ) {
+        Column(modifier = Modifier.padding(Spacing.s4), verticalArrangement = Arrangement.spacedBy(Spacing.s2)) {
+            Text(
+                text = stringResource(R.string.profile_first_trip_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+                text = stringResource(R.string.profile_first_trip_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            androidx.compose.material3.Button(
+                onClick = onExploreTrails,
+                shape = com.example.ui.theme.TileShape,
+                modifier = Modifier.testTag("profile_first_trip_explore_button")
+            ) {
+                Text(stringResource(R.string.profile_first_trip_action))
+            }
+        }
+    }
+}

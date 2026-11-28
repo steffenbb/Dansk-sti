@@ -185,7 +185,8 @@ class FixRound3Part4UiRevampTest {
             description = "Historisk vandrerute gennem Jylland",
             region = "Jylland",
             parentRegion = "Jylland",
-            computedWalkingKm = 215.0
+            computedWalkingKm = 215.0,
+            isGeometryDownloaded = true
         )
         var bookmarkClicked = false
 

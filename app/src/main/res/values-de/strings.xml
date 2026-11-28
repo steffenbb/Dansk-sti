@@ -351,7 +351,6 @@
     <string name="ui_savedplansscreen_rediger_rute_178">Route bearbeiten</string>
     <string name="ui_savedplansscreen_optagelse_dag_179">Aufzeichnung · Tag %1$s</string>
     <string name="ui_savedplansscreen_km_m_t_m_180">%1$s km · +%2$s m · %3$sStd %4$sMin · %5$s</string>
-    <string name="ui_trailbrowserscreen_gem_dine_favoritruter_med_bo_182">Speichere deine Lieblingsrouten mit dem Lesezeichen-Symbol.</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_inden__183">Shelter &amp; Fri teltning im Umkreis von 10 km</string>
     <string name="ui_trailbrowserscreen_km_m_ca_184">%1$s km · +%2$s m · ca. %3$s %4$s</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_185">%1$s Shelter · %2$s Fri teltning</string>
@@ -1517,4 +1516,11 @@ Gesendet von Dansk Sti</string>
         <item quantity="one">Treppen: %1$d Stelle</item>
         <item quantity="other">Treppen: %1$d Stellen</item>
     </plurals>
+    <string name="length_estimate_prefix_fmt">ca. %1$s</string>
+    <string name="value_unknown_dash">—</string>
+    <string name="trail_detail_supply_after_download">Lade die Route, um Wasser, Übernachtungen und Höhenmeter unterwegs zu sehen</string>
+    <string name="offline_banner_text">Offline – gespeicherte Daten werden angezeigt</string>
+    <string name="profile_first_trip_title">Deine erste Tour wartet</string>
+    <string name="profile_first_trip_body">Sobald du mit Navigation gewandert bist, siehst du hier deine Kilometer, Wandertage und Höhenmeter.</string>
+    <string name="profile_first_trip_action">Route finden</string>
 </resources>

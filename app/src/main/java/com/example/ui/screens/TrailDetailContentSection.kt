@@ -83,6 +83,8 @@ internal fun TrailDetailDetailsSection(
     elevationGain: Int,
     elevationLoss: Int,
     estimatedDays: Int,
+    lengthIsEstimate: Boolean = false,
+    hasRouteData: Boolean = true,
     routeType: String,
     isSaved: Boolean,
     downloadedTrail: DownloadedTrailEntity?,
@@ -224,7 +226,16 @@ internal fun TrailDetailDetailsSection(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Box(modifier = Modifier.weight(1f)) {
-                            StatCardItem(label = stringResource(R.string.trail_detail_stat_length), value = "${String.format(appLocale, "%.1f", com.example.ui.theme.countUp(totalKm))} km")
+                            // UX batch 1: no "0,0 km" before download; the catalogue estimate is marked "ca."
+                            val kmText = String.format(appLocale, if (lengthIsEstimate) "%.0f" else "%.1f", com.example.ui.theme.countUp(totalKm))
+                            StatCardItem(
+                                label = stringResource(R.string.trail_detail_stat_length),
+                                value = when {
+                                    totalKm <= 0.0 -> stringResource(R.string.value_unknown_dash)
+                                    lengthIsEstimate -> stringResource(R.string.length_estimate_prefix_fmt, kmText) + " km"
+                                    else -> "$kmText km"
+                                }
+                            )
                         }
                         if (hasRealElevation) {
                             Box(modifier = Modifier.weight(1f)) {
@@ -232,7 +243,15 @@ internal fun TrailDetailDetailsSection(
                             }
                         }
                         Box(modifier = Modifier.weight(1f)) {
-                            StatCardItem(label = stringResource(R.string.trail_detail_stat_estimated_time), value = "$estimatedDays ${if (estimatedDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}")
+                            val daysText = "$estimatedDays ${if (estimatedDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}"
+                            StatCardItem(
+                                label = stringResource(R.string.trail_detail_stat_estimated_time),
+                                value = when {
+                                    totalKm <= 0.0 -> stringResource(R.string.value_unknown_dash)
+                                    lengthIsEstimate -> stringResource(R.string.length_estimate_prefix_fmt, daysText)
+                                    else -> daysText
+                                }
+                            )
                         }
                         Box(modifier = Modifier.weight(1f)) {
                             StatCardItem(label = stringResource(R.string.trail_detail_stat_type), value = routeType)
@@ -478,7 +497,15 @@ internal fun TrailDetailDetailsSection(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            if (isSyncingPois) {
+                            if (!hasRouteData && !isSyncingPois) {
+                                // UX batch 1: before the route is downloaded the gaps are unknown, not 0,0 km
+                                Text(
+                                    text = stringResource(R.string.trail_detail_supply_after_download),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.testTag("supply_gaps_after_download_text")
+                                )
+                            } else if (isSyncingPois) {
                                 Text(
                                     text = stringResource(R.string.ui_traildetailscreen_henter_data_202),
                                     style = MaterialTheme.typography.bodyMedium,

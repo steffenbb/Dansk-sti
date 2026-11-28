@@ -251,6 +251,8 @@ internal fun TrailBrowserListContent(
                     }
                 }
 
+                // UX batch 1: no empty "Gemte" section for a new user; it appears with the first save
+                if (savedTrails.isNotEmpty()) {
                 item(key = "section_saved_header", span = { GridItemSpan(maxLineSpan) }) {
                     Text(
                         text = stringResource(R.string.explore_section_saved),
@@ -262,11 +264,7 @@ internal fun TrailBrowserListContent(
                     )
                 }
 
-                if (savedTrails.isEmpty()) {
-                    item(key = "section_saved_empty", span = { GridItemSpan(maxLineSpan) }) {
-                        SavedTrailsEmptyCard()
-                    }
-                } else {
+                
                     gridItems(
                         items = savedTrails,
                         key = { "saved_${it.id}" }
@@ -497,6 +495,8 @@ internal fun TrailBrowserListContent(
                     }
                 }
 
+                // UX batch 1: no empty "Gemte" section for a new user; it appears with the first save
+                if (savedTrails.isNotEmpty()) {
                 item(key = "section_saved_header") {
                     Text(
                         text = stringResource(R.string.explore_section_saved),
@@ -508,11 +508,7 @@ internal fun TrailBrowserListContent(
                     )
                 }
 
-                if (savedTrails.isEmpty()) {
-                    item(key = "section_saved_empty") {
-                        SavedTrailsEmptyCard()
-                    }
-                } else {
+                
                     items(
                         items = savedTrails,
                         key = { "saved_${it.id}" }
@@ -618,14 +614,10 @@ private fun CreateLoopFromHereCard(onClick: () -> Unit) {
             .fillMaxWidth()
             .testTag("create_loop_from_here_card")
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(Spacing.s4),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
+        com.example.ui.components.AdaptiveActionRow(
+            modifier = Modifier.fillMaxWidth().padding(Spacing.s4),
+            content = {
+            Column {
                 Text(
                     text = stringResource(R.string.explore_create_loop_from_here),
                     style = MaterialTheme.typography.titleSmall,
@@ -638,7 +630,8 @@ private fun CreateLoopFromHereCard(onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                 )
             }
-            Spacer(modifier = Modifier.width(Spacing.s3))
+            },
+            action = {
             Button(
                 onClick = onClick,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
@@ -649,7 +642,8 @@ private fun CreateLoopFromHereCard(onClick: () -> Unit) {
             ) {
                 Text(stringResource(R.string.explore_create_loop_action))
             }
-        }
+            }
+        )
     }
 }
 
@@ -661,15 +655,10 @@ private fun NearYouPermissionCard(onRequestLocation: () -> Unit) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(Spacing.s4),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
+        com.example.ui.components.AdaptiveActionRow(
+            modifier = Modifier.fillMaxWidth().padding(Spacing.s4),
+            content = {
             Row(
-                modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
             ) {
@@ -685,7 +674,8 @@ private fun NearYouPermissionCard(onRequestLocation: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            Spacer(modifier = Modifier.width(Spacing.s3))
+            },
+            action = {
             Button(
                 onClick = onRequestLocation,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
@@ -696,34 +686,8 @@ private fun NearYouPermissionCard(onRequestLocation: () -> Unit) {
             ) {
                 Text(stringResource(R.string.explore_near_you_action))
             }
-        }
-    }
-}
-
-@Composable
-private fun SavedTrailsEmptyCard() {
-    Surface(
-        shape = CardShape,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.padding(Spacing.s4),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
-        ) {
-            Icon(
-                imageVector = Icons.Default.BookmarkBorder,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = stringResource(R.string.ui_trailbrowserscreen_gem_dine_favoritruter_med_bo_182),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+            }
+        )
     }
 }
 

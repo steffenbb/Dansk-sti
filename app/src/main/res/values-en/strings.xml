@@ -351,7 +351,6 @@
     <string name="ui_savedplansscreen_rediger_rute_178">Edit route</string>
     <string name="ui_savedplansscreen_optagelse_dag_179">Recording · Day %1$s</string>
     <string name="ui_savedplansscreen_km_m_t_m_180">%1$s km · +%2$s m · %3$sh %4$sm · %5$s</string>
-    <string name="ui_trailbrowserscreen_gem_dine_favoritruter_med_bo_182">Save your favorite trails with the bookmark icon.</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_inden__183">Shelters &amp; fri teltning within 10 km</string>
     <string name="ui_trailbrowserscreen_km_m_ca_184">%1$s km · +%2$s m · approx. %3$s %4$s</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_185">%1$s shelters · %2$s fri teltning</string>
@@ -1517,4 +1516,11 @@ Sent from Dansk Sti</string>
         <item quantity="one">Steps: %1$d place</item>
         <item quantity="other">Steps: %1$d places</item>
     </plurals>
+    <string name="length_estimate_prefix_fmt">approx. %1$s</string>
+    <string name="value_unknown_dash">—</string>
+    <string name="trail_detail_supply_after_download">Download the route to see water, overnight stops and elevation along the way</string>
+    <string name="offline_banner_text">Offline – showing saved data</string>
+    <string name="profile_first_trip_title">Your first hike is waiting</string>
+    <string name="profile_first_trip_body">Once you have walked with navigation, your kilometres, hiking days and elevation appear here.</string>
+    <string name="profile_first_trip_action">Find a trail</string>
 </resources>

@@ -423,7 +423,9 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
 
         trails.filter { trail ->
             val computedRegion = GeoUtils.computeDanishRegionForTrail(trail)
-            val computedKm = trail.computedWalkingKm
+            // Measured length, or the catalogue estimate before download (UX batch 1), so the length
+            // filters work before anything is downloaded
+            val computedKm = com.example.data.repository.CatalogueLengths.effectiveKm(trail, getApplication())
 
             val matchesQuery = query.isBlank() ||
                 trail.name.contains(query, ignoreCase = true) ||

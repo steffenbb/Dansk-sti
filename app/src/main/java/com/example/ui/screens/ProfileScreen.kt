@@ -103,6 +103,7 @@ import com.example.util.HikingStatisticsCalculator
 fun ProfileScreen(
     onOpenCredits: () -> Unit,
     onOpenOfflineMaps: () -> Unit = {},
+    onExploreTrails: () -> Unit = {},
     offlineViewModel: OfflineViewModel = viewModel(),
     modifier: Modifier = Modifier
 ) {
@@ -225,7 +226,8 @@ fun ProfileScreen(
         item {
             ProfileStatisticsSectionCard(
                 stats = hikingStats,
-                locale = appLocale
+                locale = appLocale,
+                onExploreTrails = onExploreTrails
             )
         }
 

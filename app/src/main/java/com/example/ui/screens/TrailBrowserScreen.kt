@@ -83,7 +83,6 @@ import com.example.data.model.GeoPointDto
 import com.example.ui.components.EmptyStateView
 import com.example.ui.components.ErrorStateView
 import com.example.ui.components.MarkedRouteDetailSheet
-import com.example.ui.components.OfflineStatusPill
 import com.example.ui.components.SkeletonLoadingList
 import com.example.ui.theme.DanskStiTheme
 import com.example.ui.theme.SheetTopShape
@@ -279,9 +278,6 @@ fun TrailBrowserScreen(
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
-                if (!isDeviceOnline && !isMapView) {
-                    OfflineStatusPill()
-                }
             }
 
             Surface(
@@ -353,6 +349,7 @@ fun TrailBrowserScreen(
                 }
             }
         }
+        com.example.ui.components.OfflineBanner(visible = !isDeviceOnline && !isMapView)
 
         // Search field at top (trails and places)
         Box(

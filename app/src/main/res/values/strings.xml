@@ -374,7 +374,6 @@
     <string name="ui_savedplansscreen_rediger_rute_178">Rediger rute</string>
     <string name="ui_savedplansscreen_optagelse_dag_179">Optagelse · Dag %1$s</string>
     <string name="ui_savedplansscreen_km_m_t_m_180">%1$s km · +%2$s m · %3$st %4$sm · %5$s</string>
-    <string name="ui_trailbrowserscreen_gem_dine_favoritruter_med_bo_182">Gem dine favoritruter med bogmærke-ikonet.</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_inden__183">Shelters &amp; fri teltning inden for 10 km</string>
     <string name="ui_trailbrowserscreen_km_m_ca_184">%1$s km · +%2$s m · ca. %3$s %4$s</string>
     <string name="ui_trailbrowserscreen_shelters_fri_teltning_185">%1$s shelters · %2$s fri teltning</string>
@@ -1539,4 +1538,11 @@
         <item quantity="one">Trapper: %1$d sted</item>
         <item quantity="other">Trapper: %1$d steder</item>
     </plurals>
+    <string name="length_estimate_prefix_fmt">ca. %1$s</string>
+    <string name="value_unknown_dash">—</string>
+    <string name="trail_detail_supply_after_download">Hent ruten for at se vand, overnatning og højdemeter undervejs</string>
+    <string name="offline_banner_text">Offline – viser gemte data</string>
+    <string name="profile_first_trip_title">Din første tur venter</string>
+    <string name="profile_first_trip_body">Når du har gået med navigation, kan du se dine kilometer, vandredage og højdemeter her.</string>
+    <string name="profile_first_trip_action">Find en rute</string>
 </resources>

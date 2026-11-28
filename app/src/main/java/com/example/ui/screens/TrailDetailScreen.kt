@@ -172,14 +172,21 @@ fun TrailDetailScreen(
     val settingsRepo = remember(context) { com.example.DanskStiApp.getSettingsRepository(context) }
     val settings by settingsRepo.settingsFlow.collectAsState(initial = remember(settingsRepo) { settingsRepo.currentSettingsSnapshot() })
     val t = trail!!
-    val totalKm = t.computedWalkingKm
+    // Measured length, or the bundled catalogue estimate ("ca.") before download (UX batch 1)
+    val trailLength = remember(t) { com.example.data.repository.CatalogueLengths.lengthFor(t, context) }
+    val totalKm = trailLength.km
     val estimatedDays = GeoUtils.estimateDays(totalKm, settings.dailyTargetKm)
     val isCircuit = remember(points) {
         if (points.isEmpty()) false else {
             GeoUtils.distanceMeters(points.first().lat, points.first().lng, points.last().lat, points.last().lng) < 800.0
         }
     }
-    val routeType = if (isCircuit) stringResource(R.string.trail_route_type_circuit) else stringResource(R.string.trail_route_type_point_to_point)
+    // Circuit vs A-to-B is only known from the route itself
+    val routeType = when {
+        points.isEmpty() -> stringResource(R.string.value_unknown_dash)
+        isCircuit -> stringResource(R.string.trail_route_type_circuit)
+        else -> stringResource(R.string.trail_route_type_point_to_point)
+    }
     val windowSizeClass = DanskStiTheme.windowSizeClass
 
     val effectiveOsmTags = remember(osmRelationTags, trailGeometry) {
@@ -573,6 +580,8 @@ fun TrailDetailScreen(
                 elevationLoss = elevationLoss,
                 estimatedDays = estimatedDays,
                 routeType = routeType,
+                lengthIsEstimate = trailLength.isEstimate,
+                hasRouteData = points.isNotEmpty(),
                 isSaved = isSaved,
                 downloadedTrail = downloadedTrail,
                 surfaceMix = surfaceMix,

@@ -465,6 +465,14 @@ fun DanskStiAppRoot(
                     },
                     onOpenOfflineMaps = {
                         navController.navigate(Screen.Offline.route)
+                    },
+                    onExploreTrails = {
+                        // Same as tapping the Udforsk tab
+                        navController.navigate(Screen.Explore.route) {
+                            popUpTo(Screen.Explore.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }

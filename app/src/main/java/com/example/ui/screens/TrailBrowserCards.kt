@@ -123,7 +123,9 @@ fun TrailCard(
         val settings by settingsRepo.settingsFlow.collectAsState(initial = remember(settingsRepo) { settingsRepo.currentSettingsSnapshot() })
         settings.dailyTargetKm
     }
-    val totalKm = trail.computedWalkingKm
+    // Measured length, or the bundled catalogue estimate ("ca.") before download (UX batch 1)
+    val trailLength = remember(trail) { com.example.data.repository.CatalogueLengths.lengthFor(trail, context) }
+    val totalKm = trailLength.km
     val estimatedDays = GeoUtils.estimateDays(totalKm, effectiveDailyTargetKm)
     val computedRegion = remember(trail) { GeoUtils.computeDanishRegionForTrail(trail) }
     val displayRegion = computedRegion.ifEmpty { stringResource(R.string.explore_region_after_download) }
@@ -147,11 +149,12 @@ fun TrailCard(
         }
     }
 
-    val kmFormatted = if (totalKm >= 100.0) {
+    val kmNumber = if (totalKm >= 100.0 || trailLength.isEstimate) {
         String.format(appLocale, "%.0f", totalKm)
     } else {
         formatDanishKm(totalKm, decimals = 1, locale = appLocale)
     }
+    val kmFormatted = if (trailLength.isEstimate) stringResource(R.string.length_estimate_prefix_fmt, kmNumber) else kmNumber
     val ascentFormatted = computedAscent?.let { formatDanishElevationMeters(it, appLocale) }
 
     val photoRepo = remember(context) { com.example.data.repository.TrailPhotoRepository(context) }

@@ -82,7 +82,6 @@ import com.example.DanskStiApp
 import com.example.R
 import com.example.data.model.TripPlanEntity
 import com.example.ui.components.EmptyStateView
-import com.example.ui.components.OfflineStatusPill
 import com.example.ui.theme.CardShape
 import com.example.ui.theme.Spacing
 import com.example.ui.theme.TabularLabelStyle
@@ -244,10 +243,8 @@ fun SavedPlansScreen(
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.weight(1f)
                 )
-                if (!isDeviceOnline) {
-                    OfflineStatusPill()
-                }
             }
+            com.example.ui.components.OfflineBanner(visible = !isDeviceOnline)
 
             // Segmented bar: Planer, Ruter, Punkter, Optagelser, Offline
             Row(
