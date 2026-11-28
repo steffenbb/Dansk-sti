@@ -3,7 +3,7 @@ package com.example.ui.screens.planner
 import androidx.compose.runtime.getValue
 import com.example.ui.theme.appearOnce
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +60,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.example.R
 import com.example.ui.theme.DanskStiTheme
@@ -577,7 +576,7 @@ fun TalkBackRouteSemanticsOverlay(
 
 /**
  * First-run coach marks in the planner (3 tips: tap to add, drag a point, drag the middle of a leg),
- * stored as seen in DataStore.
+ * one tip at a time in a card above the planner sheet (UX batch 2), stored as seen in DataStore.
  */
 @Composable
 fun PlannerCoachMarksOverlay(
@@ -596,131 +595,83 @@ fun PlannerCoachMarksOverlay(
     val stepIndex = uiState.coachMarkStep.coerceIn(0, tips.lastIndex)
     val coachIntroCd = stringResource(R.string.planner_coach_intro_cd)
 
-    Box(
+    Card(
+        shape = com.example.ui.theme.CardShape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 2.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
             .appearOnce()
-            .testTag("planner_coach_marks"),
-        contentAlignment = Alignment.TopCenter
+            .semantics { contentDescription = coachIntroCd }
+            .testTag("planner_coach_marks")
     ) {
-        Card(
-            shape = com.example.ui.theme.TileShape,
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f)
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), com.example.ui.theme.TileShape)
-                .semantics { contentDescription = coachIntroCd }
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-                verticalArrangement = Arrangement.spacedBy(1.dp)
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.planner_coach_header_format, stepIndex + 1),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f).testTag("coach_marks_step_header")
+                )
+                // Progress dots
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    tips.indices.forEach { idx ->
+                        val dotColor by androidx.compose.animation.animateColorAsState(
+                            targetValue = if (idx <= stepIndex) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            animationSpec = com.example.ui.theme.Motion.micro(),
+                            label = "coach_dot"
+                        )
+                        Surface(shape = androidx.compose.foundation.shape.CircleShape, color = dotColor, modifier = Modifier.size(8.dp)) {}
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            androidx.compose.animation.AnimatedContent(
+                targetState = stepIndex,
+                transitionSpec = {
+                    (androidx.compose.animation.slideInHorizontally { it / 4 } + androidx.compose.animation.fadeIn()) togetherWith
+                        androidx.compose.animation.fadeOut()
+                },
+                label = "coach_tip"
+            ) { idx ->
+                val (title, subtitle) = tips[idx]
+                Column(modifier = Modifier.fillMaxWidth().testTag("coach_mark_tip_$idx")) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                androidx.compose.material3.TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("coach_marks_dismiss_button")
+                ) {
+                    Text(stringResource(R.string.planner_coach_skip))
+                }
+                Button(
+                    onClick = com.example.ui.components.hapticClick { onNextStep() },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("coach_marks_next_button")
                 ) {
                     Text(
-                        text = stringResource(R.string.planner_coach_header_format, stepIndex + 1),
-                        style = MaterialTheme.typography.labelSmall,
-                        lineHeight = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("coach_marks_step_header")
+                        text = if (stepIndex < tips.lastIndex) stringResource(R.string.planner_coach_next_tip) else stringResource(R.string.planner_coach_start_planning),
+                        fontWeight = FontWeight.Bold
                     )
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .size(20.dp)
-                            .testTag("coach_marks_close_icon")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.planner_coach_close_cd),
-                            modifier = Modifier.size(14.dp)
-                        )
-                    }
-                }
-
-                tips.forEachIndexed { idx, (title, subtitle) ->
-                    val isCurrent = idx == stepIndex
-                    val stepColor by androidx.compose.animation.animateColorAsState(
-                        targetValue = if (isCurrent) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
-                        },
-                        animationSpec = com.example.ui.theme.Motion.micro(),
-                        label = "coach_step_color"
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(4.dp),
-                        color = stepColor,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("coach_mark_tip_$idx")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
-                        ) {
-                            Text(
-                                text = "${idx + 1}. $title",
-                                style = MaterialTheme.typography.labelSmall,
-                                lineHeight = 11.sp,
-                                maxLines = 1,
-                                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            if (isCurrent) {
-                                Text(
-                                    text = subtitle,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    lineHeight = 10.sp,
-                                    maxLines = 1,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(26.dp)
-                            .testTag("coach_marks_dismiss_button")
-                    ) {
-                        Text(stringResource(R.string.planner_coach_understood), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
-                    }
-                    Button(
-                        onClick = onNextStep,
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(26.dp)
-                            .testTag("coach_marks_next_button")
-                    ) {
-                        Text(
-                            text = if (stepIndex < tips.lastIndex) stringResource(R.string.planner_coach_next_tip) else stringResource(R.string.planner_coach_start_planning),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
                 }
             }
         }

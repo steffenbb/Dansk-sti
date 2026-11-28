@@ -246,12 +246,19 @@ fun DanskStiAppRoot(
     var showFirstOpenGuide by remember(appSettings.hasSeenHowToGuide) {
         mutableStateOf(!appSettings.hasSeenHowToGuide)
     }
-    val dismissFirstOpenGuide: () -> Unit = {
-        if (showFirstOpenGuide) {
-            showFirstOpenGuide = false
-            coroutineScope.launch {
-                settingsRepository.setHasSeenHowToGuide(true)
+    // "Se guiden" on the welcome flow's last page opens the how-to guide once (UX batch 2)
+    var showGuideAfterWelcome by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val finishWelcome: (com.example.ui.screens.WelcomeChoices, Boolean) -> Unit = { choices, openGuide ->
+        showGuideAfterWelcome = openGuide
+        showFirstOpenGuide = false
+        coroutineScope.launch {
+            settingsRepository.setDailyTargetKm(choices.dailyTargetKm)
+            if (choices.overnight.isNotEmpty()) {
+                settingsRepository.setOverlayShelters(com.example.ui.screens.OvernightChoice.SHELTER in choices.overnight)
+                settingsRepository.setOverlayFriTeltning(com.example.ui.screens.OvernightChoice.TENT in choices.overnight)
+                settingsRepository.setOverlayAccommodation(com.example.ui.screens.OvernightChoice.INDOOR in choices.overnight)
             }
+            settingsRepository.setHasSeenHowToGuide(true)
         }
     }
     val navController = rememberNavController()
@@ -654,8 +661,20 @@ fun DanskStiAppRoot(
     }
 
     if (showFirstOpenGuide && pendingNavigationPlanId == null) {
+        val layers = appSettings.mapLayers
+        com.example.ui.screens.WelcomeFlowScreen(
+            initialDailyTargetKm = appSettings.dailyTargetKm,
+            initialOvernight = buildSet {
+                if (layers.showShelters) add(com.example.ui.screens.OvernightChoice.SHELTER)
+                if (layers.showFriTeltning) add(com.example.ui.screens.OvernightChoice.TENT)
+                if (layers.showAccommodation) add(com.example.ui.screens.OvernightChoice.INDOOR)
+            },
+            onFinish = finishWelcome,
+            modifier = Modifier.fillMaxSize()
+        )
+    } else if (showGuideAfterWelcome) {
         HowToGuideScreen(
-            onDismiss = dismissFirstOpenGuide,
+            onDismiss = { showGuideAfterWelcome = false },
             isFirstLaunchOnboarding = true,
             modifier = Modifier.fillMaxSize()
         )

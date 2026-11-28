@@ -706,6 +706,13 @@ fun RouteBuilderScreen(
                             }
                         )
 
+                        // First-run tips sit just above the sheet, clear of the search bar (UX batch 2)
+                        PlannerCoachMarksOverlay(
+                            uiState = uiState,
+                            onNextStep = { viewModel.nextCoachMarkStep() },
+                            onDismiss = { viewModel.dismissCoachMarks() }
+                        )
+
                         RouteBuilderFloatingToolbar(
                             uiState = uiState,
                             visibleWaypoints = visibleWaypoints,
@@ -718,11 +725,6 @@ fun RouteBuilderScreen(
                         }
                     }
 
-                    PlannerCoachMarksOverlay(
-                        uiState = uiState,
-                        onNextStep = { viewModel.nextCoachMarkStep() },
-                        onDismiss = { viewModel.dismissCoachMarks() }
-                    )
                 }
             }
 

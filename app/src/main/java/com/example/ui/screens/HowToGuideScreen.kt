@@ -177,7 +177,7 @@ fun HowToGuideScreen(
     }
     var expandedSections by remember(initialSection) {
         mutableStateOf(
-            if (initialSection != null) setOf(initialSection) else setOf(0, 1, 2, 3)
+            if (initialSection != null) setOf(initialSection) else emptySet()
         )
     }
     val listState = rememberLazyListState()
@@ -262,7 +262,7 @@ fun HowToGuideScreen(
                             selected = selectedCategoryIndex == 0,
                             onClick = com.example.ui.components.hapticClick { 
                                 selectedCategoryIndex = 0
-                                expandedSections = setOf(0, 1, 2, 3)
+                                expandedSections = emptySet()
                             },
                             label = { Text(stringResource(R.string.how_to_guide_filter_all)) },
                             modifier = Modifier

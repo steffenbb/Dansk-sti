@@ -373,6 +373,13 @@ internal fun TrailDetailDetailsSection(
                             .testTag("trail_offline_error_text")
                     )
                 }
+
+                com.example.ui.components.FirstTimeTip(
+                    tipId = com.example.ui.components.TipIds.TRAIL_PAGE_OFFLINE,
+                    text = stringResource(R.string.tip_trail_page_offline),
+                    visibleWhen = downloadedTrail == null && !isOfflineMapDownloading,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
             }
 
             // Tabs: Oversigt, Overnatning, Vand & mad, Vejr, Transport

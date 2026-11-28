@@ -80,7 +80,7 @@ class AuditAndImprovementsTest {
     }
 
     @Test
-    fun test1_howToGuideOpensOnFirstOpen_persistsDismissal_andReopensFromProfileAndPlanner() {
+    fun test1_welcomeOpensTheGuide_persistsDismissal_andReopensFromProfileAndPlanner() {
         runBlocking {
             settingsRepository.setHasSeenHowToGuide(false)
         }
@@ -92,7 +92,12 @@ class AuditAndImprovementsTest {
         }
         composeTestRule.waitForIdle()
 
-        // 1. On first open, HowToGuideScreen is automatically displayed
+        // 1. On first open, the welcome flow is shown (UX batch 2); its last page opens the guide
+        composeTestRule.onNodeWithTag("welcome_flow").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("welcome_next").performClick()
+        composeTestRule.onNodeWithTag("welcome_next").performClick()
+        composeTestRule.onNodeWithTag("welcome_open_guide").performClick()
+        composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("how_to_guide_screen").assertIsDisplayed()
         composeTestRule.onNodeWithTag("how_to_chip_all").assertIsDisplayed()
         composeTestRule.onNodeWithTag("how_to_chip_1").performClick()

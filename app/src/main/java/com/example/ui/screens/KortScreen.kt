@@ -341,6 +341,13 @@ fun KortScreen(
                     }
                 }
 
+                com.example.ui.components.FirstTimeTip(
+                    tipId = com.example.ui.components.TipIds.KORT_LAYERS,
+                    text = stringResource(R.string.tip_kort_layers),
+                    visibleWhen = searchQuery.isBlank() && !isMeasuringDistance,
+                    modifier = Modifier.padding(top = Spacing.s2)
+                )
+
                 // Grouped search dropdown: Mine ruter og vandreruter; Shelters og fri teltning; Steder
                 if (searchQuery.trim().length >= 2 && !groupedSearchResults.isEmpty) {
                     Spacer(modifier = Modifier.height(Spacing.s2))

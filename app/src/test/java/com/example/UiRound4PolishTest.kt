@@ -85,10 +85,14 @@ class UiRound4PolishTest {
             composeTestRule.onAllNodesWithTag("planner_coach_marks").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // First run: coach marks card is displayed with 3 tips
+        // First run: coach marks card shows the 3 tips one at a time (UX batch 2)
         composeTestRule.onNodeWithTag("planner_coach_marks").assertIsDisplayed()
         composeTestRule.onNodeWithText("Tryk på kortet for at tilføje et punkt", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithTag("coach_marks_next_button").performClick()
+        composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText("Træk i et punkt for at flytte det", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithTag("coach_marks_next_button").performClick()
+        composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText("Træk i midten af en strækning", substring = true).assertIsDisplayed()
 
         // Dismiss coach marks

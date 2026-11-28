@@ -187,6 +187,8 @@ data class AppSettings(
     val rainAlertEnabled: Boolean = true,
     val geofaBookingBackfillV28Done: Boolean = false,
     val lastAppliedCatalogueMetadataGeneratedAt: String = "",
+    /** Ids of contextual first-time tips the user has dismissed (UX batch 2). */
+    val seenTips: Set<String> = emptySet(),
     val mapLayers: MapLayersState = MapLayersState(
         mapDarkMode = mapDarkMode,
         mapFollowsApp = mapFollowsApp,
@@ -327,6 +329,8 @@ class SettingsRepository(context: Context) {
         val KEY_RAIN_ALERT_ENABLED = booleanPreferencesKey("rain_alert_enabled")
         val KEY_GEOFA_BOOKING_BACKFILL_V28_DONE = booleanPreferencesKey("geofa_booking_backfill_v28_done")
         val KEY_LAST_APPLIED_CATALOGUE_METADATA_AT = stringPreferencesKey("last_applied_catalogue_metadata_at")
+        /** Comma-separated tip ids, so the SharedPreferences mirror handles it like any string. */
+        val KEY_SEEN_TIPS = stringPreferencesKey("seen_tips")
 
         // Appearance & Map Layers Keys
         val KEY_BASE_MAP = stringPreferencesKey("base_map_type")
@@ -360,7 +364,8 @@ class SettingsRepository(context: Context) {
             KEY_BASE_MAP,
             KEY_MAP_DARK_MODE,
             KEY_MAP_THEME_OVERRIDE,
-            KEY_LAST_APPLIED_CATALOGUE_METADATA_AT
+            KEY_LAST_APPLIED_CATALOGUE_METADATA_AT,
+            KEY_SEEN_TIPS
         )
 
         private val BOOLEAN_KEYS = listOf(
@@ -596,6 +601,7 @@ class SettingsRepository(context: Context) {
             rainAlertEnabled = prefs[KEY_RAIN_ALERT_ENABLED] ?: true,
             geofaBookingBackfillV28Done = prefs[KEY_GEOFA_BOOKING_BACKFILL_V28_DONE] ?: false,
             lastAppliedCatalogueMetadataGeneratedAt = prefs[KEY_LAST_APPLIED_CATALOGUE_METADATA_AT] ?: "",
+            seenTips = parseSeenTips(prefs[KEY_SEEN_TIPS]),
             mapLayers = layers
         )
     }
@@ -762,6 +768,16 @@ class SettingsRepository(context: Context) {
         cachedHasSeenHowToGuide = seen
         updatePref(KEY_HAS_SEEN_HOW_TO_GUIDE, seen)
     }
+
+    /** Marks a contextual first-time tip as dismissed so it never shows again (UX batch 2). */
+    suspend fun markTipSeen(tipId: String) {
+        val current = parseSeenTips(memoryPrefsFlow.value[KEY_SEEN_TIPS])
+        if (tipId.isBlank() || tipId in current) return
+        updatePref(KEY_SEEN_TIPS, (current + tipId).sorted().joinToString(","))
+    }
+
+    private fun parseSeenTips(raw: String?): Set<String> =
+        raw.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
 
     suspend fun setOfflineDownloadsWifiOnly(wifiOnly: Boolean) {
         cachedOfflineDownloadsWifiOnly = wifiOnly
