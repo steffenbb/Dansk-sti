@@ -305,8 +305,6 @@ internal fun RouteBuilderViewModel.updateRouteStats(transform: ((RouteBuilderSta
         brouterStorageManager.areAllDenmarkSegmentsDownloaded()
     }
 
-    val engineLabel = if (isOffline) "Offline rute" else "Online rute"
-
     val refWp = wps.lastOrNull { !it.isHelper } ?: wps.firstOrNull()
     if (refWp != null) {
         sunsetTimeStr = com.example.util.SunCalculator.calculateSunset(
@@ -391,7 +389,6 @@ internal fun RouteBuilderViewModel.updateRouteStats(transform: ((RouteBuilderSta
             plannedStages = syncStages,
             daySummaries = syncDaySummaries,
             isOfflineRoute = isOffline,
-            routeEngineModeLabel = engineLabel,
             isBuiltinFallbackInUse = BRouterOnlineEngine.isBuiltinFallbackInUse()
         )
         updatedForSig = next

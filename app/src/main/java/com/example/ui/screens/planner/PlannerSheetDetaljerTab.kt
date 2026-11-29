@@ -1,5 +1,6 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.material.icons.rounded.Terrain
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.NightShelter
@@ -95,6 +96,15 @@ internal fun PlannerDetaljerTabContent(
         uiState.daySummaries.dropLast(1).map { it.endKm }
     }
 
+    // Polish P1: the elevation chart only once there is a route to draw
+    if (visibleWaypoints.size < 2) {
+        PlannerEmptyState(
+            icon = androidx.compose.material.icons.Icons.Rounded.Terrain,
+            title = stringResource(R.string.planner_elevation_empty_title),
+            body = stringResource(R.string.planner_add_two_points_hint),
+            testTag = "planner_elevation_empty_state"
+        )
+    } else {
     Text(
         text = stringResource(R.string.planner_elevation_chart_title),
         style = MaterialTheme.typography.titleSmall,
@@ -114,6 +124,7 @@ internal fun PlannerDetaljerTabContent(
         },
         modifier = Modifier.testTag("planner_elevation_chart")
     )
+    }
 
     // Round 21 D1: Packing list card for a saved plan in the Detaljer tab
     if (onOpenPackingList != null) {
@@ -742,36 +753,6 @@ internal fun PlannerSaveAndStartRow(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.planner_btn_start), fontWeight = FontWeight.Bold)
             }
-        }
-    }
-}
-
-@Composable
-fun SheetHeightChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    testTag: String
-) {
-    Surface(
-        shape = com.example.ui.theme.PillShape,
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-        modifier = Modifier
-            .heightIn(min = 32.dp)
-            .clip(com.example.ui.theme.PillShape)
-            .clickable(onClick = onClick)
-            .testTag(testTag)
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

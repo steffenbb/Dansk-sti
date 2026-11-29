@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.rounded.CloudOff
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.HelpOutline
-import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Loop
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.MyLocation
@@ -80,7 +80,6 @@ internal fun RouteBuilderTopAppBar(
     onOpenRenameDialog: () -> Unit,
     onBack: () -> Unit,
     onOpenTripSettings: () -> Unit,
-    onOpenLayersSheet: () -> Unit,
     onLaunchGpxImport: () -> Unit,
     onStartFromMyLocation: () -> Unit = {},
     onCloseRouteLoop: () -> Unit,
@@ -192,17 +191,7 @@ internal fun RouteBuilderTopAppBar(
                 )
             }
 
-            IconButton(
-                onClick = onOpenLayersSheet,
-                modifier = Modifier.testTag("btn_toggle_access_layer")
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Layers,
-                    contentDescription = stringResource(R.string.ui_danskstimap_kortlag_29),
-                    tint = if (uiState.isAccessLayerVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-                )
-            }
-
+            // Polish P1: layers are opened from the map's own layers button only
             Box {
                 IconButton(
                     onClick = { onSetShowPlannerMenu(true) },
@@ -717,18 +706,21 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
 
         if (uiState.trailGeometryDownloadFailed) {
             Surface(
-                shape = com.example.ui.theme.TileShape, color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.5.dp, danskStiColors.danger), shadowElevation = 6.dp,
+                // Polish P1: the shared error tone instead of a hard red outline
+                shape = com.example.ui.theme.TileShape, color = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer, shadowElevation = 6.dp,
                 modifier = Modifier.fillMaxWidth().testTag("banner_trail_download_failed")
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                    modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    Icon(androidx.compose.material.icons.Icons.Rounded.CloudOff, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.ui_routebuilderscreen_ruten_kunne_ikke_hentes_107),
                         style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
-                        color = danskStiColors.danger, modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f)
                     )
                     Button(
                         onClick = { viewModel.retryDownloadTrailGeometry() },
@@ -754,14 +746,14 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
         }
         uiState.failedLegs.entries.forEach { (legKey, errorMsg) ->
             Surface(
-                shape = com.example.ui.theme.TileShape, color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.5.dp, danskStiColors.danger), shadowElevation = 6.dp,
+                shape = com.example.ui.theme.TileShape, color = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer, shadowElevation = 6.dp,
                 modifier = Modifier.fillMaxWidth().testTag("failed_leg_chip_$legKey")
             ) {
                 Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = errorMsg, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-                        color = danskStiColors.danger, modifier = Modifier.testTag("failed_leg_message_$legKey")
+                        modifier = Modifier.testTag("failed_leg_message_$legKey")
                     )
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Button(

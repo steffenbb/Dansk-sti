@@ -315,8 +315,14 @@ fun PlannerBottomSheet(
             } else {
                 // UX batch 4: no "0,0 km · Sti: ukendt" before there is a route; say what to do instead
                 Text(
+                    // Polish P1: following a trail, the hint is about the trail, not about tapping the map
                     text = stringResource(
-                        if (visibleWaypoints.isEmpty()) R.string.planner_empty_hint_first_point else R.string.planner_empty_hint_next_point
+                        when {
+                            uiState.mode == com.example.ui.viewmodel.PlannerMode.TRAIL && uiState.trailGeometryDownloadFailed -> R.string.planner_empty_hint_trail_failed
+                            uiState.mode == com.example.ui.viewmodel.PlannerMode.TRAIL -> R.string.planner_empty_hint_trail_loading
+                            visibleWaypoints.isEmpty() -> R.string.planner_empty_hint_first_point
+                            else -> R.string.planner_empty_hint_next_point
+                        }
                     ),
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -336,13 +342,15 @@ fun PlannerBottomSheet(
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Style batch S3: the shared status badge
-                    com.example.ui.components.StiBadge(
-                        text = uiState.routeEngineModeLabel,
-                        tone = com.example.ui.components.StiTone.TIP,
-                        icon = if (uiState.isOfflineRoute) Icons.Rounded.CloudOff else Icons.Rounded.CloudDone,
-                        modifier = Modifier.testTag("route_engine_mode_badge")
-                    )
+                    // Polish P1: the engine badge only once there is a route, worded from resources
+                    if (visibleWaypoints.size >= 2) {
+                        com.example.ui.components.StiBadge(
+                            text = stringResource(if (uiState.isOfflineRoute) R.string.planner_route_badge_offline else R.string.planner_route_badge_online),
+                            tone = if (uiState.isOfflineRoute) com.example.ui.components.StiTone.INFO else com.example.ui.components.StiTone.TIP,
+                            icon = if (uiState.isOfflineRoute) Icons.Rounded.CloudOff else Icons.Rounded.CloudDone,
+                            modifier = Modifier.testTag("route_engine_mode_badge")
+                        )
+                    }
 
                     if (uiState.loadingLegKeys.isNotEmpty()) {
                         Spacer(modifier = Modifier.width(8.dp))
@@ -365,24 +373,7 @@ fun PlannerBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        SheetHeightChip(
-                            label = stringResource(R.string.planner_sheet_chip_map),
-                            selected = uiState.sheetHeightState == SheetHeightState.PEEK,
-                            onClick = { onSetSheetHeightState(SheetHeightState.PEEK) },
-                            testTag = "btn_sheet_peek"
-                        )
-                        SheetHeightChip(
-                            label = stringResource(R.string.planner_sheet_chip_days),
-                            selected = uiState.sheetHeightState == SheetHeightState.HALF,
-                            onClick = { onSetSheetHeightState(SheetHeightState.HALF) },
-                            testTag = "btn_sheet_half"
-                        )
-                        SheetHeightChip(
-                            label = stringResource(R.string.planner_sheet_chip_details),
-                            selected = uiState.sheetHeightState == SheetHeightState.FULL,
-                            onClick = { onSetSheetHeightState(SheetHeightState.FULL) },
-                            testTag = "btn_sheet_full"
-                        )
+                        // Polish P1: the Rute/Dage/Detaljer height chips are gone – they looked like the tabs below
                         IconButton(
                             onClick = {
                                 val nextState = when (uiState.sheetHeightState) {
@@ -393,7 +384,7 @@ fun PlannerBottomSheet(
                                 onSetSheetHeightState(nextState)
                             },
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .testTag("btn_toggle_sheet")
                         ) {
                             Icon(

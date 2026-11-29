@@ -133,9 +133,6 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Route entlang von Wegen wird berechnet…</string>
-    <string name="planner_sheet_chip_map">Route</string>
-    <string name="planner_sheet_chip_days">Tage</string>
-    <string name="planner_sheet_chip_details">Details</string>
     <string name="planner_sheet_toggle_cd">Höhe des Routenblatts umschalten</string>
     <string name="planner_suggesting_overnights">Übernachtungen werden gesucht…</string>
     <string name="planner_suggest_overnights">Übernachtung vorschlagen</string>
@@ -350,7 +347,6 @@
     <string name="ui_traildetailscreen_g_tilbage_188">Zurück</string>
     <string name="ui_traildetailscreen_henter_live_rutedata_fra_ope_189">Live-Routendaten werden von OpenStreetMap geladen…</string>
     <string name="ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190">Live-Routendaten konnten nicht geladen werden</string>
-    <string name="ui_traildetailscreen_tjek_internetforbindelsen_fo_191">Prüfe deine Internetverbindung, um die Route von OpenStreetMap zu laden.</string>
     <string name="ui_traildetailscreen_fuldsk_rmskort_194">Vollbildkarte</string>
     <string name="ui_traildetailscreen_fuldsk_rm_195">Vollbild</string>
     <string name="ui_traildetailscreen_live_osm_196">OpenStreetMap • %1$s %2$s</string>
@@ -775,7 +771,6 @@ Gesendet von Dansk Sti</string>
     <string name="profile_watch_turn_cues">Abbiegehinweise auf Uhr (Benachrichtigung)</string>
     <string name="setting_language">Sprache</string>
     <string name="trail_card_stats_no_ascent_fmt">%1$s km · ca. %2$s %3$s</string>
-    <string name="trail_detail_ascent_after_download">Anstieg nach Download bekannt</string>
     <string name="trail_detail_data_date_fmt">• Daten: %1$s</string>
     <string name="trail_route_type_circuit">Rundtour</string>
     <string name="trail_route_type_point_to_point">Streckenwanderung</string>
@@ -1585,4 +1580,19 @@ Gesendet von Dansk Sti</string>
     <string name="credit_figtree_subtitle">Die Schrift der App</string>
     <string name="credit_figtree_license">SIL Open Font License 1.1 © The Figtree Project Authors</string>
     <string name="credit_figtree_desc">Figtree von Erik Kennedy. Die Schrift ist in der App enthalten und funktioniert daher auch offline.</string>
+    <string name="trail_route_error_banner_hint">Die Route wird von OpenStreetMap geladen, sobald du online bist.</string>
+    <string name="trail_detail_not_found">Die Route wurde nicht gefunden.</string>
+    <string name="trail_route_pending_title">Mehr zur Route nach dem Herunterladen</string>
+    <string name="trail_route_pending_body">Lade die Route herunter, um Untergrund, Sicherheit und Zugang, Sehenswertes unterwegs sowie Wasser und Übernachtung zu sehen.</string>
+    <string name="trail_route_pending_fetch">Route laden</string>
+    <string name="trail_route_pending_fetching">Route wird geladen …</string>
+    <string name="trail_route_pending_fetch_short">Laden</string>
+    <string name="trail_transport_after_download">Lade die Route, um Bahnhöfe und Haltestellen in der Nähe zu sehen</string>
+    <string name="planner_route_badge_offline">Offline-Route</string>
+    <string name="planner_route_badge_online">Online-Route</string>
+    <string name="planner_empty_hint_trail_loading">Der Weg wird geladen … Er erscheint auf der Karte, sobald er bereit ist.</string>
+    <string name="planner_empty_hint_trail_failed">Der Weg konnte nicht geladen werden. Versuche es erneut, wenn du online bist.</string>
+    <string name="planner_days_empty_title">Hier erscheint dein Tagesplan</string>
+    <string name="planner_route_empty_title">Hier erscheinen deine Punkte</string>
+    <string name="planner_elevation_empty_title">Hier erscheint das Höhenprofil</string>
 </resources>

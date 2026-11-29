@@ -146,7 +146,6 @@ class UxBatch4Test {
 
     @Test
     fun sheetNames_andNoZeroSummaryOnAnEmptyRoute() {
-        assertEquals("Rute", app.getString(R.string.planner_sheet_chip_map))
         val sheet = ui.resolve("screens/planner/PlannerBottomSheet.kt").readText()
         assertTrue(sheet.contains("if (visibleWaypoints.size >= 2) {") && sheet.contains("planner_empty_hint"))
         assertTrue(app.getString(R.string.planner_empty_hint_first_point).startsWith("Tryk på kortet"))

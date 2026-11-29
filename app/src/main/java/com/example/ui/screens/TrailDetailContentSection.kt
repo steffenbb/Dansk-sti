@@ -131,6 +131,7 @@ internal fun TrailDetailDetailsSection(
     val safetyAccessItems by viewModel.safetyAccessItems.collectAsState()
     val tideInfo by viewModel.tideInfo.collectAsState()
     val restrictedAreaDataMissing by viewModel.restrictedAreaDataMissing.collectAsState()
+    val isFetchingRoute by viewModel.isFetchingLiveRoute.collectAsState()
     var showAllTransportStops by androidx.compose.runtime.remember(trailId) {
         androidx.compose.runtime.mutableStateOf(false)
     }
@@ -173,17 +174,19 @@ internal fun TrailDetailDetailsSection(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Polish P1: an unknown region is left out instead of "Region beregnes ved download"
                         val computedReg = GeoUtils.computeDanishRegionForTrail(t)
-                        val regionLabel = computedReg.ifEmpty { stringResource(R.string.explore_region_after_download) }
-                        Text(
-                            text = regionLabel,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("trail_detail_region")
-                        )
+                        if (computedReg.isNotEmpty()) {
+                            Text(
+                                text = computedReg,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag("trail_detail_region")
+                            )
+                        }
                         val formattedOsmDate = GeoUtils.formatOsmTimestampMonthYear(t.osmTimestamp, appLocale)
                         if (formattedOsmDate != null) {
-                            Spacer(modifier = Modifier.width(8.dp))
+                            if (computedReg.isNotEmpty()) Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stringResource(R.string.trail_detail_data_date_fmt, formattedOsmDate),
                                 style = MaterialTheme.typography.labelMedium,
@@ -247,17 +250,12 @@ internal fun TrailDetailDetailsSection(
                                 }
                             )
                         }
-                        Box(modifier = Modifier.weight(1f)) {
-                            StatCardItem(label = stringResource(R.string.trail_detail_stat_type), value = routeType)
+                        // Polish P1: circuit vs A-to-B is only shown once the route is known
+                        if (hasRouteData) {
+                            Box(modifier = Modifier.weight(1f)) {
+                                StatCardItem(label = stringResource(R.string.trail_detail_stat_type), value = routeType)
+                            }
                         }
-                    }
-                    if (!hasRealElevation) {
-                        Text(
-                            text = stringResource(R.string.trail_detail_ascent_after_download),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("trail_detail_ascent_after_download")
-                        )
                     }
                 }
             }
@@ -404,6 +402,10 @@ internal fun TrailDetailDetailsSection(
                                 )
                             }
 
+                            // Polish P1: one card instead of four "not available yet" sections before download
+                            if (!hasRouteData && !isSyncingPois) {
+                                TrailRouteNotLoadedCard(isFetching = isFetchingRoute, onFetchRoute = { viewModel.retryLoadRoute() })
+                            } else {
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_underlag_200),
                                 style = MaterialTheme.typography.titleLarge,
@@ -428,15 +430,7 @@ internal fun TrailDetailDetailsSection(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            if (!hasRouteData && !isSyncingPois) {
-                                // UX batch 1: before the route is downloaded the gaps are unknown, not 0,0 km
-                                Text(
-                                    text = stringResource(R.string.trail_detail_supply_after_download),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.testTag("supply_gaps_after_download_text")
-                                )
-                            } else if (isSyncingPois) {
+                            if (isSyncingPois) {
                                 Text(
                                     text = stringResource(R.string.ui_traildetailscreen_henter_data_202),
                                     style = MaterialTheme.typography.bodyMedium,
@@ -451,29 +445,22 @@ internal fun TrailDetailDetailsSection(
                                     modifier = Modifier.testTag("supply_gaps_summary_text")
                                 )
                             }
+                            }
                         }
                         }
                     }
                 }
 
                 1 -> {
-                    if (isSyncingPois && overnightSpots.isEmpty()) {
+                    val overnightState = trailTabListState(hasRouteData, isSyncingPois, overnightSpots.isEmpty())
+                    if (overnightState != TrailTabListState.CONTENT) {
                         item {
                             androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_henter_data_202),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                            }
-                        }
-                    } else if (overnightSpots.isEmpty()) {
-                        item {
-                            androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_ingen_overnatningssteder_reg_204),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
+                            TrailTabStateMessage(
+                                state = overnightState,
+                                emptyText = stringResource(R.string.ui_traildetailscreen_ingen_overnatningssteder_reg_204),
+                                pendingText = stringResource(R.string.trail_detail_supply_after_download),
+                                onFetchRoute = { viewModel.retryLoadRoute() }
                             )
                             }
                         }
@@ -484,28 +471,21 @@ internal fun TrailDetailDetailsSection(
                             }
                         }
                     }
-                    trailAccommodationItems(accommodations)
+                    // Polish P1: no "none registered" sections before the route is known
+                    if (hasRouteData || accommodations.isNotEmpty()) trailAccommodationItems(accommodations)
                 }
 
                 2 -> {
                     val combinedPois = (waterAndToilets + shops).sortedBy { it.kmOnRoute }
-                    if (isSyncingPois && combinedPois.isEmpty()) {
+                    val supplyState = trailTabListState(hasRouteData, isSyncingPois, combinedPois.isEmpty())
+                    if (supplyState != TrailTabListState.CONTENT) {
                         item {
                             androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_henter_data_202),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                            }
-                        }
-                    } else if (combinedPois.isEmpty()) {
-                        item {
-                            androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_ingen_vandposter_eller_butik_205),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
+                            TrailTabStateMessage(
+                                state = supplyState,
+                                emptyText = stringResource(R.string.ui_traildetailscreen_ingen_vandposter_eller_butik_205),
+                                pendingText = stringResource(R.string.trail_detail_supply_after_download),
+                                onFetchRoute = { viewModel.retryLoadRoute() }
                             )
                             }
                         }
@@ -516,7 +496,7 @@ internal fun TrailDetailDetailsSection(
                             }
                         }
                     }
-                    trailFoodAndLikelyWaterItems(foodPlaces, likelyWater, likelyWaterInLongestGap)
+                    if (hasRouteData || foodPlaces.isNotEmpty() || likelyWater.isNotEmpty()) trailFoodAndLikelyWaterItems(foodPlaces, likelyWater, likelyWaterInLongestGap)
                 }
 
                 3 -> {
@@ -553,7 +533,7 @@ internal fun TrailDetailDetailsSection(
                 }
 
                 4 -> {
-                    item {
+                    if (hasRouteData) item {
                         androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
                         TrailStartEndTransportCard(
                             startPoint = points.firstOrNull(),
@@ -564,13 +544,15 @@ internal fun TrailDetailDetailsSection(
                         )
                         }
                     }
-                    if (transports.isEmpty()) {
+                    val transportState = trailTabListState(hasRouteData, isSyncingPois, transports.isEmpty())
+                    if (transportState != TrailTabListState.CONTENT) {
                         item {
                             androidx.compose.foundation.layout.Box(Modifier.graphicsLayer { alpha = tabFade.value }) {
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_ingen_togstationer_eller_f_r_207),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
+                            TrailTabStateMessage(
+                                state = transportState,
+                                emptyText = stringResource(R.string.ui_traildetailscreen_ingen_togstationer_eller_f_r_207),
+                                pendingText = stringResource(R.string.trail_transport_after_download),
+                                onFetchRoute = { viewModel.retryLoadRoute() }
                             )
                             }
                         }

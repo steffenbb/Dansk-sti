@@ -1,5 +1,6 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.material.icons.rounded.AddLocationAlt
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
@@ -113,10 +114,11 @@ internal fun PlannerRuteTabContent(
         }
 
         if (visibleWaypoints.isEmpty()) {
-            Text(
-                text = stringResource(R.string.planner_add_two_points_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            PlannerEmptyState(
+                icon = androidx.compose.material.icons.Icons.Rounded.AddLocationAlt,
+                title = stringResource(R.string.planner_route_empty_title),
+                body = stringResource(R.string.planner_add_two_points_hint),
+                testTag = "planner_route_empty_state"
             )
         } else {
             visibleWaypoints.forEachIndexed { idx, wp ->

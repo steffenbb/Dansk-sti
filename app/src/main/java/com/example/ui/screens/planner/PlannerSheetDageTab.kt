@@ -1,5 +1,6 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.material.icons.rounded.CalendarMonth
 import com.example.ui.theme.springClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -66,6 +67,16 @@ internal fun PlannerDageTabContent(
 ) {
     val context = LocalContext.current
     val locale = AppLocaleHelper.getCurrentLocale(context)
+    // Polish P1: no "Dagsplan (0 dage)" header before there is a route
+    if (uiState.daySummaries.isEmpty()) {
+        PlannerEmptyState(
+            icon = androidx.compose.material.icons.Icons.Rounded.CalendarMonth,
+            title = stringResource(R.string.planner_days_empty_title),
+            body = stringResource(R.string.planner_add_two_points_hint),
+            testTag = "planner_days_empty_state"
+        )
+        return
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -95,32 +106,24 @@ internal fun PlannerDageTabContent(
         )
     }
 
-    if (uiState.daySummaries.isEmpty()) {
-        Text(
-            text = stringResource(R.string.planner_add_two_points_hint),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    } else {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            uiState.daySummaries.forEach { day ->
-                PlannerDaySummaryCard(
-                    day = day,
-                    isSelected = uiState.selectedDayNumber == day.dayNumber,
-                    showNightWeather = true,
-                    onCardClicked = { onDayCardClicked(day) },
-                    onReplaceOvernight = onReplaceOvernight,
-                    onDeleteOvernight = onDeleteWaypoint,
-                    onZoomToEnd = { wpId ->
-                        val wp = uiState.waypoints.find { it.id == wpId }
-                        if (wp != null) {
-                            onZoomToCoordinate(wp.lat, wp.lng)
-                        } else {
-                            onDayCardClicked(day)
-                        }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        uiState.daySummaries.forEach { day ->
+            PlannerDaySummaryCard(
+                day = day,
+                isSelected = uiState.selectedDayNumber == day.dayNumber,
+                showNightWeather = true,
+                onCardClicked = { onDayCardClicked(day) },
+                onReplaceOvernight = onReplaceOvernight,
+                onDeleteOvernight = onDeleteWaypoint,
+                onZoomToEnd = { wpId ->
+                    val wp = uiState.waypoints.find { it.id == wpId }
+                    if (wp != null) {
+                        onZoomToCoordinate(wp.lat, wp.lng)
+                    } else {
+                        onDayCardClicked(day)
                     }
-                )
-            }
+                }
+            )
         }
     }
 

@@ -14,6 +14,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.mutableFloatStateOf
 import com.example.ui.navigation.trailSharedBounds
@@ -155,7 +159,7 @@ fun TrailDetailScreen(
                     modifier = Modifier.padding(24.dp)
                 ) {
                     Text(
-                        text = routeError ?: "Ruten blev ikke fundet i databasen.",
+                        text = routeError ?: stringResource(R.string.trail_detail_not_found),
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -438,44 +442,52 @@ fun TrailDetailScreen(
                     }
                 }
 
-                if (routeError != null && points.isEmpty() && !isLoading && !isFetchingLiveRoute) {
+                // Polish P1: the banner fades out as the header collapses, so it never covers the top buttons
+                val bannerCollapse = if (headerHeightPx.isNaN() || headerMaxPx <= headerMinPx) 0f
+                    else ((headerMaxPx - headerHeightPx) / (headerMaxPx - headerMinPx)).coerceIn(0f, 1f)
+                if (routeError != null && points.isEmpty() && !isLoading && !isFetchingLiveRoute && bannerCollapse < 0.5f) {
                     Surface(
                         shape = com.example.ui.theme.CardShape,
                         color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .padding(20.dp)
+                            .padding(horizontal = 16.dp)
+                            .widthIn(max = 440.dp)
+                            .fillMaxWidth()
+                            .graphicsLayer { alpha = 1f - bannerCollapse * 2f }
+                            .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
+                            .testTag("trail_route_error_banner")
                     ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        Row(
+                            modifier = Modifier.padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(48.dp)) {
+                            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(36.dp)) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Rounded.CloudOff,
-                                        contentDescription = stringResource(R.string.ui_fullscreenmapscreen_netv_rksfejl_52),
+                                        contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onErrorContainer,
-                                        modifier = Modifier.size(24.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
                             }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(R.string.ui_traildetailscreen_tjek_internetforbindelsen_fo_191),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = stringResource(R.string.trail_route_error_banner_hint),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
                             Button(
                                 onClick = {
                                     retriedRoute = true
@@ -483,7 +495,7 @@ fun TrailDetailScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                 shape = com.example.ui.theme.PillShape,
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                                 modifier = Modifier.testTag("retry_osm_route_button")
                             ) {
                                 Icon(

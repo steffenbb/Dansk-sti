@@ -156,9 +156,6 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Beregner rute langs stier…</string>
-    <string name="planner_sheet_chip_map">Rute</string>
-    <string name="planner_sheet_chip_days">Dage</string>
-    <string name="planner_sheet_chip_details">Detaljer</string>
     <string name="planner_sheet_toggle_cd">Skift højde på ruteark</string>
     <string name="planner_suggesting_overnights">Finder overnatning…</string>
     <string name="planner_suggest_overnights">Foreslå overnatning</string>
@@ -373,7 +370,6 @@
     <string name="ui_traildetailscreen_g_tilbage_188">Gå tilbage</string>
     <string name="ui_traildetailscreen_henter_live_rutedata_fra_ope_189">Henter live rutedata fra OpenStreetMap...</string>
     <string name="ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190">Kunne ikke hente live rutedata</string>
-    <string name="ui_traildetailscreen_tjek_internetforbindelsen_fo_191">Tjek internetforbindelsen for at hente ruten fra OpenStreetMap.</string>
     <string name="ui_traildetailscreen_fuldsk_rmskort_194">Fuldskærmskort</string>
     <string name="ui_traildetailscreen_fuldsk_rm_195">Fuldskærm</string>
     <string name="ui_traildetailscreen_live_osm_196">OpenStreetMap • %1$s %2$s</string>
@@ -797,7 +793,6 @@
     <string name="profile_watch_turn_cues">Vis sving på ur (notifikation ved sving)</string>
     <string name="setting_language">Sprog</string>
     <string name="trail_card_stats_no_ascent_fmt">%1$s km · ca. %2$s %3$s</string>
-    <string name="trail_detail_ascent_after_download">Stigning kendes efter download</string>
     <string name="trail_detail_data_date_fmt">• Data: %1$s</string>
     <string name="trail_route_type_circuit">Rundtur</string>
     <string name="trail_route_type_point_to_point">A til B</string>
@@ -1607,4 +1602,19 @@
     <string name="credit_figtree_subtitle">Appens skrifttype</string>
     <string name="credit_figtree_license">SIL Open Font License 1.1 © The Figtree Project Authors</string>
     <string name="credit_figtree_desc">Figtree af Erik Kennedy. Skrifttypen følger med appen, så den også virker uden net.</string>
+    <string name="trail_route_error_banner_hint">Ruten hentes fra OpenStreetMap, når du er online.</string>
+    <string name="trail_detail_not_found">Ruten blev ikke fundet.</string>
+    <string name="trail_route_pending_title">Mere om ruten, når den er hentet</string>
+    <string name="trail_route_pending_body">Hent ruten for at se underlag, sikkerhed og adgang, seværdigheder undervejs og hvor der er vand og overnatning.</string>
+    <string name="trail_route_pending_fetch">Hent ruten</string>
+    <string name="trail_route_pending_fetching">Henter ruten …</string>
+    <string name="trail_route_pending_fetch_short">Hent</string>
+    <string name="trail_transport_after_download">Hent ruten for at se stationer og stoppesteder nær stien</string>
+    <string name="planner_route_badge_offline">Offline rute</string>
+    <string name="planner_route_badge_online">Online rute</string>
+    <string name="planner_empty_hint_trail_loading">Henter stien … Ruten vises på kortet, når den er klar.</string>
+    <string name="planner_empty_hint_trail_failed">Stien kunne ikke hentes. Prøv igen, når du er online.</string>
+    <string name="planner_days_empty_title">Din dagsplan vises her</string>
+    <string name="planner_route_empty_title">Dine punkter vises her</string>
+    <string name="planner_elevation_empty_title">Højdeprofilen vises her</string>
 </resources>

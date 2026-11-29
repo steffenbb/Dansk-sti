@@ -412,7 +412,6 @@ class FixRound10ATest {
                                     onOpenRenameDialog = {},
                                     onBack = {},
                                     onOpenTripSettings = {},
-                                    onOpenLayersSheet = {},
                                     onLaunchGpxImport = {},
                                     onCloseRouteLoop = {},
                                     onAppendOutAndBack = {}
@@ -685,7 +684,6 @@ class FixRound10ATest {
                         onOpenRenameDialog = {},
                         onBack = {},
                         onOpenTripSettings = { tripSettingsClicked = true },
-                        onOpenLayersSheet = {},
                         onLaunchGpxImport = { gpxClicked = true },
                         onCloseRouteLoop = {},
                         onAppendOutAndBack = {}

@@ -55,7 +55,6 @@ import com.example.R
 import com.example.data.local.SettingsRepository
 import com.example.data.model.MarkedRouteDto
 import com.example.ui.components.HapticFeedbackHelper
-import com.example.ui.components.MapLayersBottomSheet
 import com.example.ui.components.MarkedRouteDetailSheet
 import com.example.ui.map.DanskStiMap
 import com.example.ui.navigation.MapLayersOverlayManager
@@ -109,7 +108,6 @@ fun RouteBuilderScreen(
     var renameWaypointTargetId by remember { mutableStateOf<String?>(null) }
     var renameWaypointText by remember { mutableStateOf("") }
     var showPlannerMenu by remember { mutableStateOf(false) }
-    var showLayersSheet by remember { mutableStateOf(false) }
     var showHowToGuide by remember { mutableStateOf(false) }
     var showPlannerOfflineDownloadDialog by remember { mutableStateOf(false) }
     val isOfflineRouteOutdated = false
@@ -357,7 +355,6 @@ fun RouteBuilderScreen(
                 },
                 onBack = handleBackPress,
                 onOpenTripSettings = { viewModel.openTripSettingsSheet() },
-                onOpenLayersSheet = { showLayersSheet = true },
                 onLaunchGpxImport = {
                     gpxPickerLauncher.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "*/*"))
                 },
@@ -780,9 +777,6 @@ fun RouteBuilderScreen(
                 availableHeightDp = availableHeightDp
             )
         }
-    }
-    if (showLayersSheet) {
-        MapLayersBottomSheet(state = layersState, settingsRepository = settingsRepository, onDismiss = { showLayersSheet = false })
     }
     selectedMarkedRoute?.let { markedRoute ->
         val app = context.applicationContext as DanskStiApp

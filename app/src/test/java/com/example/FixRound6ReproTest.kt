@@ -151,6 +151,20 @@ class FixRound6ReproTest {
         return null
     }
 
+    /** Polish P1: the sheet's height is changed with its arrow button (the height chips are gone). */
+    private fun isDetailsShown(): Boolean =
+        composeTestRule.onAllNodesWithTag("planner_elevation_empty_state").fetchSemanticsNodes().isNotEmpty() ||
+            composeTestRule.onAllNodesWithTag("planner_elevation_chart").fetchSemanticsNodes().isNotEmpty()
+
+    private fun toggleSheetUntil(done: () -> Boolean) {
+        repeat(4) {
+            composeTestRule.waitForIdle()
+            if (done()) return
+            composeTestRule.onNodeWithTag("btn_toggle_sheet").performClick()
+        }
+        composeTestRule.waitForIdle()
+    }
+
     @Test
     fun item1And3_plannerBottomSheetDoesNotCrashInFreeMode0_1_3PointsAndOhavsstienTrailMode() {
         composeTestRule.onNodeWithTag("nav_map_tab").performClick()
@@ -159,16 +173,12 @@ class FixRound6ReproTest {
         composeTestRule.waitForIdle()
 
         // 0 points: switch sheet to "Dage" and "Detaljer"
-        composeTestRule.onNodeWithTag("btn_sheet_half").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("btn_sheet_full").performClick()
-        composeTestRule.waitForIdle()
-        // With 0 points, elevation chart shows "Ingen højdedata tilgængelig"
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_detaljer").fetchSemanticsNodes().isNotEmpty() && isDetailsShown() }
+        // Polish P1: with 0 points the Detaljer tab says where the elevation profile will appear
         assertTrue(
-            composeTestRule.onAllNodesWithTag("elevation_no_data_text").fetchSemanticsNodes().isNotEmpty()
+            composeTestRule.onAllNodesWithTag("planner_elevation_empty_state").fetchSemanticsNodes().isNotEmpty()
         )
-        composeTestRule.onNodeWithTag("btn_sheet_peek").performClick()
-        composeTestRule.waitForIdle()
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_rute").fetchSemanticsNodes().isEmpty() }
 
         // Switch to straight leg mode before adding points so points have 0 elevation and route immediately without network calls
         composeTestRule.onNodeWithTag("btn_toggle_leg_mode").performClick()
@@ -176,37 +186,30 @@ class FixRound6ReproTest {
 
         // 1 point: switch sheet to "Dage" and "Detaljer"
         tapMapAt(56.010, 10.210)
-        composeTestRule.onNodeWithTag("btn_sheet_half").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("btn_sheet_full").performClick()
-        composeTestRule.waitForIdle()
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_detaljer").fetchSemanticsNodes().isNotEmpty() && isDetailsShown() }
         assertTrue(
-            composeTestRule.onAllNodesWithTag("elevation_no_data_text").fetchSemanticsNodes().isNotEmpty()
+            composeTestRule.onAllNodesWithTag("planner_elevation_empty_state").fetchSemanticsNodes().isNotEmpty()
         )
-        composeTestRule.onNodeWithTag("btn_sheet_peek").performClick()
-        composeTestRule.waitForIdle()
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_rute").fetchSemanticsNodes().isEmpty() }
 
         // 3 points in FREE mode: tap map twice more and switch sheet to "Dage" and "Detaljer"
         tapMapAt(56.020, 10.220)
         tapMapAt(56.030, 10.230)
-        composeTestRule.onNodeWithTag("btn_sheet_half").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("btn_sheet_full").performClick()
-        composeTestRule.waitForIdle()
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_detaljer").fetchSemanticsNodes().isNotEmpty() && isDetailsShown() }
         assertTrue(
             composeTestRule.onAllNodesWithTag("route_bottom_sheet").fetchSemanticsNodes().isNotEmpty()
         )
 
         // Øhavsstien in TRAIL mode (Round 10A Item 7: back first collapses expanded sheet, then prompts Gem ruten?)
-        composeTestRule.onNodeWithTag("btn_back_route_builder").performClick()
-        composeTestRule.waitForIdle()
-        if (composeTestRule.onAllNodesWithTag("btn_back_route_builder").fetchSemanticsNodes().isNotEmpty()) {
-            composeTestRule.onNodeWithTag("btn_back_route_builder").performClick()
-            composeTestRule.waitForIdle()
-        }
-        if (composeTestRule.onAllNodesWithTag("btn_unsaved_discard").fetchSemanticsNodes().isNotEmpty()) {
-            composeTestRule.onNodeWithTag("btn_unsaved_discard").performClick()
-            composeTestRule.waitForIdle()
+        // Leave the planner: back collapses the sheet first, then asks about unsaved points
+        repeat(4) {
+            if (composeTestRule.onAllNodesWithTag("btn_unsaved_discard").fetchSemanticsNodes().isNotEmpty()) {
+                composeTestRule.onNodeWithTag("btn_unsaved_discard").performClick()
+                composeTestRule.waitForIdle()
+            } else if (composeTestRule.onAllNodesWithTag("btn_back_route_builder").fetchSemanticsNodes().isNotEmpty()) {
+                composeTestRule.onNodeWithTag("btn_back_route_builder").performClick()
+                composeTestRule.waitForIdle()
+            }
         }
         composeTestRule.onNodeWithTag("nav_explore_tab").performClick()
         composeTestRule.waitForIdle()
@@ -215,14 +218,12 @@ class FixRound6ReproTest {
             .performScrollToNode(hasTestTag("trail_card_trail_ohavsstien"))
         composeTestRule.onNodeWithTag("trail_card_trail_ohavsstien").performClick()
         composeTestRule.waitForIdle()
+        composeTestRule.waitUntil(10_000) { composeTestRule.onAllNodesWithTag("plan_trip_button").fetchSemanticsNodes().isNotEmpty() }
 
         composeTestRule.onNodeWithTag("plan_trip_button").performClick()
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("btn_sheet_half").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("btn_sheet_full").performClick()
-        composeTestRule.waitForIdle()
+        toggleSheetUntil { composeTestRule.onAllNodesWithTag("planner_tab_detaljer").fetchSemanticsNodes().isNotEmpty() && isDetailsShown() }
         assertTrue(
             composeTestRule.onAllNodesWithTag("route_bottom_sheet").fetchSemanticsNodes().isNotEmpty()
         )

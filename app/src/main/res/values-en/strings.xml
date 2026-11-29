@@ -133,9 +133,6 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Calculating trail route…</string>
-    <string name="planner_sheet_chip_map">Route</string>
-    <string name="planner_sheet_chip_days">Days</string>
-    <string name="planner_sheet_chip_details">Details</string>
     <string name="planner_sheet_toggle_cd">Toggle route sheet height</string>
     <string name="planner_suggesting_overnights">Finding overnight stops…</string>
     <string name="planner_suggest_overnights">Suggest overnights</string>
@@ -350,7 +347,6 @@
     <string name="ui_traildetailscreen_g_tilbage_188">Go back</string>
     <string name="ui_traildetailscreen_henter_live_rutedata_fra_ope_189">Fetching live route data from OpenStreetMap…</string>
     <string name="ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190">Could not load live route data</string>
-    <string name="ui_traildetailscreen_tjek_internetforbindelsen_fo_191">Check your internet connection to download the trail from OpenStreetMap.</string>
     <string name="ui_traildetailscreen_fuldsk_rmskort_194">Fullscreen map</string>
     <string name="ui_traildetailscreen_fuldsk_rm_195">Fullscreen</string>
     <string name="ui_traildetailscreen_live_osm_196">OpenStreetMap • %1$s %2$s</string>
@@ -775,7 +771,6 @@ Sent from Dansk Sti</string>
     <string name="profile_watch_turn_cues">Show turns on watch (turn notification)</string>
     <string name="setting_language">Language</string>
     <string name="trail_card_stats_no_ascent_fmt">%1$s km · approx. %2$s %3$s</string>
-    <string name="trail_detail_ascent_after_download">Ascent known after download</string>
     <string name="trail_detail_data_date_fmt">• Data: %1$s</string>
     <string name="trail_route_type_circuit">Loop</string>
     <string name="trail_route_type_point_to_point">Point to point</string>
@@ -1585,4 +1580,19 @@ Sent from Dansk Sti</string>
     <string name="credit_figtree_subtitle">The app’s typeface</string>
     <string name="credit_figtree_license">SIL Open Font License 1.1 © The Figtree Project Authors</string>
     <string name="credit_figtree_desc">Figtree by Erik Kennedy. The typeface ships with the app, so it also works offline.</string>
+    <string name="trail_route_error_banner_hint">The route is fetched from OpenStreetMap when you are online.</string>
+    <string name="trail_detail_not_found">The trail could not be found.</string>
+    <string name="trail_route_pending_title">More about the trail once it is downloaded</string>
+    <string name="trail_route_pending_body">Download the trail to see surface, safety and access, sights along the way and where to find water and places to stay.</string>
+    <string name="trail_route_pending_fetch">Download trail</string>
+    <string name="trail_route_pending_fetching">Downloading trail …</string>
+    <string name="trail_route_pending_fetch_short">Download</string>
+    <string name="trail_transport_after_download">Download the trail to see stations and stops near it</string>
+    <string name="planner_route_badge_offline">Offline route</string>
+    <string name="planner_route_badge_online">Online route</string>
+    <string name="planner_empty_hint_trail_loading">Loading the trail … It appears on the map when ready.</string>
+    <string name="planner_empty_hint_trail_failed">The trail could not be loaded. Try again when you are online.</string>
+    <string name="planner_days_empty_title">Your day plan appears here</string>
+    <string name="planner_route_empty_title">Your points appear here</string>
+    <string name="planner_elevation_empty_title">The elevation profile appears here</string>
 </resources>

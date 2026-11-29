@@ -258,7 +258,6 @@ data class RouteBuilderState(
     val pendingCustomWaypointLocation: LatLng? = null,
     val selectedCustomWaypointForDetails: UserCustomWaypointEntity? = null,
     val isOfflineRoute: Boolean = false,
-    val routeEngineModeLabel: String = "Online rute",
     val nextLegMode: LegMode = LegMode.SNAP,
     val isOvernightToolActive: Boolean = false,
     val isCrosshairMode: Boolean = false,
