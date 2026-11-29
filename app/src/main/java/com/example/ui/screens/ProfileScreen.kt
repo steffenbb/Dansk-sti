@@ -21,20 +21,20 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -84,10 +84,10 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 import android.os.Build
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Watch
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Watch
 import com.example.ui.components.rememberAppLocale
 import com.example.util.AppLanguageOption
 import com.example.util.AppLocaleHelper
@@ -248,7 +248,7 @@ fun ProfileScreen(
                         modifier = Modifier.weight(1f, fill = false).padding(end = Spacing.s2)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Speed,
+                            imageVector = Icons.Rounded.Speed,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
@@ -310,7 +310,7 @@ fun ProfileScreen(
                         modifier = Modifier.weight(1f, fill = false).padding(end = Spacing.s2)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.DirectionsWalk,
+                            imageVector = Icons.AutoMirrored.Rounded.DirectionsWalk,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
@@ -368,7 +368,7 @@ fun ProfileScreen(
                         modifier = Modifier.weight(1f, fill = false).padding(end = Spacing.s2)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Schedule,
+                            imageVector = Icons.Rounded.Schedule,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
@@ -411,7 +411,7 @@ fun ProfileScreen(
             ProfileSectionCard(title = stringResource(R.string.profile_section_map_display)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.DarkMode,
+                        imageVector = Icons.Rounded.DarkMode,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -434,6 +434,7 @@ fun ProfileScreen(
                         val selected = appSettings.mapDarkMode == mode
                         FilterChip(
                             selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
                             onClick = com.example.ui.components.hapticClick { 
                                 coroutineScope.launch {
                                     settingsRepository.setAppearanceMode(mode)
@@ -446,10 +447,7 @@ fun ProfileScreen(
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                                 )
                             },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
+                            colors = com.example.ui.components.StiChips.colors(),
                             modifier = Modifier
                                 .heightIn(min = MinTouchTargetSize)
                                 .testTag("profile_dark_map_chip_${mode.name.lowercase()}")
@@ -464,9 +462,17 @@ fun ProfileScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    // Style batch S3: every row has a leading icon
+                    Icon(
+                        imageVector = Icons.Rounded.Map,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(Spacing.s2))
                     Text(
                         text = stringResource(R.string.setting_map_follows_app),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
@@ -493,6 +499,7 @@ fun ProfileScreen(
                             val selected = appSettings.mapThemeOverride == overrideMode
                             FilterChip(
                                 selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
                                 onClick = com.example.ui.components.hapticClick { 
                                     coroutineScope.launch {
                                         settingsRepository.setMapThemeOverride(overrideMode)
@@ -505,10 +512,7 @@ fun ProfileScreen(
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                                     )
                                 },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
+                                colors = com.example.ui.components.StiChips.colors(),
                                 modifier = Modifier
                                     .heightIn(min = MinTouchTargetSize)
                                     .testTag("profile_map_override_chip_${overrideMode.name.lowercase()}")
@@ -525,7 +529,7 @@ fun ProfileScreen(
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Language,
+                            imageVector = Icons.Rounded.Language,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
@@ -556,6 +560,7 @@ fun ProfileScreen(
                             }
                             FilterChip(
                                 selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
                                 onClick = com.example.ui.components.hapticClick { 
                                     selectedLanguageOption = option
                                     AppLocaleHelper.setApplicationLanguage(context, option)
@@ -567,10 +572,7 @@ fun ProfileScreen(
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                                     )
                                 },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
+                                colors = com.example.ui.components.StiChips.colors(),
                                 modifier = Modifier
                                     .heightIn(min = MinTouchTargetSize)
                                     .testTag("profile_language_chip_${option.name.lowercase()}")

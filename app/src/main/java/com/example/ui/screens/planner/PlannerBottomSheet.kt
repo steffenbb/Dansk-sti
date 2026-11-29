@@ -31,17 +31,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Loop
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -193,9 +193,9 @@ fun PlannerBottomSheet(
     }
 
     val cardShape = if (isSidePanel) {
-        RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
+        RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)
     } else {
-        RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        com.example.ui.theme.SheetShape
     }
 
     val cardModifier = if (isSidePanel) {
@@ -336,32 +336,13 @@ fun PlannerBottomSheet(
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(4.dp),
-                        color = if (uiState.isOfflineRoute) MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
-                        else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                    // Style batch S3: the shared status badge
+                    com.example.ui.components.StiBadge(
+                        text = uiState.routeEngineModeLabel,
+                        tone = com.example.ui.components.StiTone.TIP,
+                        icon = if (uiState.isOfflineRoute) Icons.Rounded.CloudOff else Icons.Rounded.CloudDone,
                         modifier = Modifier.testTag("route_engine_mode_badge")
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (uiState.isOfflineRoute) Icons.Default.CloudOff else Icons.Default.CloudDone,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(12.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = uiState.routeEngineModeLabel,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.testTag("route_engine_mode_label")
-                            )
-                        }
-                    }
+                    )
 
                     if (uiState.loadingLegKeys.isNotEmpty()) {
                         Spacer(modifier = Modifier.width(8.dp))
@@ -417,9 +398,9 @@ fun PlannerBottomSheet(
                         ) {
                             Icon(
                                 imageVector = if (uiState.sheetHeightState == SheetHeightState.FULL) {
-                                    Icons.Default.KeyboardArrowDown
+                                    Icons.Rounded.KeyboardArrowDown
                                 } else {
-                                    Icons.Default.KeyboardArrowUp
+                                    Icons.Rounded.KeyboardArrowUp
                                 },
                                 contentDescription = stringResource(R.string.planner_sheet_toggle_cd),
                                 modifier = Modifier.size(18.dp)
@@ -565,10 +546,11 @@ internal fun PlannerTabButton(
     )
     val tabClick = com.example.ui.components.hapticClick(onClick = onClick)
     Surface(
-        shape = com.example.ui.theme.ChipShape,
+        shape = com.example.ui.theme.PillShape,
         color = containerColor,
         modifier = modifier
             .heightIn(min = 40.dp)
+            .clip(com.example.ui.theme.PillShape)
             .clickable(onClick = tabClick)
             .testTag(testTag)
     ) {

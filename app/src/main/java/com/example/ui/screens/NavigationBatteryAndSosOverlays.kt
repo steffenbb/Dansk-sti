@@ -22,9 +22,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BatterySaver
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.rounded.BatterySaver
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -95,7 +95,7 @@ fun NavigationBatterySaverScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.BatterySaver,
+                        imageVector = Icons.Rounded.BatterySaver,
                         contentDescription = null,
                         tint = danskStiColors.success,
                         modifier = Modifier.size(20.dp)
@@ -342,7 +342,7 @@ fun NavigationBatterySaverScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Call,
+                                imageVector = Icons.Rounded.Call,
                                 contentDescription = stringResource(R.string.ui_navigationscreen_sos_n_dkald_59),
                                 tint = MaterialTheme.colorScheme.onError,
                                 modifier = Modifier.size(16.dp)
@@ -371,10 +371,10 @@ fun NavigationBatterySaverScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Share,
+                                imageVector = Icons.Rounded.Share,
                                 contentDescription = null,
                                 tint = if (hasGpsFix) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(15.dp)
+                                modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
@@ -507,7 +507,7 @@ fun NavigationCampAndContinuePrompts(
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = onDismissCampArrival,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
@@ -622,8 +622,8 @@ fun NavigationTripCompletedSummaryDialog(
         },
         dismissButton = if (onShareTrip != null) {
             {
-                OutlinedButton(onClick = onShareTrip, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("nav_trip_completed_share_button")) {
-                    Icon(imageVector = Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                androidx.compose.material3.FilledTonalButton(onClick = onShareTrip, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("nav_trip_completed_share_button")) {
+                    Icon(imageVector = Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.action_share), fontWeight = FontWeight.Bold)
                 }

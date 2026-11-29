@@ -22,9 +22,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DirectionsWalk
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.ZoomOutMap
+import androidx.compose.material.icons.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -605,7 +605,7 @@ fun RouteBuilderScreen(
 
                     uiState.draggingTrailKmLabel?.let { kmLabel ->
                         Surface(
-                            shape = RoundedCornerShape(20.dp),
+                            shape = com.example.ui.theme.PillShape,
                             color = MaterialTheme.colorScheme.primary,
                             shadowElevation = 6.dp,
                             modifier = Modifier
@@ -619,7 +619,7 @@ fun RouteBuilderScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.DirectionsWalk,
+                                    imageVector = Icons.Rounded.DirectionsWalk,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onPrimary,
                                     modifier = Modifier.size(16.dp)
@@ -669,7 +669,7 @@ fun RouteBuilderScreen(
                                 .size(48.dp)
                                 .testTag("btn_add_custom_waypoint")
                         ) {
-                            Icon(Icons.Default.Place, contentDescription = stringResource(R.string.ui_routebuilderscreen_tilf_j_mit_punkt_111), modifier = Modifier.size(20.dp))
+                            Icon(Icons.Rounded.Place, contentDescription = stringResource(R.string.ui_routebuilderscreen_tilf_j_mit_punkt_111), modifier = Modifier.size(20.dp))
                         }
 
                         if (visibleWaypoints.size >= 2) {
@@ -684,7 +684,7 @@ fun RouteBuilderScreen(
                                     .size(48.dp)
                                     .testTag("btn_recenter")
                             ) {
-                                Icon(Icons.Default.ZoomOutMap, contentDescription = stringResource(R.string.ui_routebuilderscreen_zoom_til_rute_110), modifier = Modifier.size(20.dp))
+                                Icon(Icons.Rounded.ZoomOutMap, contentDescription = stringResource(R.string.ui_routebuilderscreen_zoom_til_rute_110), modifier = Modifier.size(20.dp))
                             }
                         }
                     }

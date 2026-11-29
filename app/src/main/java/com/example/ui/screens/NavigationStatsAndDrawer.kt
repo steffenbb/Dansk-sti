@@ -29,21 +29,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BatterySaver
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.LocalDrink
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.Wc
+import androidx.compose.material.icons.rounded.BatterySaver
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.LocalDrink
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.ShoppingCart
+import androidx.compose.material.icons.rounded.Wc
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -146,7 +146,7 @@ fun NavigationBottomOrSideControlsAndStats(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = com.example.ui.theme.PillShape,
             color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
@@ -163,9 +163,9 @@ fun NavigationBottomOrSideControlsAndStats(
             ) {
                 Icon(
                     imageVector = when (mapMode) {
-                        NavigationMapMode.FOLLOW_NORTH_UP -> Icons.Default.Navigation
-                        NavigationMapMode.FOLLOW_HEADING_UP -> Icons.Default.Explore
-                        NavigationMapMode.OVERVIEW -> Icons.Default.MyLocation
+                        NavigationMapMode.FOLLOW_NORTH_UP -> Icons.Rounded.Navigation
+                        NavigationMapMode.FOLLOW_HEADING_UP -> Icons.Rounded.Explore
+                        NavigationMapMode.OVERVIEW -> Icons.Rounded.MyLocation
                     },
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
@@ -185,7 +185,7 @@ fun NavigationBottomOrSideControlsAndStats(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(
-                shape = RoundedCornerShape(24.dp),
+                shape = com.example.ui.theme.PillShape,
                 color = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.warning else MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 tonalElevation = 6.dp,
                 shadowElevation = 4.dp,
@@ -201,7 +201,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        imageVector = if (liveState.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                        imageVector = if (liveState.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                         contentDescription = null,
                         tint = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.onWarning else MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(18.dp)
@@ -233,7 +233,7 @@ fun NavigationBottomOrSideControlsAndStats(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.BatterySaver,
+                        imageVector = Icons.Rounded.BatterySaver,
                         contentDescription = stringResource(R.string.ui_navigationscreen_str_msparer_tilstand_61),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
@@ -256,7 +256,7 @@ fun NavigationBottomOrSideControlsAndStats(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.MoreVert,
+                            imageVector = Icons.Rounded.MoreVert,
                             contentDescription = stringResource(R.string.nav_menu_content_desc),
                             tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp)
@@ -382,7 +382,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
-                        imageVector = if (isDrawerExpanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                        imageVector = if (isDrawerExpanded) Icons.Rounded.KeyboardArrowDown else Icons.Rounded.KeyboardArrowUp,
                         contentDescription = if (isDrawerExpanded) stringResource(R.string.nav_hide_ahead_on_route) else stringResource(R.string.nav_show_ahead_on_route),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -586,7 +586,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Cabin,
+                            imageVector = Icons.Rounded.Cabin,
                             contentDescription = stringResource(R.string.ui_navigationscreen_n_ste_overnatning_62),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp)
@@ -623,7 +623,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.LocalDrink,
+                            imageVector = Icons.Rounded.LocalDrink,
                             contentDescription = stringResource(R.string.ui_navigationscreen_n_ste_vandpost_63),
                             tint = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.size(16.dp)
@@ -660,7 +660,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ShoppingCart,
+                            imageVector = Icons.Rounded.ShoppingCart,
                             contentDescription = stringResource(R.string.ui_navigationscreen_n_ste_indk_b_64),
                             tint = danskStiColors.warning,
                             modifier = Modifier.size(16.dp)
@@ -711,7 +711,6 @@ fun NavigationBottomOrSideControlsAndStats(
                         onBack()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .weight(1f)
                         .sizeIn(minWidth = 48.dp, minHeight = 52.dp)

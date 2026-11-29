@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -37,7 +37,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -133,7 +132,7 @@ fun CuratedTrailDescriptionCard(
             if (info.officialUrl.isNotBlank()) {
                 Text(
                     text = info.officialUrl,
-                    style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .clickable {
@@ -275,7 +274,7 @@ fun OsmRelationTagsCard(
             if (website != null) {
                 Text(
                     text = website,
-                    style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .clickable {
@@ -324,7 +323,7 @@ fun ShortMarkedRouteNearYouCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.Route,
+                imageVector = Icons.Rounded.Route,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(28.dp)
@@ -405,7 +404,7 @@ fun TrailCommonsPhotosSection(
                     }
                     Text(
                         text = stringResource(R.string.trail_photo_attribution_fmt, photo.author, photo.license),
-                        style = MaterialTheme.typography.labelSmall.copy(textDecoration = TextDecoration.Underline),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -477,11 +476,10 @@ fun TrailStartEndTransportCard(
             }
 
             if (startPoint != null) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         openTransitDirectionsToStart(context, startPoint.lat, startPoint.lng, trailName)
                     },
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)

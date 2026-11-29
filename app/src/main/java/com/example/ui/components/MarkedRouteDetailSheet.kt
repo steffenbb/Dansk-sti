@@ -20,13 +20,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DirectionsWalk
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -134,7 +134,7 @@ fun MarkedRouteDetailSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = com.example.ui.theme.SheetShape,
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = Modifier.testTag("marked_route_detail_sheet")
     ) {
@@ -177,7 +177,7 @@ fun MarkedRouteDetailSheet(
                     modifier = Modifier.testTag("close_marked_route_sheet")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.btn_close),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -211,7 +211,7 @@ fun MarkedRouteDetailSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Straighten,
+                            imageVector = Icons.Rounded.Straighten,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier.size(18.dp)
@@ -244,7 +244,7 @@ fun MarkedRouteDetailSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Schedule,
+                            imageVector = Icons.Rounded.Schedule,
                             contentDescription = null,
                             tint = stiColors.plannedRoute,
                             modifier = Modifier.size(18.dp)
@@ -345,7 +345,7 @@ fun MarkedRouteDetailSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = Icons.Rounded.Check,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier.size(20.dp)
@@ -366,9 +366,8 @@ fun MarkedRouteDetailSheet(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = onDismiss,
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(stringResource(R.string.btn_close))
@@ -380,7 +379,6 @@ fun MarkedRouteDetailSheet(
                             savedTrail?.let { onOpenTrailDetails(it.id) }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = primaryColor),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .weight(1f)
                             .testTag("open_saved_trail_button")
@@ -415,10 +413,9 @@ fun MarkedRouteDetailSheet(
                     },
                     enabled = !isSaving,
                     colors = ButtonDefaults.buttonColors(containerColor = primaryColor),
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 50.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("save_as_trail_button")
                 ) {
                     if (isSaving) {
@@ -431,7 +428,7 @@ fun MarkedRouteDetailSheet(
                         Text(stringResource(R.string.ui_markedroutedetailsheet_downloader_rutegeometri_27))
                     } else {
                         Icon(
-                            imageVector = Icons.Default.DirectionsWalk,
+                            imageVector = Icons.Rounded.DirectionsWalk,
                             contentDescription = null,
                             modifier = Modifier.size(20.dp)
                         )

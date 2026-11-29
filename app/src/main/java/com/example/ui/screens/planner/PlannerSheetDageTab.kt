@@ -15,18 +15,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Restaurant
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.Waves
-import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.AltRoute
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Restaurant
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.Waves
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.AltRoute
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -273,10 +273,11 @@ fun PlannerDaySummaryCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
+                    com.example.ui.components.IconLabel(
+                        icon = Icons.Rounded.NightShelter,
                         text = stringResource(R.string.ui_plannerbottomsheet_fmt_221, day.overnightName.ifBlank { day.toName }, typeLabel),
-                        style = MaterialTheme.typography.labelMedium,
                         color = dsColors.overnight,
+                        style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.weight(1f)
                     )
                     Text(
@@ -348,7 +349,7 @@ fun PlannerDaySummaryCard(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     day.warnings.forEach { w ->
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = com.example.ui.theme.ChipShape,
                             color = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -358,10 +359,10 @@ fun PlannerDaySummaryCard(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Warning,
+                                    imageVector = Icons.Rounded.Warning,
                                     contentDescription = null,
                                     tint = dsColors.overnight,
-                                    modifier = Modifier.size(14.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Text(
                                     text = w,
@@ -389,15 +390,15 @@ fun PlannerDaySummaryCard(
             val factTint = MaterialTheme.colorScheme.onSurfaceVariant
             // Phase D7: wind relative to the walking direction, and UV for that date (only when data exists)
             day.windLine?.let {
-                com.example.ui.components.IconFactLine(Icons.Default.Air, factTint) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                com.example.ui.components.IconFactLine(Icons.Rounded.Air, factTint) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("day_card_wind_${day.dayNumber}")) }
             }
             day.tideLine?.let {
-                com.example.ui.components.IconFactLine(Icons.Default.Waves, factTint) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                com.example.ui.components.IconFactLine(Icons.Rounded.Waves, factTint) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("day_card_tide_${day.dayNumber}")) }
             }
             day.uvLine?.let {
-                com.example.ui.components.IconFactLine(Icons.Default.WbSunny, dsColors.warning) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = dsColors.warning,
+                com.example.ui.components.IconFactLine(Icons.Rounded.WbSunny, dsColors.warning) { Text(text = it, style = MaterialTheme.typography.labelSmall, color = dsColors.warning,
                     modifier = Modifier.testTag("day_card_uv_${day.dayNumber}")) }
             }
 
@@ -408,7 +409,7 @@ fun PlannerDaySummaryCard(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                     modifier = Modifier.testTag("day_card_food_${day.dayNumber}")
                 ) {
-                    com.example.ui.components.IconFactLine(Icons.Default.Restaurant, factTint) { Text(
+                    com.example.ui.components.IconFactLine(Icons.Rounded.Restaurant, factTint) { Text(
                         text = stringResource(R.string.planner_food_stops_label),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
@@ -430,7 +431,7 @@ fun PlannerDaySummaryCard(
                 }
             }
             if (day.highlights.isNotEmpty()) {
-                com.example.ui.components.IconFactLine(Icons.Default.Star, factTint) { Text(
+                com.example.ui.components.IconFactLine(Icons.Rounded.Star, factTint) { Text(
                     text = stringResource(R.string.planner_highlights_fmt, day.highlights.joinToString(", ")),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -447,15 +448,14 @@ fun PlannerDaySummaryCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { onReplaceOvernight(day.overnightWaypointId) },
-                        shape = com.example.ui.theme.ChipShape,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier
-                            .heightIn(min = 36.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_day_replace_overnight_${day.dayNumber}")
                     ) {
-                        Icon(Icons.Default.NightShelter, contentDescription = null, modifier = Modifier.size(13.dp))
+                        Icon(Icons.Rounded.NightShelter, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             stringResource(R.string.planner_replace_overnight),
@@ -464,13 +464,12 @@ fun PlannerDaySummaryCard(
                         )
                     }
 
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { onZoomToEnd(day.overnightWaypointId) },
-                        shape = com.example.ui.theme.ChipShape,
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                        modifier = Modifier.heightIn(min = 36.dp)
+                        modifier = Modifier.heightIn(min = 40.dp)
                     ) {
-                        Icon(Icons.Default.ZoomIn, contentDescription = null, modifier = Modifier.size(13.dp))
+                        Icon(Icons.Rounded.ZoomIn, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(stringResource(R.string.planner_btn_show), style = MaterialTheme.typography.labelSmall)
                     }
@@ -480,10 +479,10 @@ fun PlannerDaySummaryCard(
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                         modifier = Modifier
-                            .heightIn(min = 36.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_day_delete_overnight_${day.dayNumber}")
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(13.dp))
+                        Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(2.dp))
                         Text(stringResource(R.string.planner_btn_remove), style = MaterialTheme.typography.labelSmall)
                     }
@@ -514,7 +513,7 @@ fun AccessWarningCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = Icons.Rounded.Warning,
                     contentDescription = null,
                     tint = warningColor,
                     modifier = Modifier.size(18.dp)
@@ -546,10 +545,10 @@ fun AccessWarningCard(
                     onClick = onZoomTo,
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                     modifier = Modifier
-                        .heightIn(min = 28.dp)
+                        .heightIn(min = 40.dp)
                         .testTag("btn_warning_zoom_${warning.id}")
                 ) {
-                    Icon(Icons.Default.ZoomIn, contentDescription = null, modifier = Modifier.size(14.dp))
+                    Icon(Icons.Rounded.ZoomIn, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.planner_btn_show), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                 }
@@ -559,13 +558,12 @@ fun AccessWarningCard(
                     Button(
                         onClick = onRerouteAround,
                         colors = ButtonDefaults.buttonColors(containerColor = warningColor),
-                        shape = com.example.ui.theme.ChipShape,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier
-                            .heightIn(min = 28.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_warning_reroute_${warning.id}")
                     ) {
-                        Icon(Icons.Default.AltRoute, contentDescription = null, modifier = Modifier.size(13.dp))
+                        Icon(Icons.Rounded.AltRoute, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             stringResource(R.string.planner_btn_reroute_around),
@@ -600,7 +598,7 @@ fun SupplyGapWarningCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Icon(
-                    imageVector = if (warning.type == SupplyGapType.WATER) Icons.Default.WaterDrop else Icons.Default.Place,
+                    imageVector = if (warning.type == SupplyGapType.WATER) Icons.Rounded.WaterDrop else Icons.Rounded.Place,
                     contentDescription = null,
                     tint = dsColors.overnight,
                     modifier = Modifier.size(18.dp)
@@ -632,13 +630,13 @@ fun SupplyGapWarningCard(
                         onClick = onZoomToDetour,
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                         modifier = Modifier
-                            .heightIn(min = 28.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_zoom_detour_${warning.type.name}")
                     ) {
                         Icon(
-                            Icons.Default.ZoomIn,
+                            Icons.Rounded.ZoomIn,
                             contentDescription = null,
-                            modifier = Modifier.size(14.dp),
+                            modifier = Modifier.size(16.dp),
                             tint = dsColors.overnight
                         )
                         Spacer(modifier = Modifier.width(4.dp))

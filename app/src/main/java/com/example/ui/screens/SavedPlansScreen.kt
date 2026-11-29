@@ -24,15 +24,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -216,7 +216,7 @@ fun SavedPlansScreen(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.ui_savedplansscreen_opret_ny_rute_171))
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.ui_savedplansscreen_opret_ny_rute_171))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.map_tool_plan_route),
@@ -310,7 +310,7 @@ fun SavedPlansScreen(
                         libraryHeaderItems()
                         item(key = "library_empty") {
                     EmptyStateView(
-                        icon = Icons.Default.Route,
+                        icon = Icons.Rounded.Route,
                         sentence = stringResource(R.string.library_empty_all),
                         actionLabel = stringResource(R.string.library_empty_plans_action),
                         onAction = onCreateNewCustomRoute,
@@ -545,7 +545,7 @@ fun SavedPlansScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.CloudDownload,
+                                            imageVector = Icons.Rounded.CloudDownload,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary
                                         )
@@ -573,7 +573,7 @@ fun SavedPlansScreen(
                         if (downloadedTrails.isEmpty()) {
                             item(key = "offline_empty_state") {
                                 EmptyStateView(
-                                    icon = Icons.Default.CloudDone,
+                                    icon = Icons.Rounded.CloudDone,
                                     sentence = stringResource(R.string.library_empty_offline),
                                     actionLabel = stringResource(R.string.library_empty_offline_action),
                                     onAction = onExploreTrails,

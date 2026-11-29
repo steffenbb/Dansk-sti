@@ -27,11 +27,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -437,7 +437,6 @@ fun TrailDetailScreen(
                     Surface(
                         shape = com.example.ui.theme.CardShape,
                         color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .align(Alignment.Center)
@@ -447,12 +446,16 @@ fun TrailDetailScreen(
                             modifier = Modifier.padding(16.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.CloudOff,
-                                contentDescription = stringResource(R.string.ui_fullscreenmapscreen_netv_rksfejl_52),
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(28.dp)
-                            )
+                            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(48.dp)) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CloudOff,
+                                        contentDescription = stringResource(R.string.ui_fullscreenmapscreen_netv_rksfejl_52),
+                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                }
+                            }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_kunne_ikke_hente_live_ruteda_190),
@@ -474,12 +477,12 @@ fun TrailDetailScreen(
                                     viewModel.retryLoadRoute()
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                                shape = RoundedCornerShape(20.dp),
+                                shape = com.example.ui.theme.PillShape,
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                                 modifier = Modifier.testTag("retry_osm_route_button")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Refresh,
+                                    imageVector = Icons.Rounded.Refresh,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -510,7 +513,7 @@ fun TrailDetailScreen(
                             modifier = Modifier.testTag("trail_detail_back_button")
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = stringResource(R.string.btn_back),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
@@ -518,7 +521,7 @@ fun TrailDetailScreen(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.PillShape,
                         color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 4.dp,
                         modifier = Modifier.clickable { onOpenFullscreenMap(trailId) }
@@ -528,7 +531,7 @@ fun TrailDetailScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Fullscreen,
+                                imageVector = Icons.Rounded.Fullscreen,
                                 contentDescription = stringResource(R.string.ui_traildetailscreen_fuldsk_rmskort_194),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)

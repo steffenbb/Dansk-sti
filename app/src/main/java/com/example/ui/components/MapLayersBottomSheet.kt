@@ -20,25 +20,25 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DirectionsBus
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.HealthAndSafety
-import androidx.compose.material.icons.filled.HolidayVillage
-import androidx.compose.material.icons.filled.Hotel
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.filled.Terrain
-import androidx.compose.material.icons.filled.Water
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Wc
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DirectionsBus
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.HolidayVillage
+import androidx.compose.material.icons.rounded.Hotel
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.Terrain
+import androidx.compose.material.icons.rounded.Water
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Wc
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -167,7 +167,7 @@ fun MapLayersBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = com.example.ui.theme.SheetShape,
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = Modifier.testTag("map_layers_bottom_sheet")
     ) {
@@ -189,7 +189,7 @@ fun MapLayersBottomSheet(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Layers,
+                        imageVector = Icons.Rounded.Layers,
                         contentDescription = null,
                         tint = primaryColor,
                         modifier = Modifier.size(24.dp)
@@ -206,7 +206,7 @@ fun MapLayersBottomSheet(
                     modifier = Modifier.testTag("close_layers_sheet_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.btn_close),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -229,7 +229,7 @@ fun MapLayersBottomSheet(
                 BaseMapOptionCard(
                     title = stringResource(R.string.map_layer_base_topo_title),
                     subtitle = stringResource(R.string.map_layer_base_topo_subtitle),
-                    icon = Icons.Default.Map,
+                    icon = Icons.Rounded.Map,
                     isSelected = effectiveBaseMap == BaseMapType.SKAERMKORT,
                     onClick = { onBaseMapChanged(BaseMapType.SKAERMKORT) },
                     testTag = "base_map_skaermkort"
@@ -241,7 +241,7 @@ fun MapLayersBottomSheet(
             BaseMapOptionCard(
                 title = stringResource(R.string.map_layer_base_outdoor_title),
                 subtitle = stringResource(R.string.map_layer_base_outdoor_subtitle),
-                icon = Icons.Default.Terrain,
+                icon = Icons.Rounded.Terrain,
                 isSelected = effectiveBaseMap == BaseMapType.FRILUFTSKORT,
                 onClick = { onBaseMapChanged(BaseMapType.FRILUFTSKORT) },
                 testTag = "base_map_friluftskort"
@@ -253,7 +253,7 @@ fun MapLayersBottomSheet(
                 BaseMapOptionCard(
                     title = stringResource(R.string.map_layer_base_aerial_title),
                     subtitle = stringResource(R.string.map_layer_base_aerial_subtitle),
-                    icon = Icons.Default.PhotoCamera,
+                    icon = Icons.Rounded.PhotoCamera,
                     isSelected = effectiveBaseMap == BaseMapType.LUFTFOTO,
                     onClick = { onBaseMapChanged(BaseMapType.LUFTFOTO) },
                     testTag = "base_map_luftfoto"
@@ -270,7 +270,7 @@ fun MapLayersBottomSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.DarkMode,
+                    imageVector = Icons.Rounded.DarkMode,
                     contentDescription = null,
                     tint = primaryColor,
                     modifier = Modifier.size(18.dp)
@@ -301,15 +301,8 @@ fun MapLayersBottomSheet(
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                             )
                         },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ),
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true,
-                            selected = selected,
-                            borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outlineVariant
-                        ),
+                        colors = com.example.ui.components.StiChips.colors(),
+                        border = com.example.ui.components.StiChips.border(selected),
                         modifier = Modifier.testTag("map_dark_mode_${mode.name.lowercase()}")
                     )
                 }
@@ -352,15 +345,8 @@ fun MapLayersBottomSheet(
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                                 )
                             },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = selected,
-                                borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outlineVariant
-                            ),
+                            colors = com.example.ui.components.StiChips.colors(),
+                            border = com.example.ui.components.StiChips.border(selected),
                             modifier = Modifier.testTag("map_override_${overrideMode.name.lowercase()}")
                         )
                     }
@@ -385,7 +371,7 @@ fun MapLayersBottomSheet(
                 LayerToggleRow(
                     title = stringResource(R.string.map_layer_terrain_title),
                     subtitle = stringResource(R.string.map_layer_terrain_subtitle),
-                    icon = Icons.Default.Landscape,
+                    icon = Icons.Rounded.Landscape,
                     iconTint = primaryColor,
                     checked = layersState.showTerrain,
                     onCheckedChange = onToggleTerrain,
@@ -396,7 +382,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_water_bodies_title),
                 subtitle = stringResource(R.string.map_layer_water_bodies_subtitle),
-                icon = Icons.Default.Water,
+                icon = Icons.Rounded.Water,
                 iconTint = stiColors.plannedRoute,
                 checked = layersState.showWaterLayer,
                 onCheckedChange = onToggleWaterLayer,
@@ -406,7 +392,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_marked_routes_title),
                 subtitle = stringResource(R.string.map_layer_marked_routes_subtitle),
-                icon = Icons.Default.Explore,
+                icon = Icons.Rounded.Explore,
                 iconTint = primaryColor,
                 checked = layersState.showMarkedRoutes,
                 onCheckedChange = onToggleMarkedRoutes,
@@ -416,7 +402,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_access_title),
                 subtitle = stringResource(R.string.map_layer_access_subtitle),
-                icon = Icons.Default.Security,
+                icon = Icons.Rounded.Security,
                 iconTint = stiColors.success,
                 checked = layersState.showAccess,
                 onCheckedChange = onToggleAccess,
@@ -426,7 +412,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_shelters_title),
                 subtitle = stringResource(R.string.map_layer_shelters_subtitle),
-                icon = Icons.Default.HolidayVillage,
+                icon = Icons.Rounded.HolidayVillage,
                 iconTint = stiColors.warning,
                 checked = layersState.showShelters,
                 onCheckedChange = onToggleShelters,
@@ -436,7 +422,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_fri_teltning_title),
                 subtitle = stringResource(R.string.map_layer_fri_teltning_subtitle),
-                icon = Icons.Default.Forest,
+                icon = Icons.Rounded.Forest,
                 iconTint = primaryColor,
                 checked = layersState.showFriTeltning,
                 onCheckedChange = onToggleFriTeltning,
@@ -446,7 +432,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_drinking_water_title),
                 subtitle = stringResource(R.string.map_layer_drinking_water_subtitle),
-                icon = Icons.Default.WaterDrop,
+                icon = Icons.Rounded.WaterDrop,
                 iconTint = stiColors.plannedRoute,
                 checked = layersState.showWater,
                 onCheckedChange = onToggleWater,
@@ -456,7 +442,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_toilets_title),
                 subtitle = stringResource(R.string.map_layer_toilets_subtitle),
-                icon = Icons.Default.Wc,
+                icon = Icons.Rounded.Wc,
                 iconTint = stiColors.plannedRoute,
                 checked = layersState.showToilets,
                 onCheckedChange = onToggleToilets,
@@ -466,7 +452,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_shops_title),
                 subtitle = stringResource(R.string.map_layer_shops_subtitle),
-                icon = Icons.Default.ShoppingBag,
+                icon = Icons.Rounded.ShoppingBag,
                 iconTint = stiColors.warning,
                 checked = layersState.showShops,
                 onCheckedChange = onToggleShops,
@@ -476,7 +462,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_transport_title),
                 subtitle = stringResource(R.string.map_layer_transport_subtitle),
-                icon = Icons.Default.DirectionsBus,
+                icon = Icons.Rounded.DirectionsBus,
                 iconTint = stiColors.plannedRoute,
                 checked = layersState.showTransport,
                 onCheckedChange = onToggleTransport,
@@ -486,7 +472,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_highlights_title),
                 subtitle = stringResource(R.string.map_layer_highlights_subtitle),
-                icon = Icons.Default.Landscape,
+                icon = Icons.Rounded.Landscape,
                 iconTint = primaryColor,
                 checked = layersState.showHighlights,
                 onCheckedChange = onToggleHighlights,
@@ -496,7 +482,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_safety_title),
                 subtitle = stringResource(R.string.map_layer_safety_subtitle),
-                icon = Icons.Default.HealthAndSafety,
+                icon = Icons.Rounded.HealthAndSafety,
                 iconTint = stiColors.danger,
                 checked = layersState.showSafety,
                 onCheckedChange = onToggleSafety,
@@ -506,7 +492,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_accommodation_title),
                 subtitle = stringResource(R.string.map_layer_accommodation_subtitle),
-                icon = Icons.Default.Hotel,
+                icon = Icons.Rounded.Hotel,
                 iconTint = stiColors.overnight,
                 checked = layersState.showAccommodation,
                 onCheckedChange = onToggleAccommodation,
@@ -516,7 +502,7 @@ fun MapLayersBottomSheet(
             LayerToggleRow(
                 title = stringResource(R.string.map_layer_my_points_title),
                 subtitle = stringResource(R.string.map_layer_my_points_subtitle),
-                icon = Icons.Default.Bookmark,
+                icon = Icons.Rounded.Bookmark,
                 iconTint = stiColors.warning,
                 checked = layersState.showMyPoints,
                 onCheckedChange = onToggleMyPoints,

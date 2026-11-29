@@ -48,7 +48,7 @@ fun FacilityPillRow(pills: List<FacilityPill>, modifier: Modifier = Modifier) {
                         imageVector = pill.icon,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(14.dp).padding(end = 2.dp)
+                        modifier = Modifier.size(16.dp).padding(end = 2.dp)
                     )
                     Text(
                         text = pill.text,
@@ -65,7 +65,7 @@ fun FacilityPillRow(pills: List<FacilityPill>, modifier: Modifier = Modifier) {
 @Composable
 fun IconFactLine(icon: ImageVector, tint: androidx.compose.ui.graphics.Color, content: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(14.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(6.dp))
         content()
     }

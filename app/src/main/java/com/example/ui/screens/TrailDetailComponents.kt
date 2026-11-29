@@ -25,22 +25,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shower
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.DirectionsTransit
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Hotel
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.LocalCafe
-import androidx.compose.material.icons.filled.LocalPharmacy
-import androidx.compose.material.icons.filled.LocalDrink
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Wc
+import androidx.compose.material.icons.rounded.Shower
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.DirectionsTransit
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.Hotel
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.LocalPharmacy
+import androidx.compose.material.icons.rounded.LocalDrink
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Wc
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -126,12 +126,11 @@ fun RoundActionButton(
             .padding(horizontal = 4.dp)
     ) {
         Surface(
+            // Style batch S3: tonal round action (soft green fill, no outline or shadow)
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            shadowElevation = 4.dp,
+            color = MaterialTheme.colorScheme.secondaryContainer,
             modifier = Modifier
-                .size(48.dp)
+                .size(52.dp)
                 .clip(CircleShape)
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -139,7 +138,7 @@ fun RoundActionButton(
                     androidx.compose.material3.CircularProgressIndicator(
                         progress = { progressFraction.coerceIn(0f, 1f) },
                         modifier = Modifier
-                            .size(44.dp)
+                            .size(48.dp)
                             .testTag("${testTag}_progress"),
                         strokeWidth = 3.dp,
                         color = tint
@@ -149,7 +148,7 @@ fun RoundActionButton(
                     imageVector = icon,
                     contentDescription = label,
                     tint = tint,
-                    modifier = Modifier.size(22.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }
@@ -269,7 +268,7 @@ fun SurfaceMixBar(surfaceMix: Map<String, Int>) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(14.dp)
-                .clip(RoundedCornerShape(7.dp))
+                .clip(com.example.ui.theme.ChipShape)
                 .revealOnce()
         ) {
             Box(
@@ -380,7 +379,7 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = if (spot.type == "SHELTER") Icons.Default.Cabin else Icons.Default.Forest,
+                            imageVector = if (spot.type == "SHELTER") Icons.Rounded.Cabin else Icons.Rounded.Forest,
                             contentDescription = null,
                             tint = if (spot.type == "SHELTER") MaterialTheme.colorScheme.primary else warningColor,
                             modifier = Modifier.size(20.dp)
@@ -402,10 +401,10 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     val facilityChips = buildList {
-                        if (spot.hasFireRing == true) add(com.example.ui.components.FacilityPill(Icons.Default.LocalFireDepartment, stringResource(R.string.trail_overnight_fac_firepit)))
-                        if (spot.hasOwnTap == true) add(com.example.ui.components.FacilityPill(Icons.Default.WaterDrop, stringResource(R.string.trail_overnight_fac_tap)))
-                        if (spot.hasOwnToilet == true) add(com.example.ui.components.FacilityPill(Icons.Default.Wc, stringResource(R.string.trail_overnight_fac_toilet)))
-                        if (spot.hasShower == true) add(com.example.ui.components.FacilityPill(Icons.Default.Shower, stringResource(R.string.trail_overnight_fac_shower)))
+                        if (spot.hasFireRing == true) add(com.example.ui.components.FacilityPill(Icons.Rounded.LocalFireDepartment, stringResource(R.string.trail_overnight_fac_firepit)))
+                        if (spot.hasOwnTap == true) add(com.example.ui.components.FacilityPill(Icons.Rounded.WaterDrop, stringResource(R.string.trail_overnight_fac_tap)))
+                        if (spot.hasOwnToilet == true) add(com.example.ui.components.FacilityPill(Icons.Rounded.Wc, stringResource(R.string.trail_overnight_fac_toilet)))
+                        if (spot.hasShower == true) add(com.example.ui.components.FacilityPill(Icons.Rounded.Shower, stringResource(R.string.trail_overnight_fac_shower)))
                     }
                     if (facilityChips.isNotEmpty()) {
                         com.example.ui.components.FacilityPillRow(
@@ -473,12 +472,11 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                                 com.example.ui.components.AppMessages.show(context.getString(R.string.error_no_app_to_open_link))
                             }
                         },
-                        shape = com.example.ui.theme.TileShape,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = warningColor),
                         border = BorderStroke(1.dp, warningColor),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         modifier = Modifier
-                            .heightIn(min = 36.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("shelter_booking_button_${spot.id}")
                     ) {
                         Text(text = buttonLabel, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
@@ -496,16 +494,16 @@ fun PoiItemCard(
 ) {
     val appLocale = com.example.ui.components.rememberAppLocale()
     val icon = when (poi.type) {
-        "water" -> Icons.Default.LocalDrink
-        "toilet" -> Icons.Default.Wc
-        "shop" -> Icons.Default.Storefront
-        "station", "ferry", "bus_stop" -> Icons.Default.DirectionsTransit
-        "cafe" -> Icons.Default.LocalCafe
-        "water_likely" -> Icons.Default.WaterDrop
-        "highlight", "beach", "picnic", "firepit" -> Icons.Default.Landscape
-        "accommodation" -> Icons.Default.Hotel
-        "aed", "pharmacy" -> Icons.Default.LocalPharmacy
-        else -> Icons.Default.Place
+        "water" -> Icons.Rounded.LocalDrink
+        "toilet" -> Icons.Rounded.Wc
+        "shop" -> Icons.Rounded.Storefront
+        "station", "ferry", "bus_stop" -> Icons.Rounded.DirectionsTransit
+        "cafe" -> Icons.Rounded.LocalCafe
+        "water_likely" -> Icons.Rounded.WaterDrop
+        "highlight", "beach", "picnic", "firepit" -> Icons.Rounded.Landscape
+        "accommodation" -> Icons.Rounded.Hotel
+        "aed", "pharmacy" -> Icons.Rounded.LocalPharmacy
+        else -> Icons.Rounded.Place
     }
     val typeLabel = placeTypeLabel(poi)?.takeIf { !it.equals(poi.name, ignoreCase = true) }
     val openLine = openNowLine(poi)
@@ -582,7 +580,7 @@ fun PoiItemCard(
                     modifier = Modifier.size(32.dp).testTag("poi_route_here_${poi.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Route,
+                        imageVector = Icons.Rounded.Route,
                         contentDescription = stringResource(R.string.ui_droppinbottomsheet_rute_hertil_14),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -649,7 +647,7 @@ fun WeatherForecastCard(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Thermostat,
+                            imageVector = Icons.Rounded.Thermostat,
                             contentDescription = null,
                             tint = DanskStiTheme.colors.warning,
                             modifier = Modifier.size(20.dp)
@@ -665,7 +663,7 @@ fun WeatherForecastCard(
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.WaterDrop,
+                            imageVector = Icons.Rounded.WaterDrop,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.size(16.dp)

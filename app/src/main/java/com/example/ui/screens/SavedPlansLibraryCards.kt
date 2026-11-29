@@ -19,22 +19,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.Hiking
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Hiking
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -130,7 +130,7 @@ internal fun SwipeToDeleteWrapper(
                 // The bin grows as the swipe approaches the delete point
                 val binScale = 0.8f + 0.5f * dismissState.progress.coerceIn(0f, 1f).let { if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) it * 0.6f else 1f }
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.cd_delete_item),
                     tint = MaterialTheme.colorScheme.onError,
                     modifier = Modifier.graphicsLayer { scaleX = binScale; scaleY = binScale }
@@ -204,10 +204,10 @@ internal fun TripPlanLibraryCard(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.CheckCircle,
+                                        imageVector = Icons.Rounded.CheckCircle,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(14.dp)
+                                        modifier = Modifier.size(16.dp)
                                     )
                                     Text(
                                         text = stringResource(R.string.plan_badge_completed),
@@ -234,7 +234,7 @@ internal fun TripPlanLibraryCard(
                             .testTag("share_plan_${plan.id}")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Share,
+                            imageVector = Icons.Rounded.Share,
                             contentDescription = stringResource(R.string.ui_savedplansscreen_del_turplan_173),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -246,7 +246,7 @@ internal fun TripPlanLibraryCard(
                             .testTag("delete_plan_${plan.id}")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Delete,
+                            imageVector = Icons.Rounded.Delete,
                             contentDescription = stringResource(R.string.cd_delete_item),
                             tint = MaterialTheme.colorScheme.error
                         )
@@ -289,7 +289,7 @@ internal fun TripPlanLibraryCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Checklist,
+                            imageVector = Icons.Rounded.Checklist,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp)
@@ -321,7 +321,7 @@ internal fun TripPlanLibraryCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
-                            imageVector = if (isDownloadedOffline) Icons.Default.CloudDone else Icons.Default.CloudDownload,
+                            imageVector = if (isDownloadedOffline) Icons.Rounded.CloudDone else Icons.Rounded.CloudDownload,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp)
@@ -350,15 +350,14 @@ internal fun TripPlanLibraryCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s2)
             ) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = onOpenInPlanner,
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .weight(1f)
                         .sizeIn(minHeight = 48.dp)
                         .testTag("edit_plan_${plan.id}")
                 ) {
-                    Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.ui_savedplansscreen_bn_i_planl_gger_175), style = MaterialTheme.typography.labelMedium)
                 }
@@ -366,13 +365,12 @@ internal fun TripPlanLibraryCard(
                 Button(
                     onClick = onStartNavigation,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .weight(1f)
                         .sizeIn(minHeight = 48.dp)
                         .testTag("start_plan_${plan.id}")
                 ) {
-                    Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Navigation, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.ui_savedplansscreen_start_176), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 }
@@ -418,7 +416,7 @@ internal fun CustomRouteLibraryCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.Route,
+                            imageVector = Icons.Rounded.Route,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -449,9 +447,9 @@ internal fun CustomRouteLibraryCard(
                 ) {
                     Icon(
                         imageVector = when {
-                            isOfflineOutdated -> Icons.Default.Refresh
-                            isDownloadedOffline -> Icons.Default.CloudDone
-                            else -> Icons.Default.CloudDownload
+                            isOfflineOutdated -> Icons.Rounded.Refresh
+                            isDownloadedOffline -> Icons.Rounded.CloudDone
+                            else -> Icons.Rounded.CloudDownload
                         },
                         contentDescription = stringResource(R.string.btn_download_offline),
                         tint = if (isOfflineOutdated) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
@@ -464,7 +462,7 @@ internal fun CustomRouteLibraryCard(
                         .testTag("edit_custom_route_${route.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Edit,
+                        imageVector = Icons.Rounded.Edit,
                         contentDescription = stringResource(R.string.ui_savedplansscreen_rediger_rute_178),
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -476,7 +474,7 @@ internal fun CustomRouteLibraryCard(
                         .testTag("delete_custom_route_${route.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.cd_delete_item),
                         tint = MaterialTheme.colorScheme.error
                     )
@@ -498,7 +496,7 @@ internal fun CustomRouteLibraryCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = Icons.Rounded.Refresh,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.size(16.dp)
@@ -546,7 +544,7 @@ internal fun SavedTrailLibraryCard(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Bookmark,
+                        imageVector = Icons.Rounded.Bookmark,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -572,7 +570,7 @@ internal fun SavedTrailLibraryCard(
                     .testTag("remove_saved_${trail.id}")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.cd_delete_item),
                     tint = MaterialTheme.colorScheme.error
                 )
@@ -611,7 +609,7 @@ internal fun WaypointLibraryCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.Place,
+                            imageVector = Icons.Rounded.Place,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -637,7 +635,7 @@ internal fun WaypointLibraryCard(
                         .testTag("delete_waypoint_${waypoint.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.cd_delete_item),
                         tint = MaterialTheme.colorScheme.error
                     )
@@ -645,15 +643,14 @@ internal fun WaypointLibraryCard(
             }
             if (!waypoint.photoPath.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(Spacing.s2))
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = onDeletePhoto,
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .testTag("delete_waypoint_photo_${waypoint.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.saved_plans_remove_photo),
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(16.dp)

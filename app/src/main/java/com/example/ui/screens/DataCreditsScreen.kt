@@ -28,15 +28,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Water
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.TextFields
-import androidx.compose.material.icons.filled.OpenInNew
+import androidx.compose.material.icons.rounded.Water
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -93,7 +93,7 @@ fun DataCreditsScreen(
             license = "Open Database License (ODbL) © OpenStreetMap contributors",
             description = stringResource(R.string.credit_osm_desc),
             url = "https://www.openstreetmap.org/copyright",
-            icon = Icons.Default.Explore,
+            icon = Icons.Rounded.Explore,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -102,7 +102,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_geofa_license),
             description = stringResource(R.string.credit_geofa_desc),
             url = "https://udinaturen.dk",
-            icon = Icons.Default.Forest,
+            icon = Icons.Rounded.Forest,
             iconTint = danskStiColors.warning
         ),
         DataCreditItem(
@@ -111,7 +111,7 @@ fun DataCreditsScreen(
             license = "Copernicus Sentinel data (ESA) / Open-Meteo",
             description = stringResource(R.string.credit_copernicus_desc),
             url = "https://spacedata.copernicus.eu/",
-            icon = Icons.Default.Landscape,
+            icon = Icons.Rounded.Landscape,
             iconTint = danskStiColors.success
         ),
         DataCreditItem(
@@ -120,7 +120,7 @@ fun DataCreditsScreen(
             license = "Creative Commons Attribution 4.0 International (CC BY 4.0)",
             description = stringResource(R.string.credit_openmeteo_desc),
             url = "https://open-meteo.com/",
-            icon = Icons.Default.Cloud,
+            icon = Icons.Rounded.Cloud,
             iconTint = danskStiColors.plannedRoute
         ),
         DataCreditItem(
@@ -129,7 +129,7 @@ fun DataCreditsScreen(
             license = "Frie data fra DMI – se dmi.dk/friedata",
             description = stringResource(R.string.credit_dmi_desc),
             url = "https://www.dmi.dk/friedata",
-            icon = Icons.Default.Water,
+            icon = Icons.Rounded.Water,
             iconTint = danskStiColors.water
         ),
         DataCreditItem(
@@ -138,7 +138,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_kds_license),
             description = stringResource(R.string.credit_kds_desc),
             url = "https://dataforsyningen.dk/",
-            icon = Icons.Default.Map,
+            icon = Icons.Rounded.Map,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -147,7 +147,7 @@ fun DataCreditsScreen(
             license = "Open Database License (ODbL) © OpenStreetMap contributors • CC-BY-SA OpenTopoMap • Thunderforest Terms of Service",
             description = stringResource(R.string.credit_friluftskort_desc),
             url = "https://www.thunderforest.com/maps/outdoors/",
-            icon = Icons.Default.Explore,
+            icon = Icons.Rounded.Explore,
             iconTint = danskStiColors.success
         ),
         DataCreditItem(
@@ -156,7 +156,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_marked_routes_license),
             description = stringResource(R.string.credit_marked_routes_desc),
             url = "https://wiki.openstreetmap.org/wiki/Tag:route%3Dhiking",
-            icon = Icons.Default.Explore,
+            icon = Icons.Rounded.Explore,
             iconTint = danskStiColors.warning
         ),
         DataCreditItem(
@@ -165,7 +165,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_miljoportal_license),
             description = stringResource(R.string.credit_miljoportal_desc),
             url = "https://arealdata.miljoeportal.dk/",
-            icon = Icons.Default.Forest,
+            icon = Icons.Rounded.Forest,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -174,7 +174,7 @@ fun DataCreditsScreen(
             license = "MIT License © Arndt Brenschede / BRouter contributors (data © OpenStreetMap ODbL)",
             description = stringResource(R.string.credit_brouter_desc),
             url = "https://brouter.de/",
-            icon = Icons.Default.Explore,
+            icon = Icons.Rounded.Explore,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -183,7 +183,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_photon_license),
             description = stringResource(R.string.credit_photon_desc),
             url = "https://photon.komoot.io/",
-            icon = Icons.Default.Map,
+            icon = Icons.Rounded.Map,
             iconTint = danskStiColors.plannedRoute
         ),
         DataCreditItem(
@@ -192,7 +192,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_wikimedia_license),
             description = stringResource(R.string.credit_wikimedia_desc),
             url = "https://commons.wikimedia.org/",
-            icon = Icons.Default.Landscape,
+            icon = Icons.Rounded.Landscape,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -201,7 +201,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_natural_earth_license),
             description = stringResource(R.string.credit_natural_earth_desc),
             url = "https://www.naturalearthdata.com/",
-            icon = Icons.Default.Map,
+            icon = Icons.Rounded.Map,
             iconTint = colorScheme.primary
         ),
         DataCreditItem(
@@ -210,7 +210,7 @@ fun DataCreditsScreen(
             license = stringResource(R.string.credit_figtree_license),
             description = stringResource(R.string.credit_figtree_desc),
             url = "https://github.com/erikdkennedy/figtree",
-            icon = Icons.Default.TextFields,
+            icon = Icons.Rounded.TextFields,
             iconTint = colorScheme.primary
         )
     )
@@ -242,7 +242,7 @@ fun DataCreditsScreen(
                         modifier = Modifier.testTag("credits_back_button")
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back)
                         )
                     }
@@ -360,7 +360,7 @@ fun DataCreditsScreen(
                         Spacer(modifier = Modifier.height(2.dp))
 
                         // Link button
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = {
                                 try {
                                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(credit.url))
@@ -371,7 +371,6 @@ fun DataCreditsScreen(
                                     com.example.ui.components.AppMessages.show(openLinkErrorText)
                                 }
                             },
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier.align(Alignment.End).testTag("credit_link_${credit.title.take(10).replace(" ", "_")}"),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
                         ) {
@@ -380,7 +379,7 @@ fun DataCreditsScreen(
                                 style = MaterialTheme.typography.labelMedium
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Icon(imageVector = Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(imageVector = Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                         }
                     }
                 }

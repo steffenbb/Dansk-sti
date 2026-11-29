@@ -36,19 +36,19 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocalCafe
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.LocalDrink
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Wc
+import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.LocalDrink
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ShoppingBag
+import androidx.compose.material.icons.rounded.ShoppingCart
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Wc
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -479,16 +479,15 @@ internal fun NavigationExpandedAheadDrawer(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = { viewModel.exportDayGpx(context, currentDay) },
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier
                                 .weight(1f)
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .testTag("export_day_gpx_button"),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
                         ) {
-                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(stringResource(R.string.ui_navigationscreen_dags_spor_gpx_69), style = MaterialTheme.typography.labelSmall, maxLines = 1)
                         }
@@ -496,23 +495,21 @@ internal fun NavigationExpandedAheadDrawer(
                         Button(
                             onClick = { viewModel.exportWholeTripGpx(context) },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier
                                 .weight(1f)
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .testTag("export_whole_trip_gpx_button"),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
                         ) {
-                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(stringResource(R.string.ui_navigationscreen_hele_turen_gpx_70), style = MaterialTheme.typography.labelSmall, maxLines = 1)
                         }
                     }
 
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { viewModel.shareCurrentLocation(context) },
                         enabled = hasGpsFix,
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
@@ -520,7 +517,7 @@ internal fun NavigationExpandedAheadDrawer(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Icon(
-                            Icons.Default.MyLocation,
+                            Icons.Rounded.MyLocation,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = if (hasGpsFix) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outline
@@ -568,7 +565,7 @@ internal fun NavigationExpandedAheadDrawer(
                                         .testTag("export_day_${dayStat.dayNumber}_button")
                                 ) {
                                     Icon(
-                                        Icons.Default.Share,
+                                        Icons.Rounded.Share,
                                         contentDescription = stringResource(R.string.ui_navigationscreen_eksporter_dag_73, dayStat.dayNumber),
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.primary
@@ -603,9 +600,9 @@ internal fun DayProgressBarWithIcons(progressFraction: Float, stops: List<DayPro
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = when (stop.type) {
-                            "WATER" -> Icons.Default.LocalDrink
-                            "SHOP" -> Icons.Default.ShoppingCart
-                            else -> Icons.Default.Cabin
+                            "WATER" -> Icons.Rounded.LocalDrink
+                            "SHOP" -> Icons.Rounded.ShoppingCart
+                            else -> Icons.Rounded.Cabin
                         },
                         contentDescription = stop.name, tint = stopColor, modifier = Modifier.size(12.dp)
                     )
@@ -626,14 +623,14 @@ fun AheadItemRow(item: AheadOnRouteItem) {
         Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = when (item.type) {
-                    "SHELTER" -> Icons.Default.Cabin
-                    "WATER" -> Icons.Default.LocalDrink
-                    "TOILET" -> Icons.Default.Wc
-                    "SHOP" -> Icons.Default.ShoppingBag
-                    "WARNING" -> Icons.Default.Warning
-                    "HIGHLIGHT" -> Icons.Default.Landscape
-                    "CAFE" -> Icons.Default.LocalCafe
-                    else -> Icons.Default.Navigation
+                    "SHELTER" -> Icons.Rounded.Cabin
+                    "WATER" -> Icons.Rounded.LocalDrink
+                    "TOILET" -> Icons.Rounded.Wc
+                    "SHOP" -> Icons.Rounded.ShoppingBag
+                    "WARNING" -> Icons.Rounded.Warning
+                    "HIGHLIGHT" -> Icons.Rounded.Landscape
+                    "CAFE" -> Icons.Rounded.LocalCafe
+                    else -> Icons.Rounded.Navigation
                 },
                 contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp)
             )

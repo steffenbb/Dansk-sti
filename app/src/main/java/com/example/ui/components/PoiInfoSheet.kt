@@ -25,29 +25,29 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddLocationAlt
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DirectionsBus
-import androidx.compose.material.icons.filled.DirectionsWalk
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Wc
-import androidx.compose.material.icons.filled.LocalCafe
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Deck
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.BeachAccess
-import androidx.compose.material.icons.filled.MonitorHeart
-import androidx.compose.material.icons.filled.LocalPharmacy
-import androidx.compose.material.icons.filled.Hotel
+import androidx.compose.material.icons.rounded.AddLocationAlt
+import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DirectionsBus
+import androidx.compose.material.icons.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ShoppingCart
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Wc
+import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Deck
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.BeachAccess
+import androidx.compose.material.icons.rounded.MonitorHeart
+import androidx.compose.material.icons.rounded.LocalPharmacy
+import androidx.compose.material.icons.rounded.Hotel
 import androidx.compose.material.icons.outlined.WaterDrop as OutlinedWaterDrop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -134,23 +134,23 @@ fun PoiInfoSheet(
     }
 
     val iconVector = when (poiData.rawType.lowercase()) {
-        "shelter" -> Icons.Default.NightShelter
-        "tent", "fri_teltning" -> Icons.Default.Forest
-        "water", "drinking_water", "vand" -> Icons.Default.WaterDrop
-        "toilet", "toilets" -> Icons.Default.Wc
-        "shop", "supermarket", "indkoeb" -> Icons.Default.ShoppingCart
-        "transit", "station", "ferry", "bus_stop" -> Icons.Default.DirectionsBus
+        "shelter" -> Icons.Rounded.NightShelter
+        "tent", "fri_teltning" -> Icons.Rounded.Forest
+        "water", "drinking_water", "vand" -> Icons.Rounded.WaterDrop
+        "toilet", "toilets" -> Icons.Rounded.Wc
+        "shop", "supermarket", "indkoeb" -> Icons.Rounded.ShoppingCart
+        "transit", "station", "ferry", "bus_stop" -> Icons.Rounded.DirectionsBus
         // Phase C: new OSM place types
-        "cafe" -> Icons.Default.LocalCafe
+        "cafe" -> Icons.Rounded.LocalCafe
         "water_likely" -> Icons.Outlined.OutlinedWaterDrop
-        "firepit" -> Icons.Default.LocalFireDepartment
-        "picnic" -> Icons.Default.Deck
-        "highlight" -> Icons.Default.Landscape
-        "beach" -> Icons.Default.BeachAccess
-        "aed" -> Icons.Default.MonitorHeart
-        "pharmacy" -> Icons.Default.LocalPharmacy
-        "accommodation" -> Icons.Default.Hotel
-        else -> Icons.Default.Place
+        "firepit" -> Icons.Rounded.LocalFireDepartment
+        "picnic" -> Icons.Rounded.Deck
+        "highlight" -> Icons.Rounded.Landscape
+        "beach" -> Icons.Rounded.BeachAccess
+        "aed" -> Icons.Rounded.MonitorHeart
+        "pharmacy" -> Icons.Rounded.LocalPharmacy
+        "accommodation" -> Icons.Rounded.Hotel
+        else -> Icons.Rounded.Place
     }
 
     val badgeColor = when (poiData.rawType.lowercase()) {
@@ -167,7 +167,7 @@ fun PoiInfoSheet(
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = com.example.ui.theme.SheetShape,
         modifier = Modifier.testTag("poi_info_sheet")
     ) {
         Column(
@@ -230,7 +230,7 @@ fun PoiInfoSheet(
                         .testTag("poi_info_close_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.poi_sheet_close_cd)
                     )
                 }
@@ -256,7 +256,7 @@ fun PoiInfoSheet(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.DirectionsWalk,
+                                imageVector = Icons.Rounded.DirectionsWalk,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)
@@ -313,7 +313,7 @@ fun PoiInfoSheet(
                                 ) {
                                     Text(stringResource(R.string.poi_sheet_open_link), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
+                                    Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -349,7 +349,7 @@ fun PoiInfoSheet(
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             }
                         }
                     }
@@ -413,13 +413,12 @@ fun PoiInfoSheet(
                         onDismiss()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = stiColors.overnight),
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .testTag("btn_poi_overnat_her")
                 ) {
-                    Icon(Icons.Default.NightShelter, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.NightShelter, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.poi_sheet_overnight_here), fontWeight = FontWeight.Bold)
                 }
@@ -436,14 +435,13 @@ fun PoiInfoSheet(
                         onDismiss()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
                         .testTag("poi_info_route_here_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Route,
+                        imageVector = Icons.Rounded.Route,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -460,7 +458,6 @@ fun PoiInfoSheet(
                         onAddToRoute(poiData.lat, poiData.lng, poiData.name)
                         onDismiss()
                     },
-                    shape = com.example.ui.theme.CardShape,
                     border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
                     modifier = Modifier
                         .weight(1f)
@@ -468,7 +465,7 @@ fun PoiInfoSheet(
                         .testTag("poi_info_add_to_route_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.AddLocationAlt,
+                        imageVector = Icons.Rounded.AddLocationAlt,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -490,7 +487,7 @@ fun PoiInfoSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         scope.launch {
                             val entity = UserCustomWaypointEntity(
@@ -509,14 +506,13 @@ fun PoiInfoSheet(
                             Toast.makeText(context, savedToastMsg, Toast.LENGTH_SHORT).show()
                         }
                     },
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
                         .testTag("poi_info_save_button")
                 ) {
                     Icon(
-                        imageVector = if (isSaved) Icons.Default.Check else Icons.Default.BookmarkAdd,
+                        imageVector = if (isSaved) Icons.Rounded.Check else Icons.Rounded.BookmarkAdd,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -527,7 +523,7 @@ fun PoiInfoSheet(
                     )
                 }
 
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         val osmUrl = String.format(
                             Locale.US,
@@ -562,14 +558,13 @@ fun PoiInfoSheet(
                             Toast.makeText(context, cannotShareMsg, Toast.LENGTH_SHORT).show()
                         }
                     },
-                    shape = com.example.ui.theme.CardShape,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp)
                         .testTag("poi_info_share_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Icons.Rounded.Share,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )

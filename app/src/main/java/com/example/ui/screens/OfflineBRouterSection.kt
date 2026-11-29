@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -84,7 +84,7 @@ internal fun OfflineBRouterDenmarkCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = if (brouterState.isAllDownloaded) Icons.Default.CheckCircle else Icons.Default.Route,
+                            imageVector = if (brouterState.isAllDownloaded) Icons.Rounded.CheckCircle else Icons.Rounded.Route,
                             contentDescription = null,
                             tint = colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -173,7 +173,7 @@ internal fun OfflineBRouterDenmarkCard(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
                     ) {
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = { viewModel.cancelBRouterDownload() },
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             modifier = Modifier.testTag("btn_brouter_cancel")
@@ -198,7 +198,7 @@ internal fun OfflineBRouterDenmarkCard(
                         fontWeight = FontWeight.Medium
                     )
                     Icon(
-                        imageVector = if (isSegmentsExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        imageVector = if (isSegmentsExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                         contentDescription = null,
                         tint = colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -223,7 +223,7 @@ internal fun OfflineBRouterDenmarkCard(
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = if (isSegDownloaded) Icons.Default.CheckCircle else Icons.Default.CloudDownload,
+                                        imageVector = if (isSegDownloaded) Icons.Rounded.CheckCircle else Icons.Rounded.CloudDownload,
                                         contentDescription = null,
                                         tint = if (isSegDownloaded) colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                         modifier = Modifier.size(16.dp)
@@ -255,7 +255,7 @@ internal fun OfflineBRouterDenmarkCard(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Wifi,
+                            imageVector = Icons.Rounded.Wifi,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
@@ -292,11 +292,10 @@ internal fun OfflineBRouterDenmarkCard(
                         Button(
                             onClick = { viewModel.updateBRouterData() },
                             colors = ButtonDefaults.buttonColors(containerColor = colorScheme.primary),
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier.testTag("btn_brouter_update")
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                imageVector = Icons.Rounded.Refresh,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -308,13 +307,12 @@ internal fun OfflineBRouterDenmarkCard(
                     Button(
                         onClick = { viewModel.downloadBRouterData() },
                         colors = ButtonDefaults.buttonColors(containerColor = colorScheme.primary),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("btn_brouter_download")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CloudDownload,
+                            imageVector = Icons.Rounded.CloudDownload,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )

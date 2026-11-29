@@ -21,9 +21,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -270,7 +270,6 @@ internal fun RouteBuilderBasicDialogs(
                     Button(
                         onClick = { viewModel.onTrailTapStartHer() },
                         colors = ButtonDefaults.buttonColors(containerColor = danskStiColors.success),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 40.dp)
@@ -282,7 +281,6 @@ internal fun RouteBuilderBasicDialogs(
                     Button(
                         onClick = { viewModel.onTrailTapSlutHer() },
                         colors = ButtonDefaults.buttonColors(containerColor = danskStiColors.danger),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 40.dp)
@@ -294,26 +292,24 @@ internal fun RouteBuilderBasicDialogs(
                     Button(
                         onClick = { viewModel.onTrailTapOvernatHer() },
                         colors = ButtonDefaults.buttonColors(containerColor = danskStiColors.overnight),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 40.dp)
                             .testTag("btn_trail_tap_overnight_here")
                     ) {
-                        Icon(Icons.Default.NightShelter, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.NightShelter, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.ui_routebuilderscreen_overnat_her_126), fontWeight = FontWeight.Bold)
                     }
 
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { viewModel.onTrailTapTilfoejPunkt() },
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 40.dp)
                             .testTag("btn_trail_tap_add_point")
                     ) {
-                        Icon(Icons.Default.Place, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.ui_routebuilderscreen_tilf_j_punkt_127), fontWeight = FontWeight.Bold)
                     }
@@ -363,7 +359,7 @@ internal fun RouteBuilderBasicDialogs(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(Icons.Default.NightShelter, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Rounded.NightShelter, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(stringResource(R.string.ui_routebuilderscreen_skift_overnatning_121), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 }
             },
@@ -410,10 +406,9 @@ internal fun RouteBuilderBasicDialogs(
                                     }
                                     Button(
                                         onClick = { viewModel.replaceOvernightWaypoint(cand) },
-                                        shape = com.example.ui.theme.ChipShape,
                                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                        modifier = Modifier.heightIn(min = 30.dp)
+                                        modifier = Modifier.heightIn(min = 40.dp)
                                     ) {
                                         Text(stringResource(R.string.ui_routebuilderscreen_v_lg_132), style = MaterialTheme.typography.bodySmall)
                                     }
@@ -550,7 +545,7 @@ internal fun TripSettingsDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Default.Tune, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Rounded.Tune, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(stringResource(R.string.ui_routebuilderscreen_indstillinger_for_turen_102), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             }
         },
@@ -704,7 +699,6 @@ internal fun TripSettingsDialog(
                         ).forEach { (key, label) ->
                             OutlinedButton(
                                 onClick = { overnightPref = key },
-                                shape = com.example.ui.theme.ChipShape,
                                 colors = if (overnightPref == key) {
                                     ButtonDefaults.outlinedButtonColors(
                                         containerColor = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
@@ -716,7 +710,7 @@ internal fun TripSettingsDialog(
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                 modifier = Modifier
                                     .weight(1f)
-                                    .heightIn(min = 34.dp)
+                                    .heightIn(min = 40.dp)
                             ) {
                                 Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                             }

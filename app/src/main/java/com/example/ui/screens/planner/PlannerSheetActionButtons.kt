@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Loop
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -141,7 +141,7 @@ internal fun PlannerSheetActionButtonGrid(
                 } else {
                     stringResource(R.string.planner_suggest_overnights)
                 },
-                icon = Icons.Default.NightShelter,
+                icon = Icons.Rounded.NightShelter,
                 isPrimary = true,
                 primaryContainerColor = primaryColor,
                 enabled = visibleWaypointsCount >= 2 && !uiState.isFindingOvernight,
@@ -157,7 +157,7 @@ internal fun PlannerSheetActionButtonGrid(
                 } else {
                     stringResource(R.string.planner_btn_start)
                 },
-                icon = Icons.Default.Navigation,
+                icon = Icons.Rounded.Navigation,
                 isPrimary = true,
                 primaryContainerColor = plannedRouteColor,
                 enabled = visibleWaypointsCount >= 2 && !uiState.isSaving && !uiState.isStarting,
@@ -169,7 +169,7 @@ internal fun PlannerSheetActionButtonGrid(
             PlannerActionItemSpec(
                 testTag = "btn_sheet_trip_settings",
                 label = stringResource(R.string.planner_btn_settings),
-                icon = Icons.Default.Tune,
+                icon = Icons.Rounded.Tune,
                 isPrimary = false,
                 enabled = true,
                 onClick = onOpenTripSettings
@@ -180,7 +180,7 @@ internal fun PlannerSheetActionButtonGrid(
                 PlannerActionItemSpec(
                     testTag = "btn_open_rundtur",
                     label = stringResource(R.string.planner_btn_rundtur),
-                    icon = Icons.Default.Loop,
+                    icon = Icons.Rounded.Loop,
                     isPrimary = false,
                     enabled = true,
                     onClick = onOpenRundturDialog
@@ -191,7 +191,7 @@ internal fun PlannerSheetActionButtonGrid(
             PlannerActionItemSpec(
                 testTag = "btn_open_nearest_poi",
                 label = stringResource(R.string.planner_btn_nearest),
-                icon = Icons.Default.Explore,
+                icon = Icons.Rounded.Explore,
                 isPrimary = false,
                 enabled = true,
                 onClick = onOpenNearestPoiDialog
@@ -201,7 +201,7 @@ internal fun PlannerSheetActionButtonGrid(
             PlannerActionItemSpec(
                 testTag = "btn_share_route_sheet",
                 label = stringResource(R.string.action_share),
-                icon = Icons.Default.Share,
+                icon = Icons.Rounded.Share,
                 isPrimary = false,
                 enabled = visibleWaypointsCount >= 2,
                 onClick = onShareRoute

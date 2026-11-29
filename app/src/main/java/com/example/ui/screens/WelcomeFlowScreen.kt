@@ -31,9 +31,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Hiking
-import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Hiking
+import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Cottage
 import androidx.compose.material.icons.outlined.Route
@@ -184,7 +184,7 @@ fun WelcomeFlowScreen(
                 when (page) {
                     0, 1 -> Button(
                         onClick = hapticClick { page += 1 },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("welcome_next")
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("welcome_next")
                     ) {
                         Text(
                             stringResource(if (page == 0) R.string.welcome_start else R.string.welcome_next),
@@ -195,14 +195,14 @@ fun WelcomeFlowScreen(
                         if (locationGranted) {
                             Button(
                                 onClick = hapticClick { finish(false) },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("welcome_finish")
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("welcome_finish")
                             ) { Text(stringResource(R.string.welcome_start), fontWeight = FontWeight.Bold) }
                         } else {
                             Button(
                                 onClick = hapticClick {
                                     permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
                                 },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("welcome_allow_location")
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("welcome_allow_location")
                             ) { Text(stringResource(R.string.welcome_location_allow), fontWeight = FontWeight.Bold) }
                             TextButton(
                                 onClick = { finish(false) },
@@ -225,7 +225,7 @@ private fun WelcomeIntroPage() {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(96.dp)) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.Hiking, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(52.dp))
+                Icon(Icons.Rounded.Hiking, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(52.dp))
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
@@ -282,10 +282,12 @@ private fun WelcomePreferencesPage(
                 val selected = dailyKm.toInt() == km
                 FilterChip(
                     selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
+                colors = com.example.ui.components.StiChips.colors(),
                     onClick = hapticClick { onDailyKm(km.toDouble()) },
                     label = { Text(stringResource(R.string.welcome_km_chip_fmt, km)) },
                     leadingIcon = if (selected) {
-                        { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                        { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
                     } else null,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("welcome_daily_km_$km")
                 )
@@ -303,10 +305,12 @@ private fun WelcomePreferencesPage(
                 val selected = choice in overnight
                 FilterChip(
                     selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
+                colors = com.example.ui.components.StiChips.colors(),
                     onClick = hapticClick { onToggleOvernight(choice) },
                     label = { Text(stringResource(label)) },
                     leadingIcon = if (selected) {
-                        { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                        { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
                     } else null,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("welcome_overnight_${choice.name.lowercase()}")
                 )
@@ -326,7 +330,7 @@ private fun WelcomeLocationPage(locationGranted: Boolean) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(96.dp)) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.MyLocation, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(48.dp))
+                Icon(Icons.Rounded.MyLocation, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(48.dp))
             }
         }
         Spacer(modifier = Modifier.height(24.dp))

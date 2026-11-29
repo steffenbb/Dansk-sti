@@ -17,9 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -68,85 +68,29 @@ fun KigTegnSegmentedToggle(
     onModeChange: (PlannerInteractionMode) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val kigTegnHaptics = com.example.ui.components.rememberHaptics()
-    Surface(
+    // Style batch S3: the shared segmented control, floating over the map
+    com.example.ui.components.StiSegmentedControl(
+        segments = listOf(
+            com.example.ui.components.StiSegment(
+                label = stringResource(R.string.planner_mode_kig),
+                icon = Icons.Rounded.Visibility,
+                testTag = "mode_kig_button",
+                contentDescription = stringResource(R.string.planner_mode_kig_cd)
+            ),
+            com.example.ui.components.StiSegment(
+                label = stringResource(R.string.planner_mode_tegn),
+                icon = Icons.Rounded.TouchApp,
+                testTag = "mode_tegn_button",
+                contentDescription = stringResource(R.string.planner_mode_tegn_cd)
+            )
+        ),
+        selectedIndex = if (interactionMode == PlannerInteractionMode.KIG) 0 else 1,
+        onSelect = { onModeChange(if (it == 0) PlannerInteractionMode.KIG else PlannerInteractionMode.TEGN) },
+        floating = true,
         modifier = modifier
             .heightIn(min = 48.dp)
-            .testTag("kig_tegn_toggle"),
-        shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
-        tonalElevation = 4.dp,
-        shadowElevation = 4.dp
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(4.dp)
-                .heightIn(min = 40.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val isKig = interactionMode == PlannerInteractionMode.KIG
-            val kigCd = stringResource(R.string.planner_mode_kig_cd)
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 40.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(
-                        if (isKig) MaterialTheme.colorScheme.primary else Color.Transparent
-                    )
-                    .clickable { kigTegnHaptics(com.example.ui.components.HapticKind.TICK); onModeChange(PlannerInteractionMode.KIG) }
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-                    .semantics { contentDescription = kigCd }
-                    .testTag("mode_kig_button"),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Visibility,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = if (isKig) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.planner_mode_kig),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (isKig) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            val isTegn = interactionMode == PlannerInteractionMode.TEGN
-            val tegnCd = stringResource(R.string.planner_mode_tegn_cd)
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 40.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(
-                        if (isTegn) MaterialTheme.colorScheme.primary else Color.Transparent
-                    )
-                    .clickable { kigTegnHaptics(com.example.ui.components.HapticKind.TICK); onModeChange(PlannerInteractionMode.TEGN) }
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-                    .semantics { contentDescription = tegnCd }
-                    .testTag("mode_tegn_button"),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.TouchApp,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = if (isTegn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.planner_mode_tegn),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (isTegn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        }
-    }
+            .testTag("kig_tegn_toggle")
+    )
 }
 
 /**
@@ -678,7 +622,7 @@ fun RouteBuilderPinDragOverlay(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.planner_trash_drop_cd),
                         tint = if (drag.isOverTrashZone) scheme.onError else scheme.inverseOnSurface,
                         modifier = Modifier.size(if (drag.isOverTrashZone) 28.dp else 24.dp)

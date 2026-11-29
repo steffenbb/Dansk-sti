@@ -8,21 +8,24 @@ import androidx.compose.ui.unit.dp
 // Requirement A:
 // - Shapes: cards 16 dp, sheets 28 dp top corners, map buttons 48 dp circles with shadow
 // - Spacing on a 4 dp grid, minimum touch target 48 dp
+// Style batch S3: one shape scale – 8 badges · 12 inputs and tiles · 20 cards · 28 sheets and
+// dialogs · pill for buttons, chips, segmented controls and search fields.
+val PillShape = RoundedCornerShape(percent = 50)
+
 val Shapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(16.dp), // 16 dp on cards
-    large = RoundedCornerShape(28.dp),  // 28 dp on sheets
-    extraLarge = RoundedCornerShape(28.dp)
+    extraSmall = RoundedCornerShape(8.dp),
+    small = PillShape,                     // chips (Material's chip shape is shapes.small)
+    medium = RoundedCornerShape(20.dp),    // cards
+    large = RoundedCornerShape(28.dp),     // sheets
+    extraLarge = RoundedCornerShape(28.dp) // dialogs
 )
 
-val CardShape = RoundedCornerShape(16.dp)
-// UI audit batch 1: shared corner tokens (were 12 different literal radii)
-val ChipShape = RoundedCornerShape(8.dp)   // chips, small labels, inner rows
-val TileShape = RoundedCornerShape(12.dp)  // inner tiles, buttons, list rows (was 10 or 12)
+val CardShape = RoundedCornerShape(20.dp)
+val ChipShape = RoundedCornerShape(8.dp)   // badges, small labels, inner rows
+val TileShape = RoundedCornerShape(12.dp)  // inner tiles, list rows, inputs
 val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 val SheetTopShape = SheetShape
-val ButtonShape = RoundedCornerShape(16.dp)
+val ButtonShape = PillShape
 val MapButtonShape = CircleShape
 val MapButtonSize = 48.dp
 val MapButtonShadowElevation = 6.dp

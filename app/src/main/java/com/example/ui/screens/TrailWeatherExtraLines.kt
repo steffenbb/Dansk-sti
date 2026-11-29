@@ -2,10 +2,10 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.Thunderstorm
-import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material.icons.rounded.Thunderstorm
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -38,7 +38,7 @@ fun TrailWeatherExtraLines(weather: TrailWeatherInfo) {
     Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         weather.windSpeedMs?.let { speed ->
             val speedText = String.format(appLocale, "%.1f", speed)
-            com.example.ui.components.IconFactLine(Icons.Default.Air, MaterialTheme.colorScheme.onSurfaceVariant) {
+            com.example.ui.components.IconFactLine(Icons.Rounded.Air, MaterialTheme.colorScheme.onSurfaceVariant) {
                 Text(
                     text = weather.windDirectionDeg?.let {
                         stringResource(R.string.weather_wind_from_fmt, speedText, WindAssessment.compassDanish(it))
@@ -52,7 +52,7 @@ fun TrailWeatherExtraLines(weather: TrailWeatherInfo) {
         val temp = weather.tempC
         val feels = weather.apparentTempC
         if (temp != null && feels != null && abs(feels - temp) >= 2.0) {
-            com.example.ui.components.IconFactLine(Icons.Default.Thermostat, MaterialTheme.colorScheme.onSurfaceVariant) {
+            com.example.ui.components.IconFactLine(Icons.Rounded.Thermostat, MaterialTheme.colorScheme.onSurfaceVariant) {
                 Text(
                     text = stringResource(R.string.weather_feels_like_fmt, feels.roundToInt()),
                     style = MaterialTheme.typography.bodySmall,
@@ -63,7 +63,7 @@ fun TrailWeatherExtraLines(weather: TrailWeatherInfo) {
         }
         weather.uvIndexMaxToday?.let { uv ->
             uvLevelRes(uv)?.let { res ->
-                com.example.ui.components.IconFactLine(Icons.Default.WbSunny, if (uv >= 6.0) DanskStiTheme.colors.warning else MaterialTheme.colorScheme.onSurfaceVariant) {
+                com.example.ui.components.IconFactLine(Icons.Rounded.WbSunny, if (uv >= 6.0) DanskStiTheme.colors.warning else MaterialTheme.colorScheme.onSurfaceVariant) {
                     Text(
                         text = stringResource(res, String.format(appLocale, "%.0f", uv)),
                         style = MaterialTheme.typography.bodySmall,
@@ -74,7 +74,7 @@ fun TrailWeatherExtraLines(weather: TrailWeatherInfo) {
             }
         }
         weather.severeAlert?.let { alert ->
-            com.example.ui.components.IconFactLine(Icons.Default.Thunderstorm, DanskStiTheme.colors.danger) {
+            com.example.ui.components.IconFactLine(Icons.Rounded.Thunderstorm, DanskStiTheme.colors.danger) {
                 Text(
                     text = alert,
                     style = MaterialTheme.typography.bodySmall,

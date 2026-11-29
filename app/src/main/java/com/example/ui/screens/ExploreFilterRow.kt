@@ -17,12 +17,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -119,7 +119,7 @@ fun ExploreFilterRow(
                 selected = true,
                 onClick = hapticClick { viewModel.clearSortPlace() },
                 label = { Text(stringResource(R.string.explore_near_place_fmt, placeName), style = MaterialTheme.typography.labelMedium) },
-                trailingIcon = { Icon(Icons.Default.Close, contentDescription = stringResource(R.string.explore_near_place_clear_cd), modifier = Modifier.size(16.dp)) },
+                trailingIcon = { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.explore_near_place_clear_cd), modifier = Modifier.size(16.dp)) },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("explore_near_place_chip")
             )
         }
@@ -128,9 +128,10 @@ fun ExploreFilterRow(
             val hasRegion = selectedRegion != null && selectedRegion != "Alle"
             FilterChip(
                 selected = hasRegion,
+                border = com.example.ui.components.StiChips.border(hasRegion),
                 onClick = hapticClick { showRegionMenu = true },
                 label = { Text(if (hasRegion) selectedRegion!! else stringResource(R.string.explore_filter_region), style = MaterialTheme.typography.labelMedium) },
-                trailingIcon = { Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                trailingIcon = { Icon(Icons.Rounded.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 colors = chipColors,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("filter_chip_region")
             )
@@ -152,9 +153,10 @@ fun ExploreFilterRow(
             val hasLength = lengthFilter != LengthFilter.ALL
             FilterChip(
                 selected = hasLength,
+                border = com.example.ui.components.StiChips.border(hasLength),
                 onClick = hapticClick { showLengthMenu = true },
                 label = { Text(if (hasLength) lengthFilter.label else stringResource(R.string.explore_filter_length), style = MaterialTheme.typography.labelMedium) },
-                trailingIcon = { Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                trailingIcon = { Icon(Icons.Rounded.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 colors = chipColors,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("filter_chip_length")
             )
@@ -173,8 +175,9 @@ fun ExploreFilterRow(
 
         FilterChip(
             selected = sheetCount > 0,
+                border = com.example.ui.components.StiChips.border(sheetCount > 0),
             onClick = hapticClick { showFilterSheet = true },
-            leadingIcon = { Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(16.dp)) },
+            leadingIcon = { Icon(Icons.Rounded.Tune, contentDescription = null, modifier = Modifier.size(16.dp)) },
             label = {
                 Text(
                     if (sheetCount > 0) stringResource(R.string.explore_filters_count_fmt, sheetCount) else stringResource(R.string.explore_filters),
@@ -188,10 +191,11 @@ fun ExploreFilterRow(
         Box {
             FilterChip(
                 selected = trailSort != TrailSort.STANDARD,
+                border = com.example.ui.components.StiChips.border(trailSort != TrailSort.STANDARD),
                 onClick = hapticClick { showSortMenu = true },
-                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Sort, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 label = { Text(sortLabel(trailSort), style = MaterialTheme.typography.labelMedium) },
-                trailingIcon = { Icon(Icons.Default.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                trailingIcon = { Icon(Icons.Rounded.ExpandMore, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 colors = chipColors,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("filter_chip_sort")
             )
@@ -203,7 +207,7 @@ fun ExploreFilterRow(
                         text = { Text(sortLabel(option)) },
                         enabled = enabled,
                         leadingIcon = if (option == trailSort) {
-                            { Icon(Icons.Default.Check, contentDescription = null) }
+                            { Icon(Icons.Rounded.Check, contentDescription = null) }
                         } else null,
                         onClick = {
                             viewModel.setTrailSort(option)
@@ -217,13 +221,11 @@ fun ExploreFilterRow(
 
         FilterChip(
             selected = showNearbySheet,
+                border = com.example.ui.components.StiChips.border(showNearbySheet),
             onClick = hapticClick { onNearMe() },
-            leadingIcon = { Icon(Icons.Default.MyLocation, contentDescription = null, modifier = Modifier.size(16.dp)) },
+            leadingIcon = { Icon(Icons.Rounded.MyLocation, contentDescription = null, modifier = Modifier.size(16.dp)) },
             label = { Text(stringResource(R.string.explore_section_near_you), style = MaterialTheme.typography.labelMedium) },
-            colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.secondary,
-                selectedLabelColor = MaterialTheme.colorScheme.onSecondary
-            ),
+            colors = com.example.ui.components.StiChips.colors(),
             modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("near_me_button")
         )
     }
@@ -269,7 +271,7 @@ fun ExploreFilterRow(
                 Spacer(modifier = Modifier.height(Spacing.s6))
                 Button(
                     onClick = { showFilterSheet = false },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("explore_filter_show_results")
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("explore_filter_show_results")
                 ) {
                     Text(pluralStringResource(R.plurals.explore_filters_show_results, resultCount, resultCount), fontWeight = FontWeight.Bold)
                 }
@@ -282,15 +284,13 @@ fun ExploreFilterRow(
 private fun SheetFilterChip(selected: Boolean, labelRes: Int, tag: String, onToggle: () -> Unit) {
     FilterChip(
         selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
         onClick = hapticClick { onToggle() },
         label = { Text(stringResource(labelRes)) },
         leadingIcon = if (selected) {
-            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+            { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
         } else null,
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ),
+        colors = com.example.ui.components.StiChips.colors(),
         modifier = Modifier.heightIn(min = 48.dp).testTag(tag)
     )
 }

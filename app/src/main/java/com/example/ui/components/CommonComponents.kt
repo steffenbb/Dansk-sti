@@ -27,8 +27,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -123,9 +123,8 @@ fun OfflineStatusPill(
     val offlineCd = androidx.compose.ui.res.stringResource(com.example.R.string.offline_pill_cd)
     val warningColor = DanskStiTheme.colors.warning
     Surface(
-        shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, warningColor.copy(alpha = 0.7f)),
+        shape = com.example.ui.theme.PillShape,
+        color = MaterialTheme.colorScheme.inverseSurface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         shadowElevation = 2.dp,
         modifier = modifier
             .testTag(testTag)
@@ -279,7 +278,7 @@ fun MapCircleButton(
                 imageVector = icon,
                 contentDescription = contentDescriptionText,
                 tint = fgColor,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
     }
@@ -402,7 +401,6 @@ fun EmptyStateView(
         Spacer(modifier = Modifier.height(Spacing.lg))
         Button(
             onClick = resolvedAction,
-            shape = CardShape,
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
             modifier = Modifier
                 .heightIn(min = MinTouchTargetSize)
@@ -455,7 +453,7 @@ fun ErrorStateView(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                imageVector = Icons.Default.ErrorOutline,
+                imageVector = Icons.Rounded.ErrorOutline,
                 contentDescription = null,
                 tint = dangerColor,
                 modifier = Modifier.size(36.dp)
@@ -471,14 +469,13 @@ fun ErrorStateView(
             Spacer(modifier = Modifier.height(Spacing.lg))
             Button(
                 onClick = onRetry,
-                shape = CardShape,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 modifier = Modifier
                     .heightIn(min = MinTouchTargetSize)
                     .testTag(retryTestTag)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = Icons.Rounded.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )

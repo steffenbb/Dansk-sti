@@ -24,15 +24,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.AltRoute
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.LinearScale
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.automirrored.rounded.AltRoute
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.LinearScale
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -107,7 +107,7 @@ fun CrosshairPlacementOverlay(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Icons.Rounded.Add,
                         contentDescription = crosshairCd,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -183,7 +183,7 @@ fun CrosshairPlacementOverlay(
                     .align(Alignment.Center)
                     .padding(top = 128.dp)
                     .testTag("crosshair_actions_bar"),
-                shape = RoundedCornerShape(24.dp),
+                shape = com.example.ui.theme.PillShape,
                 color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 tonalElevation = 6.dp,
                 shadowElevation = 6.dp
@@ -201,7 +201,7 @@ fun CrosshairPlacementOverlay(
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = Icons.Rounded.Add,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
@@ -209,7 +209,7 @@ fun CrosshairPlacementOverlay(
                         Text(stringResource(R.string.planner_crosshair_add_here), fontWeight = FontWeight.Bold)
                     }
 
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = onCancel,
                         modifier = Modifier
                             .heightIn(min = 48.dp)
@@ -275,7 +275,7 @@ fun PinSelectionActionBar(
                         .testTag("pin_action_bar_close")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.planner_pin_bar_close_cd),
                         modifier = Modifier.size(18.dp)
                     )
@@ -295,7 +295,7 @@ fun PinSelectionActionBar(
                     label = { Text(stringResource(R.string.btn_delete)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Delete,
+                            imageVector = Icons.Rounded.Delete,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.error
@@ -314,7 +314,7 @@ fun PinSelectionActionBar(
                     label = { Text(overnightText) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.NightShelter,
+                            imageVector = Icons.Rounded.NightShelter,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -329,7 +329,7 @@ fun PinSelectionActionBar(
                     label = { Text(legModeText) },
                     leadingIcon = {
                         Icon(
-                            imageVector = if (isStraight) Icons.Default.Route else Icons.Default.LinearScale,
+                            imageVector = if (isStraight) Icons.Rounded.Route else Icons.Rounded.LinearScale,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -343,7 +343,7 @@ fun PinSelectionActionBar(
                     label = { Text(stringResource(R.string.planner_pin_bar_snap_nearest_trail)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.MyLocation,
+                            imageVector = Icons.Rounded.MyLocation,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -357,7 +357,7 @@ fun PinSelectionActionBar(
                     label = { Text(stringResource(R.string.planner_pin_bar_rename)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Edit,
+                            imageVector = Icons.Rounded.Edit,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -427,7 +427,7 @@ fun SelectedLegCard(
                         .testTag("selected_leg_card_close")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.planner_leg_card_close_cd),
                         modifier = Modifier.size(18.dp)
                     )
@@ -441,7 +441,7 @@ fun SelectedLegCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = onToggleMode,
                     modifier = Modifier
                         .weight(1f)
@@ -449,7 +449,7 @@ fun SelectedLegCard(
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 ) {
                     Icon(
-                        imageVector = if (currentMode == LegMode.STRAIGHT) Icons.Default.Route else Icons.Default.LinearScale,
+                        imageVector = if (currentMode == LegMode.STRAIGHT) Icons.Rounded.Route else Icons.Rounded.LinearScale,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -472,7 +472,7 @@ fun SelectedLegCard(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.AltRoute,
+                            imageVector = Icons.AutoMirrored.Rounded.AltRoute,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -493,6 +493,8 @@ fun SelectedLegCard(
                     alternatives.forEach { alt ->
                         FilterChip(
                             selected = false,
+                border = com.example.ui.components.StiChips.border(false),
+                colors = com.example.ui.components.StiChips.colors(),
                             onClick = com.example.ui.components.hapticClick { onSelectAlternative(alt) },
                             label = {
                                 Text(

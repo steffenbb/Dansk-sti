@@ -23,8 +23,8 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -642,7 +642,6 @@ private fun CreateLoopFromHereCard(onClick: () -> Unit) {
             Button(
                 onClick = onClick,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                shape = com.example.ui.theme.TileShape,
                 modifier = Modifier
                     .sizeIn(minHeight = 48.dp)
                     .testTag("create_loop_from_here_button")
@@ -670,7 +669,7 @@ private fun NearYouPermissionCard(onRequestLocation: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
             ) {
                 Icon(
-                    imageVector = Icons.Default.LocationOn,
+                    imageVector = Icons.Rounded.LocationOn,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
@@ -686,7 +685,6 @@ private fun NearYouPermissionCard(onRequestLocation: () -> Unit) {
             Button(
                 onClick = onRequestLocation,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                shape = com.example.ui.theme.TileShape,
                 modifier = Modifier
                     .sizeIn(minHeight = 48.dp)
                     .testTag("enable_location_button")

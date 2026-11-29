@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -99,7 +99,7 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier) {
 @Composable
 fun TrailHeroToggleChip(showingPhoto: Boolean, onToggle: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = com.example.ui.theme.PillShape,
         color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         shadowElevation = 4.dp,
         modifier = Modifier
@@ -108,7 +108,7 @@ fun TrailHeroToggleChip(showingPhoto: Boolean, onToggle: () -> Unit) {
     ) {
         Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = if (showingPhoto) Icons.Default.Map else Icons.Default.PhotoCamera,
+                imageVector = if (showingPhoto) Icons.Rounded.Map else Icons.Rounded.PhotoCamera,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(16.dp)

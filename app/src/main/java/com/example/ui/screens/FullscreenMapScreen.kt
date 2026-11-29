@@ -25,9 +25,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -217,7 +217,7 @@ fun FullscreenMapScreen(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.btn_back),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
@@ -226,7 +226,7 @@ fun FullscreenMapScreen(
 
             trail?.let { t ->
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = com.example.ui.theme.PillShape,
                     color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 4.dp
                 ) {
@@ -279,7 +279,6 @@ fun FullscreenMapScreen(
             Surface(
                 shape = com.example.ui.theme.CardShape,
                 color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                 shadowElevation = 8.dp,
                 modifier = Modifier
                     .align(Alignment.Center)
@@ -290,7 +289,7 @@ fun FullscreenMapScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CloudOff,
+                        imageVector = Icons.Rounded.CloudOff,
                         contentDescription = stringResource(R.string.ui_fullscreenmapscreen_netv_rksfejl_52),
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(36.dp)
@@ -313,12 +312,12 @@ fun FullscreenMapScreen(
                     Button(
                         onClick = { viewModel.loadTrail(trailId) },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.PillShape,
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                         modifier = Modifier.testTag("fullscreen_retry_osm_route_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = Icons.Rounded.Refresh,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )

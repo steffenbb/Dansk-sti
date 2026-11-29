@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -96,7 +96,7 @@ internal fun BRouterOfflineDataCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = if (brouterState.isAllDownloaded) Icons.Default.CheckCircle else Icons.Default.Route,
+                            imageVector = if (brouterState.isAllDownloaded) Icons.Rounded.CheckCircle else Icons.Rounded.Route,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -162,7 +162,7 @@ internal fun BRouterOfflineDataCard(
                         color = MaterialTheme.colorScheme.primary,
                         trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                     )
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { viewModel.cancelBRouterDownload() },
                         modifier = Modifier
                             .align(Alignment.End)
@@ -187,7 +187,7 @@ internal fun BRouterOfflineDataCard(
                         fontWeight = FontWeight.SemiBold
                     )
                     Icon(
-                        imageVector = if (isSegmentsExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        imageVector = if (isSegmentsExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -229,7 +229,7 @@ internal fun BRouterOfflineDataCard(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(text = stringResource(R.string.ui_offlinetrailsscreen_hent_kun_via_wi_fi_89), style = MaterialTheme.typography.bodyMedium)
                     }
@@ -245,10 +245,9 @@ internal fun BRouterOfflineDataCard(
                     Button(
                         onClick = { viewModel.updateBRouterData() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("btn_brouter_update")
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(stringResource(R.string.storage_routing_update))
                     }
@@ -256,10 +255,9 @@ internal fun BRouterOfflineDataCard(
                     Button(
                         onClick = { viewModel.downloadBRouterData() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("btn_brouter_download")
                     ) {
-                        Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(stringResource(R.string.ui_offlinetrailsscreen_hent_rutedata_mb_91, brouterState.totalSizeMb))
                     }
@@ -476,7 +474,7 @@ internal fun SavedPlansModalsAndDialogs(
                     TextButton(onClick = onClearPendingCascadeDelete) {
                         Text(stringResource(R.string.btn_cancel))
                     }
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = {
                             cascadeRoute?.let {
                                 viewModel.deleteCustomRouteWithUndo(it, alsoDeleteOfflineMap = false)

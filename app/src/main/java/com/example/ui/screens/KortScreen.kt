@@ -7,7 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -27,15 +27,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddLocationAlt
-import androidx.compose.material.icons.filled.Sos
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.rounded.AddLocationAlt
+import androidx.compose.material.icons.rounded.Sos
+import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -285,7 +285,7 @@ fun KortScreen(
                     .padding(start = Spacing.s4, end = 76.dp, top = Spacing.s3, bottom = Spacing.s3)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = com.example.ui.theme.PillShape,
                     color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 6.dp,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -300,10 +300,10 @@ fun KortScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = Icons.Rounded.Search,
                             contentDescription = stringResource(R.string.cd_search),
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(22.dp)
+                            modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(Spacing.s2))
                         TextField(
@@ -336,7 +336,7 @@ fun KortScreen(
                                     .testTag("kort_clear_search_button")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Clear,
+                                    imageVector = Icons.Rounded.Clear,
                                     contentDescription = stringResource(R.string.cd_clear_search),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -442,7 +442,7 @@ fun KortScreen(
                                 }
 
                                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s2)) {
-                                    OutlinedButton(
+                                    androidx.compose.material3.FilledTonalButton(
                                         onClick = {
                                             HapticFeedbackHelper.performPinHapticTick(view, "measure_add_center")
                                             val center = mapViewRef?.mapCenter
@@ -450,7 +450,6 @@ fun KortScreen(
                                                 measurePoints.add(GeoPoint(center.latitude, center.longitude))
                                             }
                                         },
-                                        shape = com.example.ui.theme.TileShape,
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                         modifier = Modifier
                                             .sizeIn(minHeight = 48.dp)
@@ -465,14 +464,13 @@ fun KortScreen(
                                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                             contentColor = MaterialTheme.colorScheme.onSurface
                                         ),
-                                        shape = com.example.ui.theme.TileShape,
                                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                         modifier = Modifier
                                             .sizeIn(minHeight = 48.dp)
                                             .testTag("kort_measure_clear_button")
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.DeleteSweep,
+                                            imageVector = Icons.Rounded.DeleteSweep,
                                             contentDescription = stringResource(R.string.map_measure_clear),
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -491,7 +489,7 @@ fun KortScreen(
                 // Floating tool row at the bottom: "Planlæg rute", "Gem punkt", "Mål afstand", "Offline-kort"
                 val toolScrollState = rememberScrollState()
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = com.example.ui.theme.PillShape,
                     color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 8.dp,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -509,7 +507,7 @@ fun KortScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             KortFloatingToolButton(
-                                icon = Icons.Default.Route,
+                                icon = Icons.Rounded.Route,
                                 label = stringResource(R.string.map_tool_plan_route),
                                 isSelected = false,
                                 onClick = { onOpenPlanner(null, null, null) },
@@ -517,7 +515,7 @@ fun KortScreen(
                             )
 
                             KortFloatingToolButton(
-                                icon = Icons.Default.AddLocationAlt,
+                                icon = Icons.Rounded.AddLocationAlt,
                                 label = stringResource(R.string.map_tool_save_point),
                                 isSelected = showSavePointDialog,
                                 onClick = {
@@ -534,7 +532,7 @@ fun KortScreen(
                             )
 
                             KortFloatingToolButton(
-                                icon = Icons.Default.Straighten,
+                                icon = Icons.Rounded.Straighten,
                                 label = stringResource(R.string.map_tool_measure_distance),
                                 isSelected = isMeasuringDistance,
                                 onClick = {
@@ -544,7 +542,7 @@ fun KortScreen(
                             )
 
                             KortFloatingToolButton(
-                                icon = Icons.Default.CloudDownload,
+                                icon = Icons.Rounded.CloudDownload,
                                 label = stringResource(R.string.map_tool_offline_maps),
                                 isSelected = showAreaDownloadDialog,
                                 onClick = {
@@ -582,7 +580,7 @@ fun KortScreen(
                                     .testTag("kort_tool_row_scroll_indicator")
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.padding(2.dp)
@@ -831,7 +829,7 @@ private fun KortSosButton(onClick: () -> Unit, testTag: String) {
             .size(48.dp)
             .testTag(testTag)
     ) {
-        Icon(imageVector = Icons.Default.Sos, contentDescription = stringResource(R.string.map_tool_sos))
+        Icon(imageVector = Icons.Rounded.Sos, contentDescription = stringResource(R.string.map_tool_sos))
     }
 }
 

@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.Hiking
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.Hiking
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -56,7 +56,7 @@ fun ResumeTripCard(trip: ResumableTrip, onContinue: () -> Unit, modifier: Modifi
         modifier = modifier.fillMaxWidth().testTag("library_resume_trip_card")
     ) {
         Row(modifier = Modifier.padding(Spacing.s4), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Hiking, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
+            Icon(Icons.Rounded.Hiking, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
             Spacer(modifier = Modifier.width(Spacing.s3))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -106,7 +106,7 @@ fun OfflineSummaryRow(
             .testTag("library_tab_offline")
     ) {
         Row(modifier = Modifier.padding(horizontal = Spacing.s4, vertical = Spacing.s3), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.CloudDone, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Rounded.CloudDone, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.width(Spacing.s3))
             Text(
                 text = if (count > 0) {
@@ -118,7 +118,7 @@ fun OfflineSummaryRow(
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f).testTag("library_offline_summary_text")
             )
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -127,15 +127,15 @@ fun OfflineSummaryRow(
 @Composable
 fun LibrarySegmentChip(seg: LibrarySegment, count: Int, isSelected: Boolean, onClick: () -> Unit) {
     Surface(
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
-        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+        shape = com.example.ui.theme.PillShape,
+        color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
         border = BorderStroke(
             1.dp,
-            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+            if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier
             .heightIn(min = 48.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+            .clip(com.example.ui.theme.PillShape)
             .clickable(onClick = hapticClick { onClick() })
             .testTag(seg.tag)
     ) {
@@ -148,16 +148,16 @@ fun LibrarySegmentChip(seg: LibrarySegment, count: Int, isSelected: Boolean, onC
                 text = stringResource(seg.titleRes),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
             )
             Surface(
                 shape = androidx.compose.foundation.shape.CircleShape,
-                color = if (isSelected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant
+                color = if (isSelected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerHigh
             ) {
                 Text(
                     text = count.toString(),
                     style = com.example.ui.theme.TabularLabelStyle,
-                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

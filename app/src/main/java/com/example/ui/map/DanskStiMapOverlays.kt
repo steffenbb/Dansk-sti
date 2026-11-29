@@ -18,9 +18,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
@@ -179,7 +179,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
                 .testTag(layersButtonTestTag)
         ) {
             Icon(
-                imageVector = Icons.Default.Layers,
+                imageVector = Icons.Rounded.Layers,
                 contentDescription = stringResource(R.string.ui_danskstimap_kortlag_29)
             )
         }
@@ -196,7 +196,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
                 .testTag(compassButtonTestTag)
         ) {
             Icon(
-                imageVector = Icons.Default.Explore,
+                imageVector = Icons.Rounded.Explore,
                 contentDescription = stringResource(R.string.ui_danskstimap_kompas_nord_op_30),
                 modifier = Modifier.rotate(-currentBearing)
             )
@@ -223,7 +223,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Default.MyLocation,
+                    imageVector = Icons.Rounded.MyLocation,
                     contentDescription = stringResource(R.string.map_btn_my_location)
                 )
             }

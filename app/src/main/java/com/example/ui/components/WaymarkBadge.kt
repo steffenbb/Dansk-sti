@@ -69,7 +69,7 @@ fun WaymarkBadge(
         else -> WaymarkSignInk
     }
 
-    val shape = RoundedCornerShape(6.dp)
+    val shape = com.example.ui.theme.ChipShape
 
     Row(
         modifier = modifier,

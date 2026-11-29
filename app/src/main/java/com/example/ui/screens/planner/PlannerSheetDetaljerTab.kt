@@ -1,5 +1,9 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,10 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -134,7 +138,7 @@ internal fun PlannerDetaljerTabContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Checklist,
+                        imageVector = Icons.Rounded.Checklist,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -201,7 +205,7 @@ internal fun PlannerDetaljerTabContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(10.dp)
-                    .clip(RoundedCornerShape(5.dp))
+                    .clip(com.example.ui.theme.ChipShape)
             ) {
                 if (segments.isEmpty()) {
                     Box(
@@ -438,12 +442,12 @@ fun RoadSectionWarningCard(
             TextButton(
                 onClick = onZoomTo,
                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                modifier = Modifier.heightIn(min = 28.dp)
+                modifier = Modifier.heightIn(min = 40.dp)
             ) {
                 Icon(
-                    Icons.Default.ZoomIn,
+                    Icons.Rounded.ZoomIn,
                     contentDescription = null,
-                    modifier = Modifier.size(14.dp),
+                    modifier = Modifier.size(16.dp),
                     tint = dsColors.overnight
                 )
                 Spacer(modifier = Modifier.width(2.dp))
@@ -484,10 +488,13 @@ fun WaypointWeatherEtaCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = if (weather.isOvernight) "⛺ " else "🏁 ",
-                        style = MaterialTheme.typography.bodyMedium
+                    Icon(
+                        imageVector = if (weather.isOvernight) Icons.Rounded.NightShelter else Icons.Rounded.Flag,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
                     )
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = weather.waypointName,
                         style = MaterialTheme.typography.titleSmall,
@@ -497,7 +504,7 @@ fun WaypointWeatherEtaCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = com.example.ui.theme.ChipShape,
                     color = if (weather.isAfterSunset) dsColors.overnight else MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 ) {
@@ -532,20 +539,23 @@ fun WaypointWeatherEtaCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(R.string.ui_plannerbottomsheet_c_224, weather.weatherIcon ?: "🌤️", weather.tempC.toInt()),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold
+                    com.example.ui.components.IconLabel(
+                        icon = com.example.ui.components.StiIcons.weather(weather.weatherIcon),
+                        text = stringResource(R.string.ui_plannerbottomsheet_c_224, weather.tempC.toInt()),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     if (weather.precipMm != null) {
-                        Text(
+                        com.example.ui.components.IconLabel(
+                            icon = Icons.Rounded.WaterDrop,
                             text = stringResource(R.string.ui_plannerbottomsheet_mm_225, String.format(locale, "%.1f", weather.precipMm)),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     if (weather.windMs != null) {
-                        Text(
+                        com.example.ui.components.IconLabel(
+                            icon = Icons.Rounded.Air,
                             text = stringResource(R.string.ui_plannerbottomsheet_m_s_226, String.format(locale, "%.1f", weather.windMs)),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -572,7 +582,7 @@ fun WaypointWeatherEtaCard(
             if (weather.warningMessage != null) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = com.example.ui.theme.ChipShape,
                     color = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -686,10 +696,9 @@ internal fun PlannerSaveAndStartRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        OutlinedButton(
+        androidx.compose.material3.FilledTonalButton(
             onClick = onOpenSaveDialog,
             enabled = visibleWaypointsCount >= 2 && !isSaving && !isStarting,
-            shape = com.example.ui.theme.TileShape,
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
@@ -703,7 +712,7 @@ internal fun PlannerSaveAndStartRow(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
             } else {
-                Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
             }
             Text(stringResource(R.string.btn_save), fontWeight = FontWeight.Bold)
@@ -713,7 +722,6 @@ internal fun PlannerSaveAndStartRow(
             onClick = onStartNavigation,
             enabled = visibleWaypointsCount >= 2 && !isSaving && !isStarting,
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-            shape = com.example.ui.theme.TileShape,
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
@@ -728,7 +736,7 @@ internal fun PlannerSaveAndStartRow(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.planner_btn_starting), fontWeight = FontWeight.Bold)
             } else {
-                Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(Icons.Rounded.Navigation, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.planner_btn_start), fontWeight = FontWeight.Bold)
             }
@@ -744,10 +752,11 @@ fun SheetHeightChip(
     testTag: String
 ) {
     Surface(
-        shape = com.example.ui.theme.ChipShape,
-        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+        shape = com.example.ui.theme.PillShape,
+        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .heightIn(min = 32.dp)
+            .clip(com.example.ui.theme.PillShape)
             .clickable(onClick = onClick)
             .testTag(testTag)
     ) {
@@ -759,7 +768,7 @@ fun SheetHeightChip(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

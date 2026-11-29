@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.EventAvailable
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Wc
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -22,16 +26,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddPhotoAlternate
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Loop
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -125,7 +129,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(Icons.Default.NightShelter, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Rounded.NightShelter, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(stringResource(R.string.ui_routebuilderscreen_v_lg_overnatningssted_134), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 }
             },
@@ -143,7 +147,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             item {
                                 Surface(
                                     color = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = com.example.ui.theme.ChipShape,
                                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)
                                 ) {
                                     Text(
@@ -185,24 +189,23 @@ internal fun RouteBuilderFeatureDialogsHost(
                                                 modifier = Modifier.padding(top = 4.dp)
                                             ) {
                                                 if (cand.hasWaterNearby) {
-                                                    Text(stringResource(R.string.ui_routebuilderscreen_vand_138), style = MaterialTheme.typography.labelSmall, color = danskStiColors.water)
+                                                    com.example.ui.components.IconLabel(Icons.Rounded.WaterDrop, stringResource(R.string.ui_routebuilderscreen_vand_138), color = danskStiColors.water)
                                                 }
                                                 if (cand.hasToiletNearby) {
-                                                    Text(stringResource(R.string.ui_routebuilderscreen_toilet_139), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                                    com.example.ui.components.IconLabel(Icons.Rounded.Wc, stringResource(R.string.ui_routebuilderscreen_toilet_139), color = MaterialTheme.colorScheme.primary)
                                                 }
                                                 if (cand.bookingRequired) {
-                                                    Text(stringResource(R.string.ui_routebuilderscreen_booking_140), style = MaterialTheme.typography.labelSmall, color = danskStiColors.warning)
+                                                    com.example.ui.components.IconLabel(Icons.Rounded.EventAvailable, stringResource(R.string.ui_routebuilderscreen_booking_140), color = danskStiColors.warning)
                                                 } else {
-                                                    Text(stringResource(R.string.ui_routebuilderscreen_fri_afbenyttelse_141), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                                    com.example.ui.components.IconLabel(Icons.Rounded.CheckCircle, stringResource(R.string.ui_routebuilderscreen_fri_afbenyttelse_141), color = MaterialTheme.colorScheme.primary)
                                                 }
                                             }
                                         }
                                         Button(
                                             onClick = { viewModel.insertOvernightCandidate(cand) },
-                                            shape = com.example.ui.theme.ChipShape,
                                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                                            modifier = Modifier.heightIn(min = 30.dp)
+                                            modifier = Modifier.heightIn(min = 40.dp)
                                         ) {
                                             Text(stringResource(R.string.ui_routebuilderscreen_v_lg_132), style = MaterialTheme.typography.labelSmall)
                                         }
@@ -227,7 +230,7 @@ internal fun RouteBuilderFeatureDialogsHost(
             onDismissRequest = { viewModel.dismissRundturDialog() },
             icon = {
                 Icon(
-                    Icons.Default.Loop,
+                    Icons.Rounded.Loop,
                     contentDescription = null,
                     tint = danskStiColors.plannedRoute,
                     modifier = Modifier.size(28.dp)
@@ -259,10 +262,10 @@ internal fun RouteBuilderFeatureDialogsHost(
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             listOf(10.0, 15.0, 20.0, 30.0).forEach { kmVal ->
-                                OutlinedButton(
+                                androidx.compose.material3.FilledTonalButton(
                                     onClick = { viewModel.setRundturTargetKm(kmVal) },
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
-                                    modifier = Modifier.heightIn(min = 28.dp)
+                                    modifier = Modifier.heightIn(min = 40.dp)
                                 ) {
                                     Text(stringResource(R.string.ui_routebuilderscreen_k_145, kmVal.toInt()), style = MaterialTheme.typography.labelSmall)
                                 }
@@ -289,10 +292,9 @@ internal fun RouteBuilderFeatureDialogsHost(
                         },
                         enabled = !uiState.isGeneratingRundtur,
                         colors = ButtonDefaults.buttonColors(containerColor = danskStiColors.plannedRoute),
-                        shape = com.example.ui.theme.ChipShape,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 38.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_generate_rundtur_action")
                     ) {
                         if (uiState.isGeneratingRundtur) {
@@ -300,7 +302,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(stringResource(R.string.ui_routebuilderscreen_beregner_3_rundture_146), style = MaterialTheme.typography.bodySmall)
                         } else {
-                            Icon(Icons.Default.Explore, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Explore, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(stringResource(R.string.ui_routebuilderscreen_beregn_3_rundture_147), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                         }
@@ -356,12 +358,11 @@ internal fun RouteBuilderFeatureDialogsHost(
 
                                     Button(
                                         onClick = { viewModel.applyRundtur(candidate) },
-                                        shape = com.example.ui.theme.ChipShape,
                                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .heightIn(min = 32.dp)
+                                            .heightIn(min = 40.dp)
                                             .testTag("btn_select_rundtur_${candidate.id}")
                                     ) {
                                         Text(stringResource(R.string.ui_routebuilderscreen_v_lg_denne_rundtur_151), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
@@ -391,7 +392,7 @@ internal fun RouteBuilderFeatureDialogsHost(
             onDismissRequest = { viewModel.dismissNearestPoiDialog() },
             icon = {
                 Icon(
-                    Icons.Default.Explore,
+                    Icons.Rounded.Explore,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(28.dp)
@@ -465,13 +466,12 @@ internal fun RouteBuilderFeatureDialogsHost(
                                             com.example.util.routing.WaypointRole.OVERNIGHT
                                         )
                                     },
-                                    shape = com.example.ui.theme.ChipShape,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = 44.dp)
+                                        .heightIn(min = 48.dp)
                                         .testTag("btn_nearest_shelter_overnight")
                                 ) {
-                                    Icon(Icons.Default.NightShelter, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.NightShelter, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.nearest_shelter_choice_overnight),
@@ -479,19 +479,18 @@ internal fun RouteBuilderFeatureDialogsHost(
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 }
-                                OutlinedButton(
+                                androidx.compose.material3.FilledTonalButton(
                                     onClick = {
                                         viewModel.confirmNearestShelterRole(
                                             com.example.util.routing.WaypointRole.VIA
                                         )
                                     },
-                                    shape = com.example.ui.theme.ChipShape,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = 44.dp)
+                                        .heightIn(min = 48.dp)
                                         .testTag("btn_nearest_shelter_stop")
                                 ) {
-                                    Icon(Icons.Default.Place, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.nearest_shelter_choice_stop),
@@ -525,7 +524,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
-                                    Text(cat.icon, style = MaterialTheme.typography.titleMedium)
+                                    Icon(com.example.ui.components.StiIcons.nearestPoi(cat), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = when (cat) {
@@ -543,7 +542,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
-                                    Icon(Icons.Default.Route, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Rounded.Route, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                                 }
                             }
                         }
@@ -569,7 +568,7 @@ internal fun RouteBuilderFeatureDialogsHost(
             },
             icon = {
                 Icon(
-                    Icons.Default.Place,
+                    Icons.Rounded.Place,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(28.dp)
@@ -644,19 +643,19 @@ internal fun RouteBuilderFeatureDialogsHost(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            OutlinedButton(
+                            androidx.compose.material3.FilledTonalButton(
                                 onClick = onLaunchCamera,
-                                modifier = Modifier.weight(1f).heightIn(min = 38.dp).testTag("btn_camera_capture")
+                                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("btn_camera_capture")
                             ) {
-                                Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(stringResource(R.string.ui_routebuilderscreen_kamera_164), style = MaterialTheme.typography.bodySmall)
                             }
-                            OutlinedButton(
+                            androidx.compose.material3.FilledTonalButton(
                                 onClick = onLaunchGallery,
-                                modifier = Modifier.weight(1f).heightIn(min = 38.dp).testTag("btn_gallery_pick")
+                                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("btn_gallery_pick")
                             ) {
-                                Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(stringResource(R.string.ui_routebuilderscreen_galleri_165), style = MaterialTheme.typography.bodySmall)
                             }
@@ -693,7 +692,7 @@ internal fun RouteBuilderFeatureDialogsHost(
         AlertDialog(
             onDismissRequest = { viewModel.selectCustomWaypointForDetails(null) },
             icon = {
-                Icon(Icons.Default.Place, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(28.dp))
+                Icon(Icons.Rounded.Place, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(28.dp))
             },
             title = { Text(wp.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium) },
             text = {
@@ -712,7 +711,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.testTag("btn_delete_waypoint_photo")
                         ) {
-                            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(stringResource(R.string.ui_routebuilderscreen_fjern_foto_163), style = MaterialTheme.typography.bodySmall)
                         }
@@ -730,14 +729,14 @@ internal fun RouteBuilderFeatureDialogsHost(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = {
                                 mapViewInstance?.controller?.animateTo(GeoPoint(wp.lat, wp.lng), 16.0, 500L)
                                 viewModel.selectCustomWaypointForDetails(null)
                             },
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(Icons.Default.ZoomIn, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.ZoomIn, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(stringResource(R.string.action_view_on_map), style = MaterialTheme.typography.bodySmall)
                         }
@@ -746,7 +745,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).testTag("btn_delete_custom_waypoint_dialog")
                         ) {
-                            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(stringResource(R.string.btn_delete), style = MaterialTheme.typography.bodySmall)
                         }

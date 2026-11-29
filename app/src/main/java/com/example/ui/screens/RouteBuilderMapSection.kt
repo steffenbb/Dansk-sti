@@ -19,15 +19,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Redo
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.AltRoute
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.NightShelter
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.Timeline
+import androidx.compose.material.icons.automirrored.rounded.Redo
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.AltRoute
+import androidx.compose.material.icons.rounded.Loop
+import androidx.compose.material.icons.rounded.NightShelter
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -449,7 +449,7 @@ internal fun RouteBuilderFloatingToolbar(
     onOpenSaveDialog: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(24.dp),
+        shape = com.example.ui.theme.PillShape,
         color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         shadowElevation = 6.dp,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -483,7 +483,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Undo,
+                            imageVector = Icons.AutoMirrored.Rounded.Undo,
                             contentDescription = stringResource(R.string.planner_tool_undo),
                             tint = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
@@ -511,7 +511,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Redo,
+                            imageVector = Icons.AutoMirrored.Rounded.Redo,
                             contentDescription = stringResource(R.string.planner_tool_redo),
                             tint = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
@@ -542,7 +542,7 @@ internal fun RouteBuilderFloatingToolbar(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        imageVector = if (isStraightNext) Icons.Default.Timeline else Icons.Default.Route,
+                        imageVector = if (isStraightNext) Icons.Rounded.Timeline else Icons.Rounded.Route,
                         contentDescription = if (isStraightNext) stringResource(R.string.planner_leg_mode_straight_line) else stringResource(R.string.planner_leg_mode_follow_trails),
                         tint = if (isStraightNext) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(18.dp)
@@ -573,7 +573,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.SwapVert,
+                            imageVector = Icons.Rounded.SwapVert,
                             contentDescription = stringResource(R.string.planner_tool_reverse),
                             tint = if (uiState.isReverse) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(18.dp)
@@ -602,7 +602,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Loop,
+                            imageVector = Icons.Rounded.Loop,
                             contentDescription = stringResource(R.string.planner_menu_close_loop),
                             tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
@@ -630,7 +630,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.AltRoute,
+                            imageVector = Icons.Rounded.AltRoute,
                             contentDescription = stringResource(R.string.planner_menu_out_and_back),
                             tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
@@ -658,7 +658,7 @@ internal fun RouteBuilderFloatingToolbar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.NightShelter,
+                            imageVector = Icons.Rounded.NightShelter,
                             contentDescription = stringResource(R.string.nav_next_overnight),
                             tint = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(18.dp)
@@ -677,7 +677,6 @@ internal fun RouteBuilderFloatingToolbar(
                 onClick = onOpenSaveDialog,
                 enabled = visibleWaypoints.size >= 2 && !uiState.isSaving && !uiState.isStarting,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                shape = com.example.ui.theme.CardShape,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -686,7 +685,7 @@ internal fun RouteBuilderFloatingToolbar(
                 if (uiState.isSaving) {
                     CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                 } else {
-                    Icon(Icons.Default.Save, contentDescription = stringResource(R.string.bookmark_add_cd), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Save, contentDescription = stringResource(R.string.bookmark_add_cd), modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.btn_save), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }

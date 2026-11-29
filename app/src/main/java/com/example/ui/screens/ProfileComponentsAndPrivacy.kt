@@ -21,18 +21,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.Copyright
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -199,7 +200,7 @@ internal fun ProfileStatisticsSectionCard(
                                 modifier = Modifier.weight(1f).padding(end = Spacing.s2)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.CheckCircle,
+                                    imageVector = Icons.Rounded.CheckCircle,
                                     contentDescription = null,
                                     tint = DanskStiTheme.colors.success,
                                     modifier = Modifier.size(16.dp)
@@ -270,7 +271,7 @@ fun PrivacyScreen(
                         modifier = Modifier.testTag("privacy_back_button")
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back)
                         )
                     }
@@ -305,10 +306,10 @@ fun PrivacyScreen(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Default.PrivacyTip,
+                                imageVector = Icons.Rounded.PrivacyTip,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(Spacing.s2))
                             Text(
@@ -371,7 +372,7 @@ fun PrivacyScreen(
                         val overpassTitle = stringResource(R.string.privacy_service_overpass_title)
                         if (serviceName == overpassTitle || serviceName.contains("Overpass", ignoreCase = true) || serviceDesc.contains("https://private.coffee/legal.html")) {
                             Spacer(modifier = Modifier.height(Spacing.s1))
-                            OutlinedButton(
+                            androidx.compose.material3.FilledTonalButton(
                                 onClick = {
                                     runCatching {
                                         val intent = android.content.Intent(
@@ -420,7 +421,7 @@ internal fun ProfileStorageSectionCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Icon(
-                    imageVector = Icons.Default.Map,
+                    imageVector = Icons.Rounded.Map,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -485,7 +486,7 @@ internal fun ProfileStorageSectionCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Icon(
-                    imageVector = Icons.Default.Route,
+                    imageVector = Icons.Rounded.Route,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -537,14 +538,14 @@ internal fun ProfileStorageSectionCard(
             )
         } else {
             Spacer(modifier = Modifier.height(Spacing.s2))
-            OutlinedButton(
+            androidx.compose.material3.FilledTonalButton(
                 onClick = onDownloadBrouter,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = MinTouchTargetSize)
                     .testTag("profile_download_brouter_button")
             ) {
-                Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(Spacing.s2))
                 Text(
                     text = if (brouterState.isAllDownloaded) {
@@ -561,14 +562,14 @@ internal fun ProfileStorageSectionCard(
             color = MaterialTheme.colorScheme.outlineVariant
         )
 
-        OutlinedButton(
+        androidx.compose.material3.FilledTonalButton(
             onClick = onClearCache,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTargetSize)
                 .testTag("profile_clear_cache_button")
         ) {
-            Icon(Icons.Default.DeleteSweep, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.DeleteSweep, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(Spacing.s2))
             Text(text = stringResource(R.string.storage_clear_cache))
         }
@@ -603,7 +604,7 @@ internal fun ProfileAboutSectionCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Icon(
-                    imageVector = Icons.Default.HelpOutline,
+                    imageVector = Icons.Rounded.HelpOutline,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -624,7 +625,7 @@ internal fun ProfileAboutSectionCard(
                 }
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = stringResource(R.string.how_to_guide_row_title),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -645,7 +646,7 @@ internal fun ProfileAboutSectionCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Icons.Rounded.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -674,14 +675,23 @@ internal fun ProfileAboutSectionCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = stringResource(R.string.about_data_credits),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Icon(
+                    imageVector = Icons.Rounded.Copyright,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(Spacing.s2))
+                Text(
+                    text = stringResource(R.string.about_data_credits),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = stringResource(R.string.about_data_credits),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -703,7 +713,7 @@ internal fun ProfileAboutSectionCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.PrivacyTip,
+                    imageVector = Icons.Rounded.PrivacyTip,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -717,7 +727,7 @@ internal fun ProfileAboutSectionCard(
                 )
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = stringResource(R.string.about_privacy),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )

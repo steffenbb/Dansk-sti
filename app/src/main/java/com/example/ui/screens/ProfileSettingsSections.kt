@@ -3,9 +3,9 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,20 +26,20 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -88,10 +88,10 @@ import java.io.File
 import java.util.Locale
 import kotlin.math.roundToInt
 import android.os.Build
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material.icons.filled.Watch
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.Watch
 import com.example.ui.components.rememberAppLocale
 import com.example.util.AppLanguageOption
 import com.example.util.AppLocaleHelper
@@ -122,7 +122,7 @@ internal fun ProfileDuringTripSectionCard(
                     modifier = Modifier.weight(1f).padding(end = Spacing.s2)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -183,7 +183,7 @@ internal fun ProfileDuringTripSectionCard(
                     modifier = Modifier.weight(1f).padding(end = Spacing.s2)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Watch,
+                        imageVector = Icons.Rounded.Watch,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -223,7 +223,7 @@ internal fun ProfileDuringTripSectionCard(
                     modifier = Modifier.weight(1f).padding(end = Spacing.s2)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.WaterDrop,
+                        imageVector = Icons.Rounded.WaterDrop,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
@@ -268,18 +268,17 @@ internal fun ProfileStartTimeChips(startTime: String, onSetStartTime: (String) -
             val selected = startTime == timeStr
             FilterChip(
                 selected = selected,
+                border = com.example.ui.components.StiChips.border(selected),
                 onClick = com.example.ui.components.hapticClick { onSetStartTime(timeStr) },
                 label = { Text(text = timeStr, style = TabularLabelStyle, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
+                colors = com.example.ui.components.StiChips.colors(),
                 modifier = Modifier.heightIn(min = MinTouchTargetSize).testTag("profile_start_time_chip_$timeStr")
             )
         }
         Box {
             FilterChip(
                 selected = isOther,
+                border = com.example.ui.components.StiChips.border(isOther),
                 onClick = com.example.ui.components.hapticClick { showOther = true },
                 label = {
                     Text(
@@ -288,10 +287,7 @@ internal fun ProfileStartTimeChips(startTime: String, onSetStartTime: (String) -
                         fontWeight = if (isOther) FontWeight.Bold else FontWeight.Medium
                     )
                 },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
+                colors = com.example.ui.components.StiChips.colors(),
                 modifier = Modifier.heightIn(min = MinTouchTargetSize).testTag("profile_start_time_chip_other")
             )
             androidx.compose.material3.DropdownMenu(expanded = showOther, onDismissRequest = { showOther = false }) {
@@ -329,7 +325,7 @@ internal fun ProfileDataSection(offlineCount: Int, totalMb: Double, content: @Co
                 .testTag("profile_data_section_row")
         ) {
             Row(modifier = Modifier.padding(horizontal = Spacing.s4, vertical = Spacing.s3), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(Spacing.s3))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.profile_section_storage), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -343,7 +339,7 @@ internal fun ProfileDataSection(offlineCount: Int, totalMb: Double, content: @Co
                     )
                 }
                 Icon(
-                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )

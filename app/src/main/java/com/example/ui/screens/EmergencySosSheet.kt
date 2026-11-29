@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -86,7 +86,7 @@ fun EmergencySosSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        shape = com.example.ui.theme.SheetShape
     ) {
         Column(
             modifier = Modifier
@@ -102,7 +102,7 @@ fun EmergencySosSheet(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Call,
+                        imageVector = Icons.Rounded.Call,
                         contentDescription = null,
                         tint = danskStiColors.danger,
                         modifier = Modifier.size(28.dp)
@@ -181,7 +181,6 @@ fun EmergencySosSheet(
                         ).show()
                     }
                 },
-                shape = com.example.ui.theme.CardShape,
                 colors = ButtonDefaults.buttonColors(containerColor = danskStiColors.danger),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -189,7 +188,7 @@ fun EmergencySosSheet(
                     .testTag("call_112_button")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Call,
+                    imageVector = Icons.Rounded.Call,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onError
                 )
@@ -204,9 +203,8 @@ fun EmergencySosSheet(
 
             NavigationSosAedSection(aeds = nearestAeds)
 
-            OutlinedButton(
+            androidx.compose.material3.FilledTonalButton(
                 onClick = onDismiss,
-                shape = com.example.ui.theme.CardShape,
                 modifier = Modifier
                     .fillMaxWidth()
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)

@@ -25,13 +25,13 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -110,7 +110,7 @@ object HowToGuideDefinitions {
             chipLabelRes = R.string.how_to_guide_section_explore_chip,
             titleRes = R.string.how_to_guide_sec1_title,
             summaryRes = R.string.how_to_guide_sec1_summary,
-            icon = Icons.Default.Explore,
+            icon = Icons.Rounded.Explore,
             bulletResList = listOf(
                 R.string.how_to_guide_sec1_step1,
                 R.string.how_to_guide_sec1_step2,
@@ -122,7 +122,7 @@ object HowToGuideDefinitions {
             chipLabelRes = R.string.how_to_guide_section_planner_chip,
             titleRes = R.string.how_to_guide_sec2_title,
             summaryRes = R.string.how_to_guide_sec2_summary,
-            icon = Icons.Default.Route,
+            icon = Icons.Rounded.Route,
             bulletResList = listOf(
                 R.string.how_to_guide_sec2_step1,
                 R.string.how_to_guide_sec2_step2,
@@ -134,7 +134,7 @@ object HowToGuideDefinitions {
             chipLabelRes = R.string.how_to_guide_section_smart_chip,
             titleRes = R.string.how_to_guide_sec3_title,
             summaryRes = R.string.how_to_guide_sec3_summary,
-            icon = Icons.Default.AutoAwesome,
+            icon = Icons.Rounded.AutoAwesome,
             bulletResList = listOf(
                 R.string.how_to_guide_sec3_step1,
                 R.string.how_to_guide_sec3_step2,
@@ -146,7 +146,7 @@ object HowToGuideDefinitions {
             chipLabelRes = R.string.how_to_guide_section_offline_chip,
             titleRes = R.string.how_to_guide_sec4_title,
             summaryRes = R.string.how_to_guide_sec4_summary,
-            icon = Icons.Default.Navigation,
+            icon = Icons.Rounded.Navigation,
             bulletResList = listOf(
                 R.string.how_to_guide_sec4_step1,
                 R.string.how_to_guide_sec4_step2,
@@ -240,7 +240,7 @@ fun HowToGuideScreen(
                                 .testTag("how_to_guide_close_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = stringResource(R.string.btn_close),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
@@ -259,6 +259,8 @@ fun HowToGuideScreen(
                     ) {
                         FilterChip(
                             selected = selectedCategoryIndex == 0,
+                border = com.example.ui.components.StiChips.border(selectedCategoryIndex == 0),
+                colors = com.example.ui.components.StiChips.colors(),
                             onClick = com.example.ui.components.hapticClick { 
                                 selectedCategoryIndex = 0
                                 expandedSections = emptySet()
@@ -271,6 +273,8 @@ fun HowToGuideScreen(
                         sections.forEachIndexed { idx, section ->
                             FilterChip(
                                 selected = selectedCategoryIndex == idx + 1,
+                border = com.example.ui.components.StiChips.border(selectedCategoryIndex == idx + 1),
+                colors = com.example.ui.components.StiChips.colors(),
                                 onClick = com.example.ui.components.hapticClick { 
                                     selectedCategoryIndex = idx + 1
                                     expandedSections = expandedSections + idx
@@ -372,7 +376,7 @@ fun HowToGuideScreen(
                                     )
                                 }
                                 Icon(
-                                    imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                    imageVector = if (isExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
                                     contentDescription = stringResource(R.string.how_to_guide_expand_hint),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -433,7 +437,6 @@ fun HowToGuideScreen(
                 ) {
                     Button(
                         onClick = onDismiss,
-                        shape = com.example.ui.theme.TileShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)

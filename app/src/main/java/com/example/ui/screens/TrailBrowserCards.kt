@@ -23,13 +23,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -245,7 +245,7 @@ fun TrailCard(
                         ) {
                             Icon(
                                 modifier = Modifier.bookmarkPop(isSaved),
-                                imageVector = if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                imageVector = if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                                 contentDescription = if (isSaved) {
                                     stringResource(R.string.cd_bookmark_remove)
                                 } else {
@@ -287,10 +287,10 @@ fun TrailCard(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s2)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Cabin,
+                        imageVector = Icons.Rounded.Cabin,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(15.dp)
+                        modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = stringResource(R.string.ui_trailbrowserscreen_shelters_fri_teltning_185, sheltersCount, friTeltningCount),
@@ -398,7 +398,7 @@ fun DiscoveredHikingRouteCard(
                         modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Route,
+                            imageVector = Icons.Rounded.Route,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(8.dp)
@@ -472,7 +472,7 @@ fun NearbyOvernightSpotCard(
     modifier: Modifier = Modifier
 ) {
     val isShelter = spot.type == "SHELTER"
-    val icon = if (isShelter) Icons.Default.Cabin else Icons.Default.Forest
+    val icon = if (isShelter) Icons.Rounded.Cabin else Icons.Rounded.Forest
     val iconTint = if (isShelter) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
     val distanceText = if (spot.distanceMeters >= 1000.0) {
         stringResource(R.string.nearby_distance_km_away_fmt, formatDanishKm(spot.distanceMeters / 1000.0, 1))
@@ -565,15 +565,14 @@ fun NearbyOvernightSpotCard(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s2, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = onRouteHerTil,
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .sizeIn(minHeight = 48.dp)
                         .testTag("route_here_button_${spot.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Route,
+                        imageVector = Icons.Rounded.Route,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
@@ -584,14 +583,13 @@ fun NearbyOvernightSpotCard(
 
                 Button(
                     onClick = onOpenDirections,
-                    shape = com.example.ui.theme.TileShape,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier
                         .sizeIn(minHeight = 48.dp)
                         .testTag("directions_button_${spot.id}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Navigation,
+                        imageVector = Icons.Rounded.Navigation,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -674,7 +672,7 @@ internal fun TrailBrowserNearbySheet(
                         .testTag("close_nearby_sheet_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.cd_close)
                     )
                 }
@@ -686,7 +684,7 @@ internal fun TrailBrowserNearbySheet(
                 SkeletonLoadingList(itemCount = 2, cardHeight = 96.dp)
             } else if (nearbySpots.isEmpty()) {
                 EmptyStateView(
-                    icon = Icons.Default.Cabin,
+                    icon = Icons.Rounded.Cabin,
                     sentence = stringResource(R.string.nearby_sheet_empty_sentence),
                     actionLabel = stringResource(R.string.state_Close_or_retry),
                     onAction = onDismiss

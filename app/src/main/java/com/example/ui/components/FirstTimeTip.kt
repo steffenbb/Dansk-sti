@@ -68,23 +68,13 @@ fun FirstTimeTip(
         exit = fadeOut() + shrinkVertically(),
         modifier = modifier
     ) {
-        Surface(
-            shape = com.example.ui.theme.TileShape,
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.fillMaxWidth().testTag("first_time_tip_$tipId")
-        ) {
-            Row(
-                modifier = Modifier.padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(20.dp))
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.weight(1f).padding(vertical = 6.dp)
-                )
+        // Style batch S3: the shared tip notice
+        StiNotice(
+            tone = StiTone.TIP,
+            icon = Icons.Outlined.Lightbulb,
+            text = text,
+            modifier = Modifier.testTag("first_time_tip_$tipId"),
+            action = {
                 TextButton(
                     onClick = hapticClick {
                         dismissedHere = true
@@ -95,6 +85,6 @@ fun FirstTimeTip(
                     Text(stringResource(R.string.first_time_tip_ok))
                 }
             }
-        }
+        )
     }
 }

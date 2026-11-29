@@ -29,18 +29,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -182,7 +182,7 @@ fun OfflineTrailsScreen(
                         modifier = Modifier.testTag("offline_back_button")
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -197,7 +197,7 @@ fun OfflineTrailsScreen(
                         modifier = Modifier.testTag("offline_credits_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Info,
+                            imageVector = Icons.Rounded.Info,
                             contentDescription = stringResource(R.string.about_data_credits),
                             tint = colorScheme.primary
                         )
@@ -238,7 +238,7 @@ fun OfflineTrailsScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.Storage,
+                                    imageVector = Icons.Rounded.Storage,
                                     contentDescription = null,
                                     tint = colorScheme.primary,
                                     modifier = Modifier.size(24.dp)
@@ -283,10 +283,10 @@ fun OfflineTrailsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.CloudDownload,
+                                imageVector = Icons.Rounded.CloudDownload,
                                 contentDescription = null,
                                 tint = colorScheme.primary,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(24.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
@@ -370,7 +370,7 @@ fun OfflineTrailsScreen(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    imageVector = Icons.Default.Wifi,
+                                    imageVector = Icons.Rounded.Wifi,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
@@ -410,7 +410,7 @@ fun OfflineTrailsScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.CloudDone,
+                                imageVector = Icons.Rounded.CloudDone,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                 modifier = Modifier.size(48.dp)
@@ -464,10 +464,10 @@ fun OfflineTrailsScreen(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = when (item.downloadType) {
-                                            "ROUTE" -> Icons.Default.Route
-                                            "PLAN" -> Icons.Default.CheckCircle
-                                            "AREA" -> Icons.Default.Storage
-                                            else -> Icons.Default.CloudDone
+                                            "ROUTE" -> Icons.Rounded.Route
+                                            "PLAN" -> Icons.Rounded.CheckCircle
+                                            "AREA" -> Icons.Rounded.Storage
+                                            else -> Icons.Rounded.CloudDone
                                         },
                                         contentDescription = typeLabel,
                                         tint = colorScheme.primary,
@@ -516,7 +516,7 @@ fun OfflineTrailsScreen(
                                     .testTag("delete_offline_${item.trailId}")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Delete,
+                                    imageVector = Icons.Rounded.Delete,
                                     contentDescription = stringResource(R.string.ui_offlinetrailsscreen_slet_offline_kort_for_96, item.trailName),
                                     tint = danskStiColors.danger.copy(alpha = 0.8f),
                                     modifier = Modifier.size(20.dp)

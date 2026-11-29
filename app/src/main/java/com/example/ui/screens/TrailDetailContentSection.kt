@@ -23,13 +23,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -49,7 +49,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -66,7 +65,6 @@ import com.example.util.GeoUtils
 import java.util.Locale
 
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 
 @Composable
 internal fun TrailDetailDetailsSection(
@@ -272,7 +270,7 @@ internal fun TrailDetailDetailsSection(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     RoundActionButton(
-                        icon = if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                        icon = if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                         label = if (isSaved) stringResource(R.string.trail_detail_action_saved) else stringResource(R.string.btn_save),
                         tint = if (isSaved) DanskStiTheme.colors.warning else MaterialTheme.colorScheme.primary,
                         onClick = { viewModel.toggleSave() },
@@ -285,7 +283,7 @@ internal fun TrailDetailDetailsSection(
                         else -> stringResource(R.string.trail_detail_action_download_offline)
                     }
                     RoundActionButton(
-                        icon = Icons.Default.CloudDownload,
+                        icon = Icons.Rounded.CloudDownload,
                         label = offlineButtonLabel,
                         tint = MaterialTheme.colorScheme.primary,
                         // UX batch 5: once downloaded, the button opens the offline maps (replaces the link)
@@ -295,7 +293,7 @@ internal fun TrailDetailDetailsSection(
                     )
 
                     RoundActionButton(
-                        icon = Icons.Default.Share,
+                        icon = Icons.Rounded.Share,
                         label = stringResource(R.string.trail_detail_action_share),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = { shareTrailFromDetail(context, t, points, totalKm) },
@@ -303,7 +301,7 @@ internal fun TrailDetailDetailsSection(
                     )
 
                     RoundActionButton(
-                        icon = Icons.Default.Map,
+                        icon = Icons.Rounded.Map,
                         label = stringResource(R.string.trail_detail_action_show_on_map),
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = { onOpenFullscreenMap(trailId) },
@@ -320,7 +318,7 @@ internal fun TrailDetailDetailsSection(
                 ) {
                     Text(
                         text = stringResource(R.string.trail_detail_see_offline_maps),
-                        style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline),
+                        style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -643,7 +641,6 @@ internal fun TrailDetailDetailsSection(
             ) {
                 OutlinedButton(
                     onClick = { onPlanTrip(trailId) },
-                    shape = com.example.ui.theme.CardShape,
                     border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier
@@ -652,7 +649,7 @@ internal fun TrailDetailDetailsSection(
                         .testTag("plan_trip_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Explore,
+                        imageVector = Icons.Rounded.Explore,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
@@ -668,7 +665,6 @@ internal fun TrailDetailDetailsSection(
                     onClick = {
                         viewModel.startTrailNow(onPlanCreated = {})
                     },
-                    shape = com.example.ui.theme.CardShape,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier
                         .weight(1f)
@@ -676,7 +672,7 @@ internal fun TrailDetailDetailsSection(
                         .testTag("start_now_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Navigation,
+                        imageVector = Icons.Rounded.Navigation,
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )

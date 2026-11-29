@@ -21,19 +21,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.GpsOff
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.TurnLeft
-import androidx.compose.material.icons.filled.TurnRight
-import androidx.compose.material.icons.filled.TurnSharpLeft
-import androidx.compose.material.icons.filled.TurnSharpRight
-import androidx.compose.material.icons.filled.TurnSlightLeft
-import androidx.compose.material.icons.filled.TurnSlightRight
-import androidx.compose.material.icons.filled.UTurnLeft
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.GpsOff
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.TurnLeft
+import androidx.compose.material.icons.rounded.TurnRight
+import androidx.compose.material.icons.rounded.TurnSharpLeft
+import androidx.compose.material.icons.rounded.TurnSharpRight
+import androidx.compose.material.icons.rounded.TurnSlightLeft
+import androidx.compose.material.icons.rounded.TurnSlightRight
+import androidx.compose.material.icons.rounded.UTurnLeft
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -140,7 +140,7 @@ fun NavigationTopCueAndAlertsStack(
                             .testTag("nav_back_button")
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back),
                             tint = if (isImmediateTurn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp)
@@ -249,11 +249,11 @@ fun NavigationTopCueAndAlertsStack(
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
-                                        imageVector = Icons.Default.ArrowUpward,
+                                        imageVector = Icons.Rounded.ArrowUpward,
                                         contentDescription = stringResource(R.string.nav_direction_towards_route),
                                         tint = MaterialTheme.colorScheme.onError,
                                         modifier = Modifier
-                                            .size(22.dp)
+                                            .size(24.dp)
                                             .rotate(arrowRotationDeg)
                                             .testTag("nav_off_route_arrow")
                                     )
@@ -317,7 +317,6 @@ fun NavigationTopCueAndAlertsStack(
                                 containerColor = MaterialTheme.colorScheme.onError,
                                 contentColor = danskStiColors.offRoute
                             ),
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier
                                 .weight(1f)
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
@@ -334,7 +333,6 @@ fun NavigationTopCueAndAlertsStack(
                             onClick = onTakeDetour,
                             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onError),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onError),
-                            shape = com.example.ui.theme.TileShape,
                             modifier = Modifier
                                 .weight(1f)
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
@@ -353,7 +351,7 @@ fun NavigationTopCueAndAlertsStack(
 
         androidx.compose.animation.AnimatedVisibility(visible = isGpsWeakOrStale, enter = com.example.ui.theme.Motion.BannerEnter, exit = com.example.ui.theme.Motion.BannerExit) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = com.example.ui.theme.PillShape,
                 color = com.example.ui.theme.DanskStiTheme.colors.warning.copy(alpha = 0.95f),
                 shadowElevation = 4.dp,
                 modifier = Modifier
@@ -366,7 +364,7 @@ fun NavigationTopCueAndAlertsStack(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.GpsOff,
+                        imageVector = Icons.Rounded.GpsOff,
                         contentDescription = null,
                         tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
                         modifier = Modifier.size(16.dp)
@@ -396,7 +394,7 @@ fun NavigationTopCueAndAlertsStack(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = Icons.Rounded.Warning,
                         contentDescription = null,
                         tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
                         modifier = Modifier.size(20.dp)
@@ -428,7 +426,7 @@ fun NavigationTopCueAndAlertsStack(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(imageVector = Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onError, modifier = Modifier.size(20.dp))
+                    Icon(imageVector = Icons.Rounded.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onError, modifier = Modifier.size(20.dp))
                     Text(text = text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onError)
                 }
             }
@@ -450,10 +448,10 @@ fun NavigationTopCueAndAlertsStack(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = Icons.Rounded.Warning,
                         contentDescription = null,
                         tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -491,7 +489,7 @@ fun NavigationTopCueAndAlertsStack(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.MyLocation,
+                            imageVector = Icons.Rounded.MyLocation,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
@@ -542,7 +540,7 @@ fun NavigationTopCueAndAlertsStack(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = Icons.Rounded.Warning,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(18.dp)
@@ -556,9 +554,8 @@ fun NavigationTopCueAndAlertsStack(
                             .weight(1f)
                             .testTag("nav_corridor_pois_error_text")
                     )
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = onRetryCorridorPois,
-                        shape = com.example.ui.theme.ChipShape,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 36.dp)
                             .testTag("nav_corridor_pois_retry_button")
@@ -581,14 +578,14 @@ internal fun TurnCueDirectionIcon(
     tint: Color
 ) {
     val icon = when (cue?.direction) {
-        "LEFT" -> Icons.Default.TurnLeft
-        "SLIGHT_LEFT" -> Icons.Default.TurnSlightLeft
-        "SHARP_LEFT" -> Icons.Default.TurnSharpLeft
-        "RIGHT" -> Icons.Default.TurnRight
-        "SLIGHT_RIGHT" -> Icons.Default.TurnSlightRight
-        "SHARP_RIGHT" -> Icons.Default.TurnSharpRight
-        "UTURN" -> Icons.Default.UTurnLeft
-        else -> Icons.AutoMirrored.Filled.ArrowForward
+        "LEFT" -> Icons.Rounded.TurnLeft
+        "SLIGHT_LEFT" -> Icons.Rounded.TurnSlightLeft
+        "SHARP_LEFT" -> Icons.Rounded.TurnSharpLeft
+        "RIGHT" -> Icons.Rounded.TurnRight
+        "SLIGHT_RIGHT" -> Icons.Rounded.TurnSlightRight
+        "SHARP_RIGHT" -> Icons.Rounded.TurnSharpRight
+        "UTURN" -> Icons.Rounded.UTurnLeft
+        else -> Icons.AutoMirrored.Rounded.ArrowForward
     }
     val context = androidx.compose.ui.platform.LocalContext.current
     val desc = if (cue != null) {

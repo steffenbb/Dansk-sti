@@ -21,12 +21,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Map
@@ -78,28 +78,28 @@ val MainBottomBarTabs = listOf(
     BottomBarTabItem(
         route = Screen.Explore.route,
         labelResId = R.string.nav_explore,
-        selectedIcon = Icons.Filled.Explore,
+        selectedIcon = Icons.Rounded.Explore,
         unselectedIcon = Icons.Outlined.Explore,
         testTag = "nav_explore_tab"
     ),
     BottomBarTabItem(
         route = Screen.Map.route,
         labelResId = R.string.nav_map,
-        selectedIcon = Icons.Filled.Map,
+        selectedIcon = Icons.Rounded.Map,
         unselectedIcon = Icons.Outlined.Map,
         testTag = "nav_map_tab"
     ),
     BottomBarTabItem(
         route = Screen.Saved.route,
         labelResId = R.string.nav_saved,
-        selectedIcon = Icons.Filled.Bookmark,
+        selectedIcon = Icons.Rounded.Bookmark,
         unselectedIcon = Icons.Outlined.BookmarkBorder,
         testTag = "nav_saved_tab"
     ),
     BottomBarTabItem(
         route = Screen.Profile.route,
         labelResId = R.string.nav_profile,
-        selectedIcon = Icons.Filled.Person,
+        selectedIcon = Icons.Rounded.Person,
         unselectedIcon = Icons.Outlined.Person,
         testTag = "nav_profile_tab"
     )
@@ -292,7 +292,7 @@ fun ActiveTripSlimBanner(
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.DirectionsWalk,
+                    imageVector = Icons.AutoMirrored.Rounded.DirectionsWalk,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
                 )
@@ -308,7 +308,7 @@ fun ActiveTripSlimBanner(
             }
             Spacer(modifier = Modifier.width(8.dp))
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp)
             )

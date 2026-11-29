@@ -19,14 +19,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddLocationAlt
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.Directions
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Hiking
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.AddLocationAlt
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.Directions
+import androidx.compose.material.icons.rounded.Forest
+import androidx.compose.material.icons.rounded.Hiking
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -107,7 +107,7 @@ fun GroupedPlaceSearchDropdown(
                         horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Route,
+                            imageVector = Icons.Rounded.Route,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier.size(20.dp)
@@ -153,7 +153,7 @@ fun GroupedPlaceSearchDropdown(
                             horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
                         ) {
                             Icon(
-                                imageVector = if (item.type == "FRI_TELTNING") Icons.Default.Forest else Icons.Default.Cabin,
+                                imageVector = if (item.type == "FRI_TELTNING") Icons.Rounded.Forest else Icons.Rounded.Cabin,
                                 contentDescription = null,
                                 tint = warningColor,
                                 modifier = Modifier.size(20.dp)
@@ -209,7 +209,7 @@ fun GroupedPlaceSearchDropdown(
                             horizontalArrangement = Arrangement.spacedBy(Spacing.s3)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Place,
+                                imageVector = Icons.Rounded.Place,
                                 contentDescription = null,
                                 tint = warningColor,
                                 modifier = Modifier.size(20.dp)
@@ -290,16 +290,15 @@ private fun PlaceActionButtonsRow(
         if (onTrailsNearHere != null) {
             Button(
                 onClick = onTrailsNearHere,
-                shape = com.example.ui.theme.TileShape,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 modifier = Modifier
                     .sizeIn(minHeight = 36.dp)
                     .testTag(trailsNearTestTag)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Hiking,
+                    imageVector = Icons.Rounded.Hiking,
                     contentDescription = null,
-                    modifier = Modifier.size(14.dp)
+                    modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
@@ -312,16 +311,15 @@ private fun PlaceActionButtonsRow(
         Button(
             onClick = onRouteHere,
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-            shape = com.example.ui.theme.TileShape,
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             modifier = Modifier
                 .sizeIn(minHeight = 36.dp)
                 .testTag(routeHereTestTag)
         ) {
             Icon(
-                imageVector = Icons.Default.Directions,
+                imageVector = Icons.Rounded.Directions,
                 contentDescription = null,
-                modifier = Modifier.size(14.dp)
+                modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
@@ -331,18 +329,17 @@ private fun PlaceActionButtonsRow(
             )
         }
 
-        OutlinedButton(
+        androidx.compose.material3.FilledTonalButton(
             onClick = onAddAsPoint,
-            shape = com.example.ui.theme.TileShape,
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             modifier = Modifier
                 .sizeIn(minHeight = 36.dp)
                 .testTag(addPointTestTag)
         ) {
             Icon(
-                imageVector = Icons.Default.AddLocationAlt,
+                imageVector = Icons.Rounded.AddLocationAlt,
                 contentDescription = null,
-                modifier = Modifier.size(14.dp)
+                modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
@@ -352,18 +349,17 @@ private fun PlaceActionButtonsRow(
             )
         }
 
-        OutlinedButton(
+        androidx.compose.material3.FilledTonalButton(
             onClick = onShowOnMap,
-            shape = com.example.ui.theme.TileShape,
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             modifier = Modifier
                 .sizeIn(minHeight = 36.dp)
                 .testTag(showMapTestTag)
         ) {
             Icon(
-                imageVector = Icons.Default.Map,
+                imageVector = Icons.Rounded.Map,
                 contentDescription = null,
-                modifier = Modifier.size(14.dp)
+                modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(

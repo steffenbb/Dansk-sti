@@ -1,5 +1,6 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -23,11 +24,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -240,7 +241,7 @@ fun WaypointRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.DragHandle,
+                imageVector = Icons.Rounded.DragHandle,
                 contentDescription = stringResource(R.string.planner_drag_to_reorder_cd),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -345,7 +346,7 @@ fun WaypointRow(
                         .testTag("waypoint_move_up_$index")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowUp,
+                        imageVector = Icons.Rounded.KeyboardArrowUp,
                         contentDescription = stringResource(R.string.planner_move_waypoint_up),
                         modifier = Modifier.size(18.dp)
                     )
@@ -358,7 +359,7 @@ fun WaypointRow(
                         .testTag("waypoint_move_down_$index")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
+                        imageVector = Icons.Rounded.KeyboardArrowDown,
                         contentDescription = stringResource(R.string.planner_move_waypoint_down),
                         modifier = Modifier.size(18.dp)
                     )
@@ -372,7 +373,7 @@ fun WaypointRow(
                     .testTag("waypoint_delete_${waypoint.id}")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.btn_delete),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(18.dp)
@@ -434,10 +435,9 @@ fun AlternativeRouteCard(
 
             Button(
                 onClick = onSelect,
-                shape = com.example.ui.theme.ChipShape,
                 colors = ButtonDefaults.buttonColors(containerColor = altColor),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                modifier = Modifier.heightIn(min = 30.dp)
+                modifier = Modifier.heightIn(min = 40.dp)
             ) {
                 Text(stringResource(R.string.planner_btn_choose), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
             }
@@ -474,11 +474,11 @@ fun CustomWaypointRow(
                         contentDescription = waypoint.name,
                         modifier = Modifier
                             .size(36.dp)
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(com.example.ui.theme.ChipShape)
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.CameraAlt,
+                        imageVector = Icons.Rounded.CameraAlt,
                         contentDescription = stringResource(R.string.planner_photo_attached_cd),
                         tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.size(24.dp)
@@ -491,7 +491,7 @@ fun CustomWaypointRow(
                     modifier = Modifier.size(28.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text(stringResource(R.string.ui_plannerbottomsheet_label_227), color = MaterialTheme.colorScheme.onTertiary, style = MaterialTheme.typography.bodySmall)
+                        Icon(Icons.Rounded.Star, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiary, modifier = Modifier.size(16.dp))
                     }
                 }
             }
@@ -539,7 +539,7 @@ fun CustomWaypointRow(
                     .testTag("btn_delete_custom_waypoint_${waypoint.id}")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.btn_delete),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(20.dp)

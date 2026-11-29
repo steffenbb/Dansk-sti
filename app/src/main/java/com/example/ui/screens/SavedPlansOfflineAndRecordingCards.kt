@@ -14,12 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.Hiking
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Hiking
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -95,7 +95,7 @@ internal fun RecordingLibraryCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.Map,
+                            imageVector = Icons.Rounded.Map,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -128,7 +128,7 @@ internal fun RecordingLibraryCard(
                         .testTag("btn_recording_diary_${recording.planId}_${recording.dayNumber}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.EditNote,
+                        imageVector = Icons.Rounded.EditNote,
                         contentDescription = stringResource(R.string.diary_btn_open),
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -140,7 +140,7 @@ internal fun RecordingLibraryCard(
                         .testTag("delete_recording_${recording.planId}_${recording.dayNumber}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.cd_delete_item),
                         tint = MaterialTheme.colorScheme.error
                     )
@@ -200,10 +200,10 @@ internal fun OfflineTrailLibraryCard(
     val downloadedLabel = formatDownloadedDateDanish(item.downloadedAt, locale)
     val effectiveType = OfflineDownloadManager.inferDownloadType(item.trailId, item.downloadType)
     val typeIcon = when (effectiveType) {
-        OfflineDownloadManager.TYPE_ROUTE -> Icons.Default.Route
-        OfflineDownloadManager.TYPE_PLAN -> Icons.Default.CalendarMonth
-        OfflineDownloadManager.TYPE_AREA -> Icons.Default.Map
-        else -> Icons.Default.Hiking
+        OfflineDownloadManager.TYPE_ROUTE -> Icons.Rounded.Route
+        OfflineDownloadManager.TYPE_PLAN -> Icons.Rounded.CalendarMonth
+        OfflineDownloadManager.TYPE_AREA -> Icons.Rounded.Map
+        else -> Icons.Rounded.Hiking
     }
     val typeLabel = when (effectiveType) {
         OfflineDownloadManager.TYPE_ROUTE -> stringResource(R.string.offline_type_custom_route)
@@ -259,7 +259,7 @@ internal fun OfflineTrailLibraryCard(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = com.example.ui.theme.ChipShape,
                             color = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             Text(
@@ -287,7 +287,7 @@ internal fun OfflineTrailLibraryCard(
                         .testTag("delete_offline_${item.trailId}")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.cd_delete_item),
                         tint = MaterialTheme.colorScheme.error
                     )

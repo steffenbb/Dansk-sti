@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -79,7 +79,7 @@ fun TrailSafetyAccessCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
-                        imageVector = if (item.isRestrictedArea) Icons.Default.Shield else Icons.Default.Warning,
+                        imageVector = if (item.isRestrictedArea) Icons.Rounded.Shield else Icons.Rounded.Warning,
                         contentDescription = null,
                         tint = edgeColor,
                         modifier = Modifier.size(18.dp)

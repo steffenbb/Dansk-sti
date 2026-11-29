@@ -17,21 +17,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Loop
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.UploadFile
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -117,10 +117,10 @@ internal fun RouteBuilderTopAppBar(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
-                        imageVector = Icons.Default.Edit,
+                        imageVector = Icons.Rounded.Edit,
                         contentDescription = stringResource(R.string.ui_routebuilderscreen_omd_b_rute_101),
                         modifier = Modifier
-                            .size(15.dp)
+                            .size(16.dp)
                             .testTag("route_title_header")
                     )
                 }
@@ -178,7 +178,7 @@ internal fun RouteBuilderTopAppBar(
         },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("btn_back_route_builder")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.btn_back))
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.btn_back))
             }
         },
         actions = {
@@ -187,7 +187,7 @@ internal fun RouteBuilderTopAppBar(
                 modifier = Modifier.testTag("btn_planner_help_guide")
             ) {
                 Icon(
-                    imageVector = Icons.Default.HelpOutline,
+                    imageVector = Icons.Rounded.HelpOutline,
                     contentDescription = stringResource(R.string.how_to_guide_title)
                 )
             }
@@ -197,7 +197,7 @@ internal fun RouteBuilderTopAppBar(
                 modifier = Modifier.testTag("btn_toggle_access_layer")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Layers,
+                    imageVector = Icons.Rounded.Layers,
                     contentDescription = stringResource(R.string.ui_danskstimap_kortlag_29),
                     tint = if (uiState.isAccessLayerVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 )
@@ -209,7 +209,7 @@ internal fun RouteBuilderTopAppBar(
                     modifier = Modifier.testTag("btn_planner_menu")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        imageVector = Icons.Rounded.MoreVert,
                         contentDescription = stringResource(R.string.planner_menu_cd)
                     )
                 }
@@ -224,7 +224,7 @@ internal fun RouteBuilderTopAppBar(
                             onStartFromMyLocation()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.MyLocation, contentDescription = null)
+                            Icon(Icons.Rounded.MyLocation, contentDescription = null)
                         },
                         modifier = Modifier.testTag("menu_item_start_from_my_location")
                     )
@@ -236,7 +236,7 @@ internal fun RouteBuilderTopAppBar(
                                 onDownloadOffline()
                             },
                             leadingIcon = {
-                                Icon(Icons.Default.CloudDownload, contentDescription = null)
+                                Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                             },
                             modifier = Modifier.testTag("menu_item_download_offline")
                         )
@@ -248,7 +248,7 @@ internal fun RouteBuilderTopAppBar(
                             onOpenTripSettings()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.Tune, contentDescription = null)
+                            Icon(Icons.Rounded.Tune, contentDescription = null)
                         },
                         modifier = Modifier.testTag("btn_open_trip_settings")
                     )
@@ -259,7 +259,7 @@ internal fun RouteBuilderTopAppBar(
                             onLaunchGpxImport()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.UploadFile, contentDescription = null)
+                            Icon(Icons.Rounded.UploadFile, contentDescription = null)
                         },
                         modifier = Modifier.testTag("btn_import_gpx")
                     )
@@ -270,7 +270,7 @@ internal fun RouteBuilderTopAppBar(
                             onCloseRouteLoop()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.Loop, contentDescription = null)
+                            Icon(Icons.Rounded.Loop, contentDescription = null)
                         },
                         enabled = visibleWaypoints.size >= 2,
                         modifier = Modifier.testTag("menu_item_luk_ruten")
@@ -282,7 +282,7 @@ internal fun RouteBuilderTopAppBar(
                             onAppendOutAndBack()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.SwapVert, contentDescription = null)
+                            Icon(Icons.Rounded.SwapVert, contentDescription = null)
                         },
                         enabled = visibleWaypoints.size >= 2,
                         modifier = Modifier.testTag("menu_item_ud_og_hjem")
@@ -294,7 +294,7 @@ internal fun RouteBuilderTopAppBar(
                             onOpenHowToGuide()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.HelpOutline, contentDescription = null)
+                            Icon(Icons.Rounded.HelpOutline, contentDescription = null)
                         },
                         modifier = Modifier.testTag("menu_item_how_to_guide")
                     )
@@ -344,7 +344,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = Icons.Rounded.Search,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -359,7 +359,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                                 .testTag("planner_clear_search_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = stringResource(R.string.btn_close),
                                 modifier = Modifier.size(16.dp)
                             )
@@ -396,7 +396,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = Icons.Rounded.Refresh,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(16.dp)
@@ -501,7 +501,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector = Icons.Rounded.Warning,
                         contentDescription = null,
                         tint = danskStiColors.warning,
                         modifier = Modifier.size(16.dp)
@@ -544,12 +544,11 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                             .testTag("banner_stale_start_location_text")
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    OutlinedButton(
+                    androidx.compose.material3.FilledTonalButton(
                         onClick = { viewModel.enablePickAnotherStart() },
-                        shape = com.example.ui.theme.ChipShape,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier
-                            .heightIn(min = 36.dp)
+                            .heightIn(min = 40.dp)
                             .testTag("btn_pick_another_start")
                     ) {
                         Text(
@@ -630,12 +629,11 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = { viewModel.keepOriginalGpxGeometry() },
-                            shape = com.example.ui.theme.ChipShape,
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                             modifier = Modifier
-                                .heightIn(min = 36.dp)
+                                .heightIn(min = 40.dp)
                                 .testTag("btn_keep_gpx_line")
                         ) {
                             Text(
@@ -735,8 +733,8 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                     Button(
                         onClick = { viewModel.retryDownloadTrailGeometry() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = com.example.ui.theme.ChipShape, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                        modifier = Modifier.heightIn(min = 36.dp).testTag("btn_retry_trail_download")
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.heightIn(min = 40.dp).testTag("btn_retry_trail_download")
                     ) {
                         Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
@@ -769,22 +767,22 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                         Button(
                             onClick = { viewModel.retryFailedLeg(legKey) },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                            shape = com.example.ui.theme.ChipShape, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                            modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_retry_leg_$legKey")
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("btn_retry_leg_$legKey")
                         ) {
                             Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = { viewModel.setFailedLegStraight(legKey) }, shape = com.example.ui.theme.ChipShape,
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                            modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_straight_leg_$legKey")
+                            modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("btn_straight_leg_$legKey")
                         ) {
                             Text(stringResource(R.string.ui_routebuilderscreen_tegn_lige_linje_108), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }
-                        OutlinedButton(
+                        androidx.compose.material3.FilledTonalButton(
                             onClick = { viewModel.activateMovePointForFailedLeg(legKey) }, shape = com.example.ui.theme.ChipShape,
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                            modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_move_point_$legKey")
+                            modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("btn_move_point_$legKey")
                         ) {
                             Text(stringResource(R.string.ui_routebuilderscreen_flyt_punkt_109), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }

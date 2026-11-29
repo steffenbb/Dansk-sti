@@ -1,4 +1,5 @@
 package com.example.ui.components
+import androidx.compose.material.icons.rounded.CheckCircle
 import com.example.R
 
 import androidx.compose.ui.res.stringResource
@@ -16,15 +17,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Gavel
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -332,7 +333,7 @@ fun DropPinBottomSheet(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Place,
+                        imageVector = Icons.Rounded.Place,
                         contentDescription = null,
                         tint = primaryColor,
                         modifier = Modifier.size(28.dp)
@@ -353,7 +354,7 @@ fun DropPinBottomSheet(
                     }
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.btn_close))
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.btn_close))
                 }
             }
 
@@ -374,7 +375,7 @@ fun DropPinBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.MyLocation,
+                            imageVector = Icons.Rounded.MyLocation,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier.size(18.dp)
@@ -409,7 +410,7 @@ fun DropPinBottomSheet(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Landscape,
+                                imageVector = Icons.Rounded.Landscape,
                                 contentDescription = null,
                                 tint = primaryColor,
                                 modifier = Modifier.size(18.dp)
@@ -427,7 +428,7 @@ fun DropPinBottomSheet(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Straighten,
+                                imageVector = Icons.Rounded.Straighten,
                                 contentDescription = null,
                                 tint = primaryColor,
                                 modifier = Modifier.size(18.dp)
@@ -454,7 +455,7 @@ fun DropPinBottomSheet(
                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
                         Icon(
-                            imageVector = Icons.Default.Gavel,
+                            imageVector = Icons.Rounded.Gavel,
                             contentDescription = null,
                             tint = accessColor,
                             modifier = Modifier.size(18.dp)
@@ -542,11 +543,11 @@ fun DropPinBottomSheet(
                     }
                 }
             } else if (savedConfirmation) {
-                Text(
+                IconLabel(
+                    icon = Icons.Rounded.CheckCircle,
                     text = stringResource(R.string.ui_droppinbottomsheet_punktet_er_gemt_under_mine_p_13),
-                    style = MaterialTheme.typography.bodyMedium,
                     color = primaryColor,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                 )
             }
 
@@ -563,7 +564,7 @@ fun DropPinBottomSheet(
                         .testTag("drop_pin_add_next_point_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Place,
+                        imageVector = Icons.Rounded.Place,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -573,7 +574,7 @@ fun DropPinBottomSheet(
             }
 
             if (onStartFromMyLocation != null) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         onStartFromMyLocation()
                     },
@@ -582,7 +583,7 @@ fun DropPinBottomSheet(
                         .testTag("drop_pin_start_from_my_location")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MyLocation,
+                        imageVector = Icons.Rounded.MyLocation,
                         contentDescription = null,
                         tint = primaryColor,
                         modifier = Modifier.size(18.dp)
@@ -609,7 +610,7 @@ fun DropPinBottomSheet(
                         .testTag("confirm_route_here_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Route,
+                        imageVector = Icons.Rounded.Route,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -617,14 +618,14 @@ fun DropPinBottomSheet(
                     Text(stringResource(R.string.ui_droppinbottomsheet_rute_hertil_14), maxLines = 1)
                 }
 
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = { showSaveForm = !showSaveForm },
                     modifier = Modifier
                         .weight(1f)
                         .testTag("drop_pin_save_point_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.BookmarkAdd,
+                        imageVector = Icons.Rounded.BookmarkAdd,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -632,7 +633,7 @@ fun DropPinBottomSheet(
                     Text(stringResource(R.string.save_point_dialog_title), maxLines = 1)
                 }
 
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         shareDropPinPosition(
                             context = context,
@@ -648,7 +649,7 @@ fun DropPinBottomSheet(
                         .testTag("drop_pin_share_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Icons.Rounded.Share,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )

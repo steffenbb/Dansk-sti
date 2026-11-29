@@ -19,11 +19,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Checklist
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -163,7 +163,7 @@ fun PackingListContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Checklist,
+                        imageVector = Icons.Rounded.Checklist,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -204,13 +204,12 @@ fun PackingListContent(
         ) {
             Button(
                 onClick = { showAddDialog = true },
-                shape = com.example.ui.theme.TileShape,
                 modifier = Modifier
                     .weight(1f)
                     .sizeIn(minHeight = 48.dp)
                     .testTag("btn_packing_add_item")
             ) {
-                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.packing_list_add_item),
@@ -219,15 +218,14 @@ fun PackingListContent(
             }
 
             if (otherPlans.isNotEmpty()) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = { showCopyFromPlanDialog = true },
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .weight(1f)
                         .sizeIn(minHeight = 48.dp)
                         .testTag("btn_packing_copy_from_plan")
                 ) {
-                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.packing_list_copy_from_previous),
@@ -306,7 +304,7 @@ fun PackingListContent(
                                     .testTag("btn_packing_edit_${gearItem.id}")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Edit,
+                                    imageVector = Icons.Rounded.Edit,
                                     contentDescription = stringResource(R.string.packing_list_edit_item),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
@@ -319,7 +317,7 @@ fun PackingListContent(
                                     .testTag("btn_packing_delete_${gearItem.id}")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Delete,
+                                    imageVector = Icons.Rounded.Delete,
                                     contentDescription = stringResource(R.string.cd_delete_item),
                                     tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(18.dp)

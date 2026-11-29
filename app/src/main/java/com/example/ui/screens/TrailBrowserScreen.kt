@@ -34,15 +34,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cabin
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.rounded.Cabin
+import androidx.compose.material.icons.rounded.Clear
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.FormatListBulleted
+import androidx.compose.material.icons.rounded.Landscape
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -289,74 +289,15 @@ fun TrailBrowserScreen(
                 )
             }
 
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-            ) {
-                Row(
-                    modifier = Modifier.padding(2.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    val listSelected = !isMapView
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = if (listSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                        modifier = Modifier
-                            .sizeIn(minHeight = 44.dp)
-                            .clip(RoundedCornerShape(22.dp))
-                            .clickable { isMapView = false }
-                            .testTag("view_toggle_list")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.FormatListBulleted,
-                                contentDescription = stringResource(R.string.explore_view_list),
-                                tint = if (listSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = stringResource(R.string.explore_view_list),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (listSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    val mapSelected = isMapView
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = if (mapSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                        modifier = Modifier
-                            .sizeIn(minHeight = 44.dp)
-                            .clip(RoundedCornerShape(22.dp))
-                            .clickable { isMapView = true }
-                            .testTag("view_toggle_map")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Map,
-                                contentDescription = stringResource(R.string.explore_view_map),
-                                tint = if (mapSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = stringResource(R.string.explore_view_map),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (mapSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
+            // Style batch S3: the shared segmented control (sliding thumb)
+            com.example.ui.components.StiSegmentedControl(
+                segments = listOf(
+                    com.example.ui.components.StiSegment(stringResource(R.string.explore_view_list), Icons.Rounded.FormatListBulleted, "view_toggle_list"),
+                    com.example.ui.components.StiSegment(stringResource(R.string.explore_view_map), Icons.Rounded.Map, "view_toggle_map")
+                ),
+                selectedIndex = if (isMapView) 1 else 0,
+                onSelect = { isMapView = it == 1 }
+            )
         }
         com.example.ui.components.OfflineBanner(visible = !isDeviceOnline && !isMapView)
 
@@ -367,7 +308,7 @@ fun TrailBrowserScreen(
                 .padding(horizontal = Spacing.s4)
         ) {
             Surface(
-                shape = RoundedCornerShape(24.dp),
+                shape = com.example.ui.theme.PillShape,
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 2.dp,
                 shadowElevation = 2.dp,
@@ -383,10 +324,10 @@ fun TrailBrowserScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = Icons.Rounded.Search,
                         contentDescription = stringResource(R.string.cd_search),
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(Spacing.s2))
                     TextField(
@@ -419,7 +360,7 @@ fun TrailBrowserScreen(
                                 .testTag("clear_search_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Clear,
+                                imageVector = Icons.Rounded.Clear,
                                 contentDescription = stringResource(R.string.cd_clear_search),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -505,7 +446,7 @@ fun TrailBrowserScreen(
                         )
                     } else if (trails.isEmpty()) {
                         EmptyStateView(
-                            icon = Icons.Default.Landscape,
+                            icon = Icons.Rounded.Landscape,
                             sentence = stringResource(R.string.explore_empty_trails),
                             actionLabel = stringResource(R.string.explore_empty_action),
                             onAction = { viewModel.clearAllFilters() },

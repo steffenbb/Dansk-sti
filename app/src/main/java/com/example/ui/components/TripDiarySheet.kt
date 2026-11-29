@@ -26,9 +26,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddAPhoto
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.rounded.AddAPhoto
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -293,7 +293,7 @@ fun TripDiaryEditorSection(
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         if (photoPaths.size < TripDiaryPhotoParser.MAX_PHOTOS_PER_DAY) {
                             try {
@@ -305,17 +305,16 @@ fun TripDiaryEditorSection(
                         }
                     },
                     enabled = photoPaths.size < TripDiaryPhotoParser.MAX_PHOTOS_PER_DAY,
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .sizeIn(minHeight = 48.dp)
                         .testTag("btn_diary_take_photo")
                 ) {
-                    Icon(Icons.Default.AddAPhoto, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.AddAPhoto, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.diary_btn_take_photo), style = MaterialTheme.typography.labelMedium)
                 }
 
-                OutlinedButton(
+                androidx.compose.material3.FilledTonalButton(
                     onClick = {
                         if (photoPaths.size < TripDiaryPhotoParser.MAX_PHOTOS_PER_DAY) {
                             photoPickerLauncher.launch(
@@ -324,12 +323,11 @@ fun TripDiaryEditorSection(
                         }
                     },
                     enabled = photoPaths.size < TripDiaryPhotoParser.MAX_PHOTOS_PER_DAY,
-                    shape = com.example.ui.theme.TileShape,
                     modifier = Modifier
                         .sizeIn(minHeight = 48.dp)
                         .testTag("btn_diary_pick_photo")
                 ) {
-                    Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.diary_btn_pick_photo), style = MaterialTheme.typography.labelMedium)
                 }
@@ -385,7 +383,7 @@ fun DiaryPhotoThumbnail(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.PhotoLibrary,
+                    imageVector = Icons.Rounded.PhotoLibrary,
                     contentDescription = stringResource(R.string.diary_photo_cd),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -401,7 +399,7 @@ fun DiaryPhotoThumbnail(
                     .testTag("${testTag}_remove")
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.cd_delete_item),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(16.dp)
