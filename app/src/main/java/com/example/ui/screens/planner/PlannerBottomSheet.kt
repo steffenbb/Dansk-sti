@@ -306,7 +306,7 @@ fun PlannerBottomSheet(
             if (visibleWaypoints.size >= 2) {
                 Text(
                     text = peekSummaryText,
-                    style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.Bold),
+                    style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -579,7 +579,7 @@ internal fun PlannerTabButton(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = labelColor
             )
         }

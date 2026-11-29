@@ -219,7 +219,7 @@ fun MapLayersBottomSheet(
             Text(
                 text = stringResource(R.string.ui_maplayersbottomsheet_grundkort_16),
                 style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
                 color = primaryColor
             )
@@ -278,7 +278,7 @@ fun MapLayersBottomSheet(
                 Text(
                     text = stringResource(R.string.setting_appearance),
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -375,7 +375,7 @@ fun MapLayersBottomSheet(
             Text(
                 text = stringResource(R.string.ui_maplayersbottomsheet_overlejringer_kortlag_17),
                 style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp,
                 color = primaryColor
             )

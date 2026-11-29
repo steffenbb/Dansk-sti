@@ -212,7 +212,7 @@ internal fun TripPlanLibraryCard(
                                     Text(
                                         text = stringResource(R.string.plan_badge_completed),
                                         style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                 }
@@ -374,7 +374,7 @@ internal fun TripPlanLibraryCard(
                 ) {
                     Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.ui_savedplansscreen_start_176), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ui_savedplansscreen_start_176), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -506,7 +506,7 @@ internal fun CustomRouteLibraryCard(
                         Text(
                             text = stringResource(R.string.offline_route_changed_update_prompt),
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                     }

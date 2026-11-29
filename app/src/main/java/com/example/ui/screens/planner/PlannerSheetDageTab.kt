@@ -79,7 +79,7 @@ internal fun PlannerDageTabContent(
         Text(
             text = stringResource(R.string.planner_day_plan_header_format, dayCount, dayCountLabel),
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
         )
         Text(
@@ -240,7 +240,6 @@ fun PlannerDaySummaryCard(
             Text(
                 text = stringResource(R.string.ui_plannerbottomsheet_fmt_220, day.fromName, day.toName),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -248,7 +247,6 @@ fun PlannerDaySummaryCard(
                 Text(
                     text = day.campExplanation,
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -278,7 +276,6 @@ fun PlannerDaySummaryCard(
                     Text(
                         text = stringResource(R.string.ui_plannerbottomsheet_fmt_221, day.overnightName.ifBlank { day.toName }, typeLabel),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Medium,
                         color = dsColors.overnight,
                         modifier = Modifier.weight(1f)
                     )
@@ -369,7 +366,6 @@ fun PlannerDaySummaryCard(
                                 Text(
                                     text = w,
                                     style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
@@ -464,7 +460,7 @@ fun PlannerDaySummaryCard(
                         Text(
                             stringResource(R.string.planner_replace_overnight),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
 
@@ -526,7 +522,7 @@ fun AccessWarningCard(
                 Text(
                     text = warning.title,
                     style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -555,7 +551,7 @@ fun AccessWarningCard(
                 ) {
                     Icon(Icons.Default.ZoomIn, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.planner_btn_show), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.planner_btn_show), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                 }
 
                 if (warning.canRerouteAround) {
@@ -574,7 +570,7 @@ fun AccessWarningCard(
                         Text(
                             stringResource(R.string.planner_btn_reroute_around),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onTertiaryContainer
                         )
                     }
@@ -612,7 +608,7 @@ fun SupplyGapWarningCard(
                 Text(
                     text = warning.displayTitle,
                     style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -649,7 +645,7 @@ fun SupplyGapWarningCard(
                         Text(
                             stringResource(R.string.planner_show_detour_on_map),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = dsColors.overnight
                         )
                     }

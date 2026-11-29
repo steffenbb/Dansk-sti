@@ -102,7 +102,6 @@ fun TrailHighlightsAlongCard(highlights: List<PoiSpotItem>, isSyncingPois: Boole
                     Text(
                         text = stringResource(R.string.trail_highlights_show_all_fmt, highlights.size),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .clickable { showAll = true }

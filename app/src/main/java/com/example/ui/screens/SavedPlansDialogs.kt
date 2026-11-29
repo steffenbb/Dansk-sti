@@ -108,7 +108,7 @@ internal fun BRouterOfflineDataCard(
                     Text(
                         text = stringResource(R.string.ui_offlinetrailsscreen_rutedata_for_danmark_85),
                         style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -125,7 +125,7 @@ internal fun BRouterOfflineDataCard(
                         Text(
                             text = notice,
                             style = TabularLabelStyle,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = if (brouterState.hasVersionMismatch) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.testTag(if (brouterState.hasVersionMismatch) "brouter_version_mismatch_badge" else "brouter_update_available_badge")
                         )
@@ -150,7 +150,7 @@ internal fun BRouterOfflineDataCard(
                         Text(
                             text = stringResource(R.string.ui_offlinetrailsscreen_fmt_86, brouterState.progressPercent),
                             style = TabularLabelStyle,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }

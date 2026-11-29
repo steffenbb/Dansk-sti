@@ -180,7 +180,7 @@ fun RouteElevationProfileChart(
                 Text(
                     text = labelText,
                     style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = primaryColor,
                     modifier = Modifier.testTag("elevation_scrub_label")
                 )

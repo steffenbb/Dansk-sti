@@ -146,7 +146,7 @@ internal fun RouteBuilderTopAppBar(
                                 uiState.stats.ascentM,
                                 topTotalDays
                             ),
-                            style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.Bold),
+                            style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.SemiBold),
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             maxLines = 1,
                             modifier = Modifier
@@ -404,7 +404,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                     Text(
                         text = stringResource(R.string.offline_route_changed_update_prompt),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onErrorContainer
                     )
                 }
@@ -555,7 +555,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                         Text(
                             text = stringResource(R.string.planner_btn_pick_another_start),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
@@ -574,7 +574,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                 Text(
                     text = stringResource(R.string.ui_routebuilderscreen_v_lg_startpunkt_tryk_p_korte_105),
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )
@@ -641,7 +641,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                             Text(
                                 text = stringResource(R.string.planner_btn_keep_gpx_line),
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -696,7 +696,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                             modifier = Modifier.heightIn(min = 32.dp).testTag("btn_cancel_trail_download")
                         ) {
-                            Text(stringResource(R.string.btn_cancel), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = danskStiColors.danger)
+                            Text(stringResource(R.string.btn_cancel), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = danskStiColors.danger)
                         }
                     }
                     if (activeDownloadProgress == null || activeDownloadProgress.isIndeterminate) {
@@ -729,7 +729,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                 ) {
                     Text(
                         text = stringResource(R.string.ui_routebuilderscreen_ruten_kunne_ikke_hentes_107),
-                        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
                         color = danskStiColors.danger, modifier = Modifier.weight(1f)
                     )
                     Button(
@@ -738,7 +738,7 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                         shape = com.example.ui.theme.ChipShape, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         modifier = Modifier.heightIn(min = 36.dp).testTag("btn_retry_trail_download")
                     ) {
-                        Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -772,21 +772,21 @@ internal fun RouteBuilderTopSearchAndBannersOverlay(
                             shape = com.example.ui.theme.ChipShape, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_retry_leg_$legKey")
                         ) {
-                            Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.state_Close_or_retry), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }
                         OutlinedButton(
                             onClick = { viewModel.setFailedLegStraight(legKey) }, shape = com.example.ui.theme.ChipShape,
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_straight_leg_$legKey")
                         ) {
-                            Text(stringResource(R.string.ui_routebuilderscreen_tegn_lige_linje_108), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ui_routebuilderscreen_tegn_lige_linje_108), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }
                         OutlinedButton(
                             onClick = { viewModel.activateMovePointForFailedLeg(legKey) }, shape = com.example.ui.theme.ChipShape,
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                             modifier = Modifier.weight(1f).heightIn(min = 36.dp).testTag("btn_move_point_$legKey")
                         ) {
-                            Text(stringResource(R.string.ui_routebuilderscreen_flyt_punkt_109), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ui_routebuilderscreen_flyt_punkt_109), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

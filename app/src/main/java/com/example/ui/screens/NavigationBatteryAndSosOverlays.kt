@@ -105,7 +105,7 @@ fun NavigationBatterySaverScreen(
                         text = stringResource(R.string.nav_battery_saver_label),
                         color = danskStiColors.success,
                         style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
 
@@ -173,7 +173,7 @@ fun NavigationBatterySaverScreen(
                                 text = stringResource(R.string.nav_off_route_banner_format, offMeters),
                                 color = MaterialTheme.colorScheme.onError,
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.testTag("battery_mode_off_route_text")
                             )
                             Row(
@@ -193,7 +193,7 @@ fun NavigationBatterySaverScreen(
                                 ) {
                                     Text(
                                         text = stringResource(R.string.nav_reroute_back),
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.labelMedium
                                     )
                                 }
@@ -208,7 +208,7 @@ fun NavigationBatterySaverScreen(
                                 ) {
                                     Text(
                                         text = stringResource(R.string.nav_taking_detour),
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.labelMedium
                                     )
                                 }
@@ -222,7 +222,7 @@ fun NavigationBatterySaverScreen(
                     style = MaterialTheme.typography.headlineLarge.merge(
                         TabularBodyStyle.copy(
                             color = MaterialTheme.colorScheme.onPrimary,
-                            fontWeight = FontWeight.Black
+                            fontWeight = FontWeight.Bold
                         )
                     )
                 )
@@ -352,7 +352,7 @@ fun NavigationBatterySaverScreen(
                                 text = stringResource(R.string.nav_sos_112),
                                 color = MaterialTheme.colorScheme.onError,
                                 style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -458,7 +458,7 @@ fun NavigationCampAndContinuePrompts(
                     Text(
                         text = stringResource(R.string.nav_camp_arrival_prompt_format, campNameForArrival),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -541,7 +541,7 @@ fun NavigationCampAndContinuePrompts(
                 Text(
                     text = stringResource(R.string.nav_continue_day_title_format, currentDay),
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
@@ -588,31 +588,31 @@ fun NavigationTripCompletedSummaryDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 com.example.ui.components.CelebrationCheck(reason = "trip_completed")
-                Text(text = stringResource(R.string.nav_trip_completed_title), fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleLarge)
+                Text(text = stringResource(R.string.nav_trip_completed_title), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
             }
         },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (trailName.isNotBlank()) {
-                    Text(text = trailName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(text = trailName, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 Surface(shape = com.example.ui.theme.CardShape, color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.nav_trip_completed_distance_label), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                            Text(text = "${formatDanishKm(com.example.ui.theme.countUp(totalDistanceKm), 1)} km", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_distance_text"))
+                            Text(text = "${formatDanishKm(com.example.ui.theme.countUp(totalDistanceKm), 1)} km", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_distance_text"))
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.nav_trip_completed_time_label), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                            Text(text = formatMovingTime(totalMovingSeconds), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_time_text"))
+                            Text(text = formatMovingTime(totalMovingSeconds), fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_time_text"))
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.nav_trip_completed_ascent_label), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                            Text(text = "+${com.example.ui.theme.countUp(totalAscentMeters)} m", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_ascent_text"))
+                            Text(text = "+${com.example.ui.theme.countUp(totalAscentMeters)} m", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_ascent_text"))
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.nav_trip_completed_days_label), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                            Text(text = "$totalDays ${if (totalDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_days_text"))
+                            Text(text = "$totalDays ${if (totalDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nav_completed_days_text"))
                         }
                     }
                 }

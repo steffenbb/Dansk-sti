@@ -32,7 +32,7 @@ fun TrailTideCard(info: TrailTideInfo) {
         modifier = Modifier.fillMaxWidth().testTag("trail_tide_card")
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.tide_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Text(stringResource(R.string.tide_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             info.days.forEach { (offset, line) ->
                 Text(
                     text = stringResource(if (offset == 0) R.string.tide_today_fmt else R.string.tide_tomorrow_fmt, line),

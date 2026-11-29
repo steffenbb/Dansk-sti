@@ -328,7 +328,7 @@ internal fun PlannerIconOverLabelButton(
                 text = formattedLabel,
                 style = MaterialTheme.typography.labelSmall,
                 lineHeight = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = contentColor,
                 textAlign = TextAlign.Center,
                 maxLines = allowedLines.coerceIn(1, 2),

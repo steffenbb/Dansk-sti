@@ -63,7 +63,7 @@ fun FeaturedTrailsSection(
     Column(modifier = modifier.fillMaxWidth().testTag("featured_trails_section"), verticalArrangement = Arrangement.spacedBy(Spacing.s2)) {
         Text(
             text = stringResource(R.string.explore_section_featured),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -99,7 +99,6 @@ fun FeaturedTrailsSection(
                         Text(
                             text = trail.name,
                             style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

@@ -1583,4 +1583,7 @@ Gesendet von Dansk Sti</string>
         <item quantity="one">%1$d Route offline · %2$s MB</item>
         <item quantity="other">%1$d Routen offline · %2$s MB</item>
     </plurals>
+    <string name="credit_figtree_subtitle">Die Schrift der App</string>
+    <string name="credit_figtree_license">SIL Open Font License 1.1 © The Figtree Project Authors</string>
+    <string name="credit_figtree_desc">Figtree von Erik Kennedy. Die Schrift ist in der App enthalten und funktioniert daher auch offline.</string>
 </resources>

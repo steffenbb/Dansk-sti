@@ -172,7 +172,7 @@ fun NavigationTopCueAndAlertsStack(
                         Text(
                             text = cueBannerPrimaryText,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.ExtraBold
+                                fontWeight = FontWeight.Bold
                             ),
                             color = if (isImmediateTurn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
@@ -263,7 +263,7 @@ fun NavigationTopCueAndAlertsStack(
                                 text = stringResource(R.string.nav_off_route_banner_format, offMeters),
                                 color = MaterialTheme.colorScheme.onError,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier
                                     .weight(1f)
                                     .testTag("nav_off_route_text")
@@ -278,7 +278,7 @@ fun NavigationTopCueAndAlertsStack(
                                     text = compassDirectionText,
                                     color = MaterialTheme.colorScheme.onError,
                                     style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                                 )
                             }
@@ -290,7 +290,7 @@ fun NavigationTopCueAndAlertsStack(
                                 ),
                                 color = MaterialTheme.colorScheme.onError,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier
                                     .weight(1f)
                                     .testTag("nav_off_route_text")
@@ -325,7 +325,7 @@ fun NavigationTopCueAndAlertsStack(
                         ) {
                             Text(
                                 text = stringResource(R.string.nav_reroute_back),
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -342,7 +342,7 @@ fun NavigationTopCueAndAlertsStack(
                         ) {
                             Text(
                                 text = stringResource(R.string.nav_taking_detour),
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -374,7 +374,7 @@ fun NavigationTopCueAndAlertsStack(
                     Text(
                         text = stringResource(R.string.nav_gps_weak_minutes_format, gpsStaleMinutes),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                     )
                 }
@@ -408,7 +408,7 @@ fun NavigationTopCueAndAlertsStack(
                             sunsetTime
                         ),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                     )
                 }
@@ -429,7 +429,7 @@ fun NavigationTopCueAndAlertsStack(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(imageVector = Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onError, modifier = Modifier.size(20.dp))
-                    Text(text = text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onError)
+                    Text(text = text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onError)
                 }
             }
         }
@@ -458,7 +458,7 @@ fun NavigationTopCueAndAlertsStack(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = warningText,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.bodySmall,
                             color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                         )
@@ -498,7 +498,7 @@ fun NavigationTopCueAndAlertsStack(
                         )
                         Text(
                             text = stringResource(R.string.location_permission_required_title),
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -550,7 +550,7 @@ fun NavigationTopCueAndAlertsStack(
                     Text(
                         text = corridorMessage,
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier
                             .weight(1f)
@@ -566,7 +566,7 @@ fun NavigationTopCueAndAlertsStack(
                         Text(
                             text = stringResource(R.string.nav_corridor_pois_retry_button),
                             style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

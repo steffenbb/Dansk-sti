@@ -245,7 +245,6 @@ fun ExploreFilterRow(
                     Text(
                         stringResource(R.string.explore_filters),
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(

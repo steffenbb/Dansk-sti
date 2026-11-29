@@ -170,7 +170,6 @@ fun PackingListContent(
                     Text(
                         text = stringResource(R.string.packing_list_title),
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -191,7 +190,6 @@ fun PackingListContent(
                 Text(
                     text = summaryText,
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier
                         .padding(horizontal = 12.dp, vertical = 6.dp)
@@ -217,7 +215,6 @@ fun PackingListContent(
                 Text(
                     text = stringResource(R.string.packing_list_add_item),
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold
                 )
             }
 

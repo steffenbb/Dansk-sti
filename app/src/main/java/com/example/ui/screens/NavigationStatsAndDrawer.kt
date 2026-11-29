@@ -174,7 +174,7 @@ fun NavigationBottomOrSideControlsAndStats(
                 Text(
                     text = mapMode.label,
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -213,7 +213,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             stringResource(R.string.nav_pause)
                         },
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.onWarning else MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -425,7 +425,7 @@ fun NavigationBottomOrSideControlsAndStats(
                                 text = formatDanishKm(distanceRemainingToday, 1),
                                 style = MaterialTheme.typography.headlineMedium.merge(
                                     TabularBodyStyle.copy(
-                                        fontWeight = FontWeight.Black
+                                        fontWeight = FontWeight.Bold
                                     )
                                 ),
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -447,7 +447,7 @@ fun NavigationBottomOrSideControlsAndStats(
                                 text = arrivalClock,
                                 style = MaterialTheme.typography.headlineMedium.merge(
                                     TabularBodyStyle.copy(
-                                        fontWeight = FontWeight.Black
+                                        fontWeight = FontWeight.Bold
                                     )
                                 ),
                                 color = MaterialTheme.colorScheme.primary,
@@ -470,7 +470,7 @@ fun NavigationBottomOrSideControlsAndStats(
                                 text = nextWaterKmText,
                                 style = MaterialTheme.typography.headlineMedium.merge(
                                     TabularBodyStyle.copy(
-                                        fontWeight = FontWeight.Black
+                                        fontWeight = FontWeight.Bold
                                     )
                                 ),
                                 color = MaterialTheme.colorScheme.tertiary,
@@ -502,7 +502,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             text = formatDanishKm(distanceRemainingToday, 1),
                             style = MaterialTheme.typography.headlineLarge.merge(
                                 TabularBodyStyle.copy(
-                                    fontWeight = FontWeight.Black
+                                    fontWeight = FontWeight.Bold
                                 )
                             ),
                             color = MaterialTheme.colorScheme.onSurface,
@@ -525,7 +525,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             text = arrivalClock,
                             style = MaterialTheme.typography.headlineLarge.merge(
                                 TabularBodyStyle.copy(
-                                    fontWeight = FontWeight.Black
+                                    fontWeight = FontWeight.Bold
                                 )
                             ),
                             color = MaterialTheme.colorScheme.primary,
@@ -549,7 +549,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             text = nextWaterKmText,
                             style = MaterialTheme.typography.headlineLarge.merge(
                                 TabularBodyStyle.copy(
-                                    fontWeight = FontWeight.Black
+                                    fontWeight = FontWeight.Bold
                                 )
                             ),
                             color = MaterialTheme.colorScheme.tertiary,
@@ -596,7 +596,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             Text(
                                 text = nextOvernight?.name ?: "Overnatning",
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -633,7 +633,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             Text(
                                 text = nextWater?.name ?: "Vandpost",
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -670,7 +670,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             Text(
                                 text = nextShop?.name ?: "Indkøb",
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -720,7 +720,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     Text(
                         text = stringResource(R.string.nav_stop_for_today),
                         style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                 }
@@ -742,7 +742,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         Text(
                             text = stringResource(R.string.nav_sos),
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Black,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onError
                         )
                     }

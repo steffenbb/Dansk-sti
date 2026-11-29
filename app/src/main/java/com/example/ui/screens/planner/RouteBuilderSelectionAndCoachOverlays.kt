@@ -266,7 +266,6 @@ fun PinSelectionActionBar(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 IconButton(
@@ -611,7 +610,7 @@ fun PlannerCoachMarksOverlay(
                 Text(
                     text = stringResource(R.string.planner_coach_header_format, stepIndex + 1),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f).testTag("coach_marks_step_header")
                 )

@@ -232,7 +232,6 @@ private fun WelcomeIntroPage() {
         Text(
             stringResource(R.string.welcome_title),
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag("welcome_title")
         )
@@ -334,7 +333,6 @@ private fun WelcomeLocationPage(locationGranted: Boolean) {
         Text(
             stringResource(R.string.welcome_location_title),
             style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(8.dp))

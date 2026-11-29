@@ -110,7 +110,6 @@ fun KigTegnSegmentedToggle(
                     Text(
                         text = stringResource(R.string.planner_mode_kig),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
                         color = if (isKig) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -142,7 +141,6 @@ fun KigTegnSegmentedToggle(
                     Text(
                         text = stringResource(R.string.planner_mode_tegn),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
                         color = if (isTegn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -659,7 +657,7 @@ fun RouteBuilderPinDragOverlay(
                         text = badgeLabel,
                         color = scheme.inverseOnSurface,
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 1
                     )
                 }

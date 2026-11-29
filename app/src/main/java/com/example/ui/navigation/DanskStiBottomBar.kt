@@ -302,7 +302,6 @@ fun ActiveTripSlimBanner(
                 Text(
                     text = bannerText,
                     style = TabularBodyStyle,
-                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )

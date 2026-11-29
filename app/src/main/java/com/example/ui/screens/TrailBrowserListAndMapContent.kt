@@ -138,7 +138,7 @@ internal fun TrailBrowserListContent(
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s1)) {
                         Text(
                             text = stringResource(R.string.explore_section_near_you),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
                                 .padding(top = Spacing.s1)
@@ -203,7 +203,7 @@ internal fun TrailBrowserListContent(
                     item(key = "section_short_trails_near_you_header", span = { GridItemSpan(maxLineSpan) }) {
                         Text(
                             text = stringResource(R.string.explore_section_short_trails_near_you),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
                                 .padding(top = Spacing.s2)
@@ -260,7 +260,7 @@ internal fun TrailBrowserListContent(
                 item(key = "section_saved_header", span = { GridItemSpan(maxLineSpan) }) {
                     Text(
                         text = stringResource(R.string.explore_section_saved),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier
                             .padding(top = Spacing.s2)
@@ -297,7 +297,7 @@ internal fun TrailBrowserListContent(
                 item(key = "section_all_trails_header", span = { GridItemSpan(maxLineSpan) }) {
                     Text(
                         text = stringResource(R.string.explore_section_all_trails),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier
                             .padding(top = Spacing.s2)
@@ -391,7 +391,7 @@ internal fun TrailBrowserListContent(
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s1)) {
                         Text(
                             text = stringResource(R.string.explore_section_near_you),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
                                 .padding(top = Spacing.s1)
@@ -454,7 +454,7 @@ internal fun TrailBrowserListContent(
                     item(key = "section_short_trails_near_you_header") {
                         Text(
                             text = stringResource(R.string.explore_section_short_trails_near_you),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier
                                 .padding(top = Spacing.s2)
@@ -507,7 +507,7 @@ internal fun TrailBrowserListContent(
                 item(key = "section_saved_header") {
                     Text(
                         text = stringResource(R.string.explore_section_saved),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier
                             .padding(top = Spacing.s2)
@@ -542,7 +542,7 @@ internal fun TrailBrowserListContent(
                 item(key = "section_all_trails_header") {
                     Text(
                         text = stringResource(R.string.explore_section_all_trails),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier
                             .padding(top = Spacing.s2)
@@ -708,7 +708,7 @@ private fun MoreMarkedRoutesHeader() {
     ) {
         Text(
             text = stringResource(R.string.explore_section_more_marked_routes),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.testTag("section_more_marked_routes")
         )

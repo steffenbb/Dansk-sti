@@ -39,7 +39,6 @@ fun RestrictedAreaInfoSheet(area: RestrictedArea, onDismiss: () -> Unit) {
             Text(
                 text = SafetyAccess.areaTitle(area.kind, area.name, context),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(

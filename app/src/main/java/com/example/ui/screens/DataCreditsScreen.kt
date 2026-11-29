@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Forest
 import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -202,6 +203,15 @@ fun DataCreditsScreen(
             url = "https://www.naturalearthdata.com/",
             icon = Icons.Default.Map,
             iconTint = colorScheme.primary
+        ),
+        DataCreditItem(
+            title = "Figtree",
+            subtitle = stringResource(R.string.credit_figtree_subtitle),
+            license = stringResource(R.string.credit_figtree_license),
+            description = stringResource(R.string.credit_figtree_desc),
+            url = "https://github.com/erikdkennedy/figtree",
+            icon = Icons.Default.TextFields,
+            iconTint = colorScheme.primary
         )
     )
     val noBrowserText = stringResource(R.string.error_no_browser_found)
@@ -321,7 +331,7 @@ fun DataCreditsScreen(
                                     Text(
                                         text = stringResource(R.string.ui_datacreditsscreen_datering_i_appen_47),
                                         style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
@@ -337,7 +347,6 @@ fun DataCreditsScreen(
                         Text(
                             text = stringResource(R.string.ui_datacreditsscreen_licens_48, credit.license),
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.primary
                         )
 

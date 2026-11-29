@@ -673,7 +673,7 @@ fun KortScreen(
                                 text = est.refuseReason ?: stringResource(R.string.offline_area_too_large),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.testTag("kort_area_refuse_text")
                             )
                         }

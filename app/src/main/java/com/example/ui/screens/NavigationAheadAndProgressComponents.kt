@@ -399,7 +399,7 @@ internal fun NavigationExpandedAheadDrawer(
                         Text(
                             text = stringResource(R.string.ui_navigationscreen_optaget_gps_spor_dag_66, currentDay),
                             style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Surface(

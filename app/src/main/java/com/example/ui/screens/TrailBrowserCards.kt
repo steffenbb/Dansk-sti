@@ -519,7 +519,7 @@ fun NearbyOvernightSpotCard(
                         Text(
                             text = spot.name,
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -540,7 +540,7 @@ fun NearbyOvernightSpotCard(
                         Text(
                             text = distanceText,
                             style = TabularLabelStyle,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )

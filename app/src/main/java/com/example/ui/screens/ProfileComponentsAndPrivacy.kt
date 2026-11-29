@@ -84,7 +84,6 @@ internal fun ProfileSectionCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(Spacing.s3))
@@ -168,7 +167,6 @@ internal fun ProfileStatisticsSectionCard(
             Text(
                 text = stringResource(R.string.profile_stats_completed_trails_title),
                 style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -362,7 +360,7 @@ fun PrivacyScreen(
                         Text(
                             text = serviceName,
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
@@ -524,7 +522,7 @@ internal fun ProfileStorageSectionCard(
                     brouterTotalMb
                 ),
                 style = TabularLabelStyle,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.testTag("profile_routing_data_size")
             )

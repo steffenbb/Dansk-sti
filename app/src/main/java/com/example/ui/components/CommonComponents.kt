@@ -147,7 +147,7 @@ fun OfflineStatusPill(
             Text(
                 text = androidx.compose.ui.res.stringResource(com.example.R.string.offline_pill_label),
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.inverseOnSurface
             )
         }

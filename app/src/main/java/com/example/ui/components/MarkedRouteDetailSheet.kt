@@ -166,7 +166,7 @@ fun MarkedRouteDetailSheet(
                         Text(
                             text = route.networkDescription,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = routeColor,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
@@ -190,7 +190,6 @@ fun MarkedRouteDetailSheet(
             Text(
                 text = route.name,
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -227,7 +226,7 @@ fun MarkedRouteDetailSheet(
                             Text(
                                 text = stringResource(R.string.ui_markedroutedetailsheet_km_19, String.format(appLocale, "%.1f", route.lengthKm)),
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -261,7 +260,7 @@ fun MarkedRouteDetailSheet(
                             Text(
                                 text = timeEstimateStr,
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("marked_route_walking_time_value")
                             )
@@ -289,13 +288,12 @@ fun MarkedRouteDetailSheet(
                         Text(
                             text = stringResource(R.string.ui_markedroutedetailsheet_operat_r_21),
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
                             text = route.displayOperator,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -319,7 +317,7 @@ fun MarkedRouteDetailSheet(
                             Text(
                                 text = stringResource(R.string.ui_markedroutedetailsheet_afm_rkning_24),
                                 style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
@@ -356,7 +354,7 @@ fun MarkedRouteDetailSheet(
                         Text(
                             text = stringResource(R.string.ui_markedroutedetailsheet_ruten_er_gemt_som_vandrerute_25),
                             style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = primaryColor
                         )
                     }

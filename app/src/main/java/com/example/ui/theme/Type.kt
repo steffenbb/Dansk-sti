@@ -2,85 +2,70 @@ package com.example.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.example.R
 
-// Requirement A:
-// One type scale:
-// - display: 28 sp bold (screen titles)
-// - title: 20 sp semibold (trail names)
-// - body: 16 sp
-// - label: 13 sp
-// Numbers in stats use tabular figures ("tnum").
+// Style batch S2: the app's own typeface and a real scale.
+// Figtree (SIL Open Font License, bundled so it works offline; licence in assets/licenses).
+// Each Material role has its own size; nothing is smaller than 12 sp so text stays readable
+// outdoors. Tabular figures only where digits line up (stats, distances, times): the
+// Tabular* styles below.
+
+val Figtree = FontFamily(
+    Font(R.font.figtree_regular, FontWeight.Normal),
+    Font(R.font.figtree_medium, FontWeight.Medium),
+    Font(R.font.figtree_semibold, FontWeight.SemiBold),
+    Font(R.font.figtree_bold, FontWeight.Bold),
+    Font(R.font.figtree_extrabold, FontWeight.ExtraBold)
+)
 
 const val TABULAR_FIGURES_FEATURE = "tnum"
 
-val DisplayTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.Bold,
-    fontSize = 28.sp,
-    lineHeight = 34.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
+private fun figtree(size: Int, line: Int, weight: FontWeight, tracking: TextUnit = 0.sp) = TextStyle(
+    fontFamily = Figtree,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = line.sp,
+    letterSpacing = tracking
 )
 
-val TitleTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 20.sp,
-    lineHeight = 26.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
-)
+/** Screen titles ("Udforsk", "Mine ture"). */
+val DisplayTextStyle = figtree(32, 38, FontWeight.ExtraBold, (-0.02).em)
 
-val BodyTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.Normal,
-    fontSize = 16.sp,
-    lineHeight = 24.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
-)
+/** Trail names, sheet titles. */
+val TitleTextStyle = figtree(20, 26, FontWeight.Bold)
 
-val BodySemiBoldTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 16.sp,
-    lineHeight = 22.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
-)
+val BodyTextStyle = figtree(16, 24, FontWeight.Normal)
 
-val LabelTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.Medium,
-    fontSize = 13.sp,
-    lineHeight = 18.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
-)
+val BodySemiBoldTextStyle = figtree(16, 22, FontWeight.SemiBold)
 
-val TabularStatsTextStyle = TextStyle(
-    fontFamily = FontFamily.SansSerif,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 16.sp,
-    lineHeight = 22.sp,
-    fontFeatureSettings = TABULAR_FIGURES_FEATURE
-)
+val LabelTextStyle = figtree(13, 18, FontWeight.Medium)
+
+/** Numbers in stats and rows: tabular figures so digits line up. */
+val TabularStatsTextStyle = figtree(16, 22, FontWeight.SemiBold).copy(fontFeatureSettings = TABULAR_FIGURES_FEATURE)
 
 val TabularBodyStyle = TabularStatsTextStyle
-val TabularLabelStyle = LabelTextStyle
+val TabularLabelStyle = LabelTextStyle.copy(fontFeatureSettings = TABULAR_FIGURES_FEATURE)
 
 val Typography = Typography(
-    displayLarge = DisplayTextStyle,
-    displayMedium = DisplayTextStyle,
-    displaySmall = DisplayTextStyle,
-    headlineLarge = DisplayTextStyle, // 28 sp bold (screen titles)
-    headlineMedium = TitleTextStyle,  // 20 sp semibold (trail names)
-    headlineSmall = TitleTextStyle,
-    titleLarge = TitleTextStyle,      // 20 sp semibold (trail names)
-    titleMedium = BodySemiBoldTextStyle, // 16 sp semibold (stats)
-    titleSmall = LabelTextStyle.copy(fontWeight = FontWeight.SemiBold), // 13 sp
-    bodyLarge = BodyTextStyle,        // 16 sp
-    bodyMedium = BodyTextStyle,       // 16 sp
-    bodySmall = LabelTextStyle,       // 13 sp
-    labelLarge = LabelTextStyle.copy(fontWeight = FontWeight.SemiBold), // 13 sp
-    labelMedium = LabelTextStyle,     // 13 sp
-    labelSmall = LabelTextStyle       // 13 sp
+    displayLarge = DisplayTextStyle,                                        // 32 screen titles
+    displayMedium = figtree(28, 34, FontWeight.ExtraBold, (-0.01).em),
+    displaySmall = figtree(26, 32, FontWeight.Bold),
+    headlineLarge = figtree(28, 34, FontWeight.Bold),
+    headlineMedium = figtree(24, 30, FontWeight.Bold),
+    headlineSmall = figtree(22, 28, FontWeight.Bold),
+    titleLarge = TitleTextStyle,                                            // 20 section headers, sheet titles
+    titleMedium = figtree(17, 24, FontWeight.SemiBold),                     // card titles
+    titleSmall = figtree(15, 20, FontWeight.SemiBold),
+    bodyLarge = BodyTextStyle,                                              // 16 running text
+    bodyMedium = figtree(15, 22, FontWeight.Normal),
+    bodySmall = figtree(13, 18, FontWeight.Normal),                         // secondary text
+    labelLarge = figtree(14, 20, FontWeight.SemiBold, 0.01.em),             // buttons
+    labelMedium = LabelTextStyle,                                           // 13 chips, captions
+    labelSmall = figtree(12, 16, FontWeight.Medium, 0.02.em)                // badges, units
 )

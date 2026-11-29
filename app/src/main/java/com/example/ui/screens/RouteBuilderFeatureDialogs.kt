@@ -149,7 +149,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     Text(
                                         text = stringResource(R.string.ui_routebuilderscreen_dag_ca_km_m_l_136, day, day * 15),
                                         style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                     )
@@ -173,7 +173,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
-                                            Text(cand.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                                            Text(cand.name, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
                                             val typeLabel = if (cand.type == "FRI_TELTNING") "Fri teltning" else "Shelter"
                                             Text(
                                                 text = stringResource(R.string.ui_routebuilderscreen_km_m_omvej_137, typeLabel, String.format(Locale.US, "%.1f", cand.walkKm), cand.detourMeters.toInt()),
@@ -254,7 +254,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                     ) {
                         Text(
                             text = stringResource(R.string.ui_routebuilderscreen_m_ll_ngde_km_144, uiState.rundturTargetKm.toInt()),
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -302,7 +302,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                         } else {
                             Icon(Icons.Default.Explore, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.ui_routebuilderscreen_beregn_3_rundture_147), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ui_routebuilderscreen_beregn_3_rundture_147), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                         }
                     }
 
@@ -310,7 +310,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stringResource(R.string.ui_routebuilderscreen_fundne_rundture_148),
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.bodySmall
                         )
                         uiState.rundturCandidates.forEach { candidate ->
@@ -328,12 +328,12 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     ) {
                                         Text(
                                             text = candidate.title,
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.SemiBold,
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                         Text(
                                             text = stringResource(R.string.ui_markedroutedetailsheet_km_19, String.format(Locale.GERMANY, "%.1f", candidate.actualKm)),
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.SemiBold,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -364,7 +364,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                             .heightIn(min = 32.dp)
                                             .testTag("btn_select_rundtur_${candidate.id}")
                                     ) {
-                                        Text(stringResource(R.string.ui_routebuilderscreen_v_lg_denne_rundtur_151), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.ui_routebuilderscreen_v_lg_denne_rundtur_151), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -455,7 +455,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             ) {
                                 Text(
                                     text = stringResource(R.string.nearest_shelter_choice_title),
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -475,7 +475,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.nearest_shelter_choice_overnight),
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 }
@@ -495,7 +495,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.nearest_shelter_choice_stop),
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                 }
@@ -534,7 +534,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                                 NearestPoiCategory.TOILET -> stringResource(R.string.nearest_poi_cat_toilet)
                                                 NearestPoiCategory.SHOP -> stringResource(R.string.nearest_poi_cat_shop)
                                             },
-                                            fontWeight = FontWeight.Bold,
+                                            fontWeight = FontWeight.SemiBold,
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                         Text(

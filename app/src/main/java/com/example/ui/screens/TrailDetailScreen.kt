@@ -393,7 +393,6 @@ fun TrailDetailScreen(
                                         }
                                     },
                                     style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }

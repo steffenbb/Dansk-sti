@@ -99,7 +99,7 @@ internal fun PlannerRuteTabContent(
             Text(
                 text = stringResource(R.string.planner_waypoints_header_format, visibleWaypoints.size),
                 style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             if (visibleWaypoints.size >= 2) {
@@ -147,7 +147,7 @@ internal fun PlannerRuteTabContent(
             Text(
                 text = stringResource(R.string.planner_my_points_count_format, uiState.customUserWaypoints.size),
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             uiState.customUserWaypoints.forEach { customWp ->
@@ -285,7 +285,7 @@ fun WaypointRow(
                         },
                         color = MaterialTheme.colorScheme.onPrimary,
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -415,7 +415,7 @@ fun AlternativeRouteCard(
                     Text(
                         text = stringResource(R.string.planner_alternative_title_format, alt.index),
                         style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -439,7 +439,7 @@ fun AlternativeRouteCard(
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 modifier = Modifier.heightIn(min = 30.dp)
             ) {
-                Text(stringResource(R.string.planner_btn_choose), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.planner_btn_choose), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
             }
         }
     }

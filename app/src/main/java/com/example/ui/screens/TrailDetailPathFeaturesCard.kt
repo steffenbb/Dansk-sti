@@ -135,7 +135,7 @@ fun PathFeaturesAlongTrailCard(
         ) {
             Text(
                 text = stringResource(R.string.path_details_card_title),
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.testTag("path_features_along_trail_title")
@@ -213,7 +213,7 @@ fun PathFeaturesAlongTrailCard(
                                 Text(
                                     text = stringResource(R.string.path_warnings_show_all_fmt, sortedWarnings.size),
                                     style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                             }

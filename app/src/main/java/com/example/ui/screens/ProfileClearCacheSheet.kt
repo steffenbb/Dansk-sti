@@ -93,7 +93,6 @@ fun ClearCacheSheet(
                 Text(
                     text = stringResource(R.string.clear_cache_sheet_title),
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
@@ -156,7 +155,7 @@ fun ClearCacheSheet(
                         Text(
                             text = itemSizeStr,
                             style = TabularLabelStyle,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.testTag("clear_cache_size_$tagSuffix")
                         )

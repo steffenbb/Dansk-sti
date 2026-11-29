@@ -407,7 +407,7 @@ internal fun TrailDetailDetailsSection(
 
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_underlag_200),
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -425,7 +425,7 @@ internal fun TrailDetailDetailsSection(
 
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_forsyning_p_ruten_201),
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -613,7 +613,6 @@ internal fun TrailDetailDetailsSection(
                                                 transports.size
                                             ),
                                             style = MaterialTheme.typography.titleSmall,
-                                            fontWeight = FontWeight.SemiBold,
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                     }
@@ -714,7 +713,7 @@ internal fun TrailDetailDetailsSection(
                     Text(
                         text = stringResource(R.string.trail_detail_pick_another_start),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }

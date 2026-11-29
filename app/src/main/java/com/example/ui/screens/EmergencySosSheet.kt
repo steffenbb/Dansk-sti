@@ -113,7 +113,6 @@ fun EmergencySosSheet(
             Text(
                 text = stringResource(R.string.ui_navigationscreen_dansk_n_dkald_112_74),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
                 color = danskStiColors.danger
             )
 

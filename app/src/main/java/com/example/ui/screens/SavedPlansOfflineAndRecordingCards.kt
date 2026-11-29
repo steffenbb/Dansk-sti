@@ -298,7 +298,7 @@ internal fun OfflineTrailLibraryCard(
                 Text(
                     text = stringResource(R.string.offline_route_changed_update_prompt),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.testTag("offline_item_outdated_badge_${item.trailId}")
                 )

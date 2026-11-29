@@ -115,7 +115,7 @@ internal fun OfflineBRouterDenmarkCard(
                         Text(
                             text = stringResource(R.string.routing_version_mismatch_update_needed),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = danskStiColors.danger,
                             modifier = Modifier.testTag("brouter_version_mismatch_badge")
                         )
@@ -123,7 +123,7 @@ internal fun OfflineBRouterDenmarkCard(
                         Text(
                             text = stringResource(R.string.routing_update_available),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = colorScheme.primary,
                             modifier = Modifier.testTag("brouter_update_available_badge")
                         )
@@ -153,7 +153,7 @@ internal fun OfflineBRouterDenmarkCard(
                         Text(
                             text = stringResource(R.string.ui_offlinetrailsscreen_fmt_86, brouterState.progressPercent),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = colorScheme.primary
                         )
                     }

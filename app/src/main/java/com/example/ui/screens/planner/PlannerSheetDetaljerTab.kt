@@ -149,7 +149,6 @@ internal fun PlannerDetaljerTabContent(
                 Text(
                     text = packingSummaryText ?: stringResource(R.string.packing_list_open_action),
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.testTag("planner_detaljer_packing_summary")
                 )
@@ -284,7 +283,7 @@ internal fun PlannerDetaljerTabContent(
                 Text(
                     text = stringResource(R.string.planner_road_warning_header),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = dsColors.overnight
                 )
                 q.roadWithoutFootwayWarnings.forEach { rw ->
@@ -434,7 +433,6 @@ fun RoadSectionWarningCard(
                     text = warning.displayText,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium
                 )
             }
             TextButton(
@@ -453,7 +451,7 @@ fun RoadSectionWarningCard(
                     stringResource(R.string.planner_btn_show),
                     style = MaterialTheme.typography.labelMedium,
                     color = dsColors.overnight,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -506,7 +504,7 @@ fun WaypointWeatherEtaCard(
                     Text(
                         text = stringResource(R.string.ui_plannerbottomsheet_eta_223, weather.etaFormatted),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }
@@ -581,7 +579,7 @@ fun WaypointWeatherEtaCard(
                     Text(
                         text = weather.warningMessage,
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(6.dp)
                     )
@@ -617,7 +615,7 @@ internal fun PlannerRoutingOptionsSection(
                 Text(
                     stringResource(R.string.ui_offlinetrailsscreen_fmt_86, (options.avoidRoads * 100).toInt()),
                     style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -760,7 +758,7 @@ fun SheetHeightChip(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }

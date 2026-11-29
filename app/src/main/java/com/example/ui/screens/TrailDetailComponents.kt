@@ -394,7 +394,6 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                     Text(
                         text = spot.name,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -419,7 +418,7 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                             text = stringResource(R.string.ui_traildetailscreen_kr_ver_booking_213),
                             style = MaterialTheme.typography.labelMedium,
                             color = warningColor,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
@@ -482,7 +481,7 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
                             .heightIn(min = 36.dp)
                             .testTag("shelter_booking_button_${spot.id}")
                     ) {
-                        Text(text = buttonLabel, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(text = buttonLabel, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -617,7 +616,7 @@ fun WeatherForecastCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 if (weather != null) {
@@ -722,7 +721,7 @@ fun WeatherForecastCard(
                                     Text(
                                         text = "${block.tempC.toInt()}°",
                                         style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1
                                     )

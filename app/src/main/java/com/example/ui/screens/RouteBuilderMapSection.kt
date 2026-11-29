@@ -550,7 +550,7 @@ internal fun RouteBuilderFloatingToolbar(
                     Text(
                         text = if (isStraightNext) stringResource(R.string.planner_leg_mode_straight_line) else stringResource(R.string.planner_leg_mode_follow_trails),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = if (isStraightNext) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -688,7 +688,7 @@ internal fun RouteBuilderFloatingToolbar(
                 } else {
                     Icon(Icons.Default.Save, contentDescription = stringResource(R.string.bookmark_add_cd), modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.btn_save), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.btn_save), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

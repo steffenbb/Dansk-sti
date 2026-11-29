@@ -106,11 +106,12 @@ class FixRound3Part4UiRevampTest {
         )
 
         // Type scale & tabular figures
-        assertEquals(28.sp, DisplayTextStyle.fontSize)
+        // Style batch S2: 32 sp screen titles; tabular figures only on the number styles
+        assertEquals(32.sp, DisplayTextStyle.fontSize)
         assertEquals(20.sp, TitleTextStyle.fontSize)
         assertEquals(13.sp, LabelTextStyle.fontSize)
-        assertEquals(TABULAR_FIGURES_FEATURE, DisplayTextStyle.fontFeatureSettings)
-        assertEquals(TABULAR_FIGURES_FEATURE, TitleTextStyle.fontFeatureSettings)
+        assertEquals(TABULAR_FIGURES_FEATURE, com.example.ui.theme.TabularStatsTextStyle.fontFeatureSettings)
+        assertEquals(TABULAR_FIGURES_FEATURE, com.example.ui.theme.TabularLabelStyle.fontFeatureSettings)
 
         // Shapes & 4dp grid & touch target
         assertEquals(48.dp, MapButtonSize)

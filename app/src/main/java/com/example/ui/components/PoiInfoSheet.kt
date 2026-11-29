@@ -270,7 +270,7 @@ fun PoiInfoSheet(
                         Text(
                             text = distanceText,
                             style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.testTag("poi_info_distance")
                         )
@@ -311,7 +311,7 @@ fun PoiInfoSheet(
                                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                     modifier = Modifier.testTag("poi_info_booking_link")
                                 ) {
-                                    Text(stringResource(R.string.poi_sheet_open_link), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(R.string.poi_sheet_open_link), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
                                 }
@@ -346,7 +346,7 @@ fun PoiInfoSheet(
                                 Text(
                                     text = stringResource(R.string.poi_sheet_more_info),
                                     style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(14.dp))
@@ -364,7 +364,7 @@ fun PoiInfoSheet(
                     Text(
                         text = stringResource(R.string.poi_sheet_facilities_title),
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     FlowRow(
@@ -451,7 +451,6 @@ fun PoiInfoSheet(
                     Text(
                         text = stringResource(R.string.poi_sheet_route_here),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.testTag("kort_poi_route_here_button")
                     )
                 }
@@ -477,7 +476,6 @@ fun PoiInfoSheet(
                     Text(
                         text = stringResource(R.string.poi_sheet_add_to_route),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.testTag("btn_poi_tilfoej_som_stop")
                     )
                 }
@@ -526,7 +524,6 @@ fun PoiInfoSheet(
                     Text(
                         text = if (isSaved) stringResource(R.string.poi_sheet_saved_label) else stringResource(R.string.poi_sheet_save_label),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
                     )
                 }
 
@@ -580,7 +577,6 @@ fun PoiInfoSheet(
                     Text(
                         text = stringResource(R.string.poi_sheet_share_label),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
                     )
                 }
             }

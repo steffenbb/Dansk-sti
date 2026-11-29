@@ -400,7 +400,7 @@ internal fun RouteBuilderBasicDialogs(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(cand.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                                        Text(cand.name, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
                                         val typeLabel = if (cand.type == "FRI_TELTNING") stringResource(R.string.planner_pref_free_tent) else stringResource(R.string.poi_type_shelter)
                                         Text(
                                             text = stringResource(R.string.ui_routebuilderscreen_km_m_omvej_131, typeLabel, String.format(Locale.GERMANY, "%.1f", cand.walkKm), cand.detourMeters.toInt()),
@@ -571,7 +571,7 @@ internal fun TripSettingsDialog(
                         Text(
                             text = String.format(Locale.GERMANY, "%.1f km/t", pace),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.testTag("trip_settings_pace_value")
                         )
@@ -598,7 +598,7 @@ internal fun TripSettingsDialog(
                         Text(
                             text = stringResource(R.string.ui_markedroutedetailsheet_km_19, dailyKm.toInt()),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.testTag("trip_settings_daily_km_value")
                         )
@@ -625,7 +625,7 @@ internal fun TripSettingsDialog(
                         Text(
                             text = String.format(Locale.GERMANY, "%.1f km (%d m)", maxDetourKm, (maxDetourKm * 1000).toInt()),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -652,7 +652,7 @@ internal fun TripSettingsDialog(
                                 stringResource(R.string.planner_start_date_in_days_fmt, startDateOffsetDays, formattedStartDate)
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -676,7 +676,7 @@ internal fun TripSettingsDialog(
                         Text(
                             text = String.format(Locale.GERMANY, "kl. %s", startTimeStr),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.testTag("trip_settings_start_time_value")
                         )
@@ -718,7 +718,7 @@ internal fun TripSettingsDialog(
                                     .weight(1f)
                                     .heightIn(min = 34.dp)
                             ) {
-                                Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }

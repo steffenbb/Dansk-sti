@@ -221,7 +221,6 @@ fun SavedPlansScreen(
                     Text(
                         text = stringResource(R.string.map_tool_plan_route),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
                     )
                 }
             }

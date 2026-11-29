@@ -262,7 +262,7 @@ private fun SearchGroupHeader(
         Text(
             text = title,
             style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
         )
@@ -305,7 +305,7 @@ private fun PlaceActionButtonsRow(
                 Text(
                     text = stringResource(R.string.search_action_trails_near_here),
                     style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -327,7 +327,7 @@ private fun PlaceActionButtonsRow(
             Text(
                 text = stringResource(R.string.search_action_route_here),
                 style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.SemiBold
             )
         }
 
@@ -348,7 +348,7 @@ private fun PlaceActionButtonsRow(
             Text(
                 text = stringResource(R.string.search_action_add_as_point),
                 style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.SemiBold
             )
         }
 
@@ -369,7 +369,7 @@ private fun PlaceActionButtonsRow(
             Text(
                 text = stringResource(R.string.search_action_show_on_map),
                 style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.SemiBold
             )
         }
     }

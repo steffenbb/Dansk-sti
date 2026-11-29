@@ -334,7 +334,6 @@ fun ShortMarkedRouteNearYouCard(
                 Text(
                     text = route.name,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -491,7 +490,6 @@ fun TrailStartEndTransportCard(
                     Text(
                         text = stringResource(R.string.trail_transport_get_to_start),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
                     )
                 }
             }

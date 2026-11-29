@@ -501,7 +501,6 @@ fun TripDiarySummaryList(
                     Text(
                         text = stringResource(R.string.diary_section_title_day_fmt, entry.dayNumber),
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     if (entry.note.isNotBlank()) {

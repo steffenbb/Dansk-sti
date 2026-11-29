@@ -223,7 +223,6 @@ fun HowToGuideScreen(
                             Text(
                                 text = stringResource(R.string.how_to_guide_title),
                                 style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("how_to_guide_title")
                             )
@@ -399,7 +398,7 @@ fun HowToGuideScreen(
                                                 Text(
                                                     text = "${stepIdx + 1}.",
                                                     style = MaterialTheme.typography.bodyMedium,
-                                                    fontWeight = FontWeight.Bold,
+                                                    fontWeight = FontWeight.SemiBold,
                                                     color = MaterialTheme.colorScheme.primary,
                                                     modifier = Modifier.width(22.dp)
                                                 )
