@@ -566,26 +566,10 @@ fun SavedPlansScreen(
                             }
                         }
 
-                        // BRouter Denmark offline routing data card
-                        item(key = "brouter_denmark_card") {
-                            BRouterOfflineDataCard(
-                                brouterState = brouterState,
-                                isSegmentsExpanded = isSegmentsExpanded,
-                                onToggleSegmentsExpanded = { isSegmentsExpanded = !isSegmentsExpanded },
-                                viewModel = viewModel
-                            )
-                        }
-
+                        // Polish P5: two clear sections – the downloaded maps first, then Denmark's route data
+                        item(key = "offline_maps_header") { LibrarySectionHeader(stringResource(R.string.library_offline_maps_header)) }
                         if (downloadedTrails.isEmpty()) {
-                            item(key = "offline_empty_state") {
-                                EmptyStateView(
-                                    icon = Icons.Rounded.CloudDone,
-                                    sentence = stringResource(R.string.library_empty_offline),
-                                    actionLabel = stringResource(R.string.library_empty_offline_action),
-                                    onAction = onExploreTrails,
-                                    actionTestTag = "empty_offline_action_button"
-                                )
-                            }
+                            item(key = "offline_empty_state") { OfflineMapsEmptyCard(onExploreTrails = onExploreTrails) }
                         } else {
                             items(downloadedTrails, key = { "offline_${it.trailId}" }) { item ->
                                 androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(downloadedTrails.indexOf(item))) {
@@ -613,6 +597,17 @@ fun SavedPlansScreen(
                                 }
                                 }
                             }
+                        }
+
+                        item(key = "route_data_header") { LibrarySectionHeader(stringResource(R.string.library_route_data_header)) }
+                        // BRouter Denmark offline routing data card
+                        item(key = "brouter_denmark_card") {
+                            BRouterOfflineDataCard(
+                                brouterState = brouterState,
+                                isSegmentsExpanded = isSegmentsExpanded,
+                                onToggleSegmentsExpanded = { isSegmentsExpanded = !isSegmentsExpanded },
+                                viewModel = viewModel
+                            )
                         }
                     }
                 }

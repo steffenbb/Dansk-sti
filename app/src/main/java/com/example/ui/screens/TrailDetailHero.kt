@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.layout.ContentScale
@@ -87,7 +88,8 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier, collapse
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .fillMaxHeight(0.35f)
-                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(MaterialTheme.colorScheme.scrim.copy(alpha = 0.35f), androidx.compose.ui.graphics.Color.Transparent)))
+                // Polish P5: a lighter top shade in dark mode, where the photo is already framed by dark chrome
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(MaterialTheme.colorScheme.scrim.copy(alpha = heroTopShadeAlpha(MaterialTheme.colorScheme.background.luminance() < 0.5f)), androidx.compose.ui.graphics.Color.Transparent)))
         )
         Box(
             modifier = Modifier
@@ -121,6 +123,9 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier, collapse
         }
     }
 }
+
+/** Polish P5: the top gradient's strength – lighter in dark mode. */
+fun heroTopShadeAlpha(isDark: Boolean): Float = if (isDark) 0.25f else 0.35f
 
 /** "Kort" while the photo shows, "Foto" while the map shows. */
 @Composable

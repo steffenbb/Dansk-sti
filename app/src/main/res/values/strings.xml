@@ -78,7 +78,6 @@
     <string name="library_undo_action">Fortryd</string>
     <string name="snackbar_undo">Fortryd</string>
     <string name="library_empty_plans_action">Planlæg ny tur</string>
-    <string name="library_empty_offline">Ingen ruter eller kort er hentet til offline brug endnu.</string>
     <string name="library_empty_offline_action">Udforsk ruter</string>
 
     <!-- Profil / Settings (Requirement I) -->
@@ -1550,7 +1549,7 @@
     <string name="welcome_open_guide">Se guiden først</string>
     <string name="first_time_tip_ok">OK</string>
     <string name="tip_trail_page_offline">Hent ruten, før du går – så virker kort og navigation også uden net.</string>
-    <string name="tip_kort_layers">Brug lag-knappen øverst til højre for at vælge, hvad kortet viser.</string>
+    <string name="tip_kort_layers">Vælg kort og lag med denne knap øverst til højre.</string>
     <string name="planner_coach_skip">Spring over</string>
     <string name="credit_natural_earth_subtitle">Danmarkskort på rutekortene</string>
     <string name="credit_natural_earth_license">Fri brug (public domain)</string>
@@ -1657,4 +1656,7 @@
     <string name="credit_group_weather">Vejr, tidevand og højder</string>
     <string name="credit_group_routing">Ruteberegning og søgning</string>
     <string name="credit_group_media">Fotos og skrifttype</string>
+    <string name="library_offline_maps_header">Offline-kort</string>
+    <string name="library_route_data_header">Rutedata til offline ruteplanlægning</string>
+    <string name="library_empty_offline_compact">Ingen kort er hentet endnu. Hent kort fra en rutes side, så virker kort og navigation uden net.</string>
 </resources>

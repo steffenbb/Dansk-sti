@@ -64,7 +64,6 @@
     <string name="library_undo_action">Undo</string>
     <string name="snackbar_undo">Undo</string>
     <string name="library_empty_plans_action">Plan new trip</string>
-    <string name="library_empty_offline">No routes or maps have been downloaded for offline use yet.</string>
     <string name="library_empty_offline_action">Explore trails</string>
     <string name="profile_title">Profile</string>
     <string name="profile_section_hiking">My hiking</string>
@@ -1528,7 +1527,7 @@ Sent from Dansk Sti</string>
     <string name="welcome_open_guide">See the guide first</string>
     <string name="first_time_tip_ok">OK</string>
     <string name="tip_trail_page_offline">Download the route before you go – then maps and navigation work without signal.</string>
-    <string name="tip_kort_layers">Use the layers button at the top right to choose what the map shows.</string>
+    <string name="tip_kort_layers">Choose maps and layers with this button at the top right.</string>
     <string name="planner_coach_skip">Skip</string>
     <string name="credit_natural_earth_subtitle">Denmark outline on trail cards</string>
     <string name="credit_natural_earth_license">Public domain</string>
@@ -1635,4 +1634,7 @@ Sent from Dansk Sti</string>
     <string name="credit_group_weather">Weather, tides and elevation</string>
     <string name="credit_group_routing">Routing and search</string>
     <string name="credit_group_media">Photos and typeface</string>
+    <string name="library_offline_maps_header">Offline maps</string>
+    <string name="library_route_data_header">Route data for offline planning</string>
+    <string name="library_empty_offline_compact">No maps downloaded yet. Download maps from a trail\'s page so maps and navigation work without a connection.</string>
 </resources>

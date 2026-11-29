@@ -52,7 +52,8 @@ fun FirstTimeTip(
     tipId: String,
     text: String,
     modifier: Modifier = Modifier,
-    visibleWhen: Boolean = true
+    visibleWhen: Boolean = true,
+    icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Outlined.Lightbulb
 ) {
     val app = LocalContext.current.applicationContext as? DanskStiApp ?: return
     val repo = remember(app) { DanskStiApp.getSettingsRepository(app) }
@@ -71,7 +72,7 @@ fun FirstTimeTip(
         // Style batch S3: the shared tip notice
         StiNotice(
             tone = StiTone.TIP,
-            icon = Icons.Outlined.Lightbulb,
+            icon = icon,
             text = text,
             modifier = Modifier.testTag("first_time_tip_$tipId"),
             action = {

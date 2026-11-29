@@ -177,3 +177,37 @@ fun LibrarySectionHeader(title: String) {
         modifier = Modifier.stiHeading().padding(top = Spacing.s2)
     )
 }
+
+/**
+ * Polish P5: the offline tab's empty state as one compact card under its own heading, so it no
+ * longer stacks a full-height empty screen under the route-data card.
+ */
+@Composable
+fun OfflineMapsEmptyCard(onExploreTrails: () -> Unit) {
+    Surface(
+        shape = com.example.ui.theme.CardShape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().testTag("offline_maps_empty_card")
+    ) {
+        Row(modifier = Modifier.padding(start = Spacing.s4, top = Spacing.s3, bottom = Spacing.s3, end = Spacing.s2), verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = androidx.compose.foundation.shape.CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(40.dp)) {
+                androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.CloudDone, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
+                }
+            }
+            Spacer(modifier = Modifier.width(Spacing.s3))
+            Text(
+                text = stringResource(R.string.library_empty_offline_compact),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            androidx.compose.material3.TextButton(
+                onClick = com.example.ui.components.hapticClick { onExploreTrails() },
+                modifier = Modifier.testTag("empty_offline_action_button")
+            ) {
+                Text(stringResource(R.string.library_empty_offline_action), fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            }
+        }
+    }
+}

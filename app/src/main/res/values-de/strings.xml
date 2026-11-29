@@ -64,7 +64,6 @@
     <string name="library_undo_action">Rückgängig</string>
     <string name="snackbar_undo">Rückgängig</string>
     <string name="library_empty_plans_action">Neue Tour planen</string>
-    <string name="library_empty_offline">Noch keine Routen oder Karten für die Offline-Nutzung heruntergeladen.</string>
     <string name="library_empty_offline_action">Routen entdecken</string>
     <string name="profile_title">Profil</string>
     <string name="profile_section_hiking">Mein Wandern</string>
@@ -1528,7 +1527,7 @@ Gesendet von Dansk Sti</string>
     <string name="welcome_open_guide">Zuerst die Anleitung ansehen</string>
     <string name="first_time_tip_ok">OK</string>
     <string name="tip_trail_page_offline">Lade die Route vor dem Start – dann funktionieren Karte und Navigation auch ohne Netz.</string>
-    <string name="tip_kort_layers">Mit der Ebenen-Taste oben rechts wählst du, was die Karte zeigt.</string>
+    <string name="tip_kort_layers">Karten und Ebenen wählst du mit dieser Taste oben rechts.</string>
     <string name="planner_coach_skip">Überspringen</string>
     <string name="credit_natural_earth_subtitle">Dänemark-Umriss auf den Routenkarten</string>
     <string name="credit_natural_earth_license">Gemeinfrei (Public Domain)</string>
@@ -1635,4 +1634,7 @@ Gesendet von Dansk Sti</string>
     <string name="credit_group_weather">Wetter, Gezeiten und Höhen</string>
     <string name="credit_group_routing">Routenberechnung und Suche</string>
     <string name="credit_group_media">Fotos und Schrift</string>
+    <string name="library_offline_maps_header">Offline-Karten</string>
+    <string name="library_route_data_header">Routendaten für die Offline-Planung</string>
+    <string name="library_empty_offline_compact">Noch keine Karten geladen. Lade Karten auf der Seite einer Route, damit Karte und Navigation ohne Netz funktionieren.</string>
 </resources>

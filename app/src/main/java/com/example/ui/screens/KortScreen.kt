@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.AddLocationAlt
 import androidx.compose.material.icons.rounded.Sos
 import androidx.compose.material.icons.rounded.Clear
@@ -351,6 +352,8 @@ fun KortScreen(
                     tipId = com.example.ui.components.TipIds.KORT_LAYERS,
                     text = stringResource(R.string.tip_kort_layers),
                     visibleWhen = searchQuery.isBlank() && !isMeasuringDistance,
+                    // Polish P5: the tip shows the layers icon itself, so it is clear which button it means
+                    icon = Icons.Rounded.Layers,
                     modifier = Modifier.padding(top = Spacing.s2)
                 )
 
