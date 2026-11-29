@@ -384,7 +384,7 @@ internal fun RouteBuilderBasicDialogs(
                             Card(
                                 shape = com.example.ui.theme.TileShape,
                                 colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -707,7 +707,7 @@ internal fun TripSettingsDialog(
                                 shape = com.example.ui.theme.ChipShape,
                                 colors = if (overnightPref == key) {
                                     ButtonDefaults.outlinedButtonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                                        containerColor = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                                         contentColor = MaterialTheme.colorScheme.primary
                                     )
                                 } else {

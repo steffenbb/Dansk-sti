@@ -286,9 +286,9 @@ fun KortScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(24.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 6.dp,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .fillMaxWidth()
                         .sizeIn(minHeight = 52.dp)
@@ -399,7 +399,7 @@ fun KortScreen(
                     Card(
                         shape = CardShape,
                         colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
+                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass)
                         ),
                         border = BorderStroke(1.5.dp, danskStiColors.warning),
                         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
@@ -492,9 +492,9 @@ fun KortScreen(
                 val toolScrollState = rememberScrollState()
                 Surface(
                     shape = RoundedCornerShape(24.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 8.dp,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("kort_floating_tool_row")
@@ -573,7 +573,7 @@ fun KortScreen(
                         if (toolScrollState.canScrollForward) {
                             Surface(
                                 shape = CircleShape,
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                                 shadowElevation = 2.dp,
                                 modifier = Modifier
                                     .align(Alignment.CenterEnd)
@@ -843,9 +843,8 @@ private fun KortFloatingToolButton(
     onClick: () -> Unit,
     testTag: String
 ) {
-    val danskStiColors = DanskStiTheme.colors
     val colorScheme = MaterialTheme.colorScheme
-    val containerColor = if (isSelected) danskStiColors.warning else colorScheme.surfaceVariant.copy(alpha = 0.65f)
+    val containerColor = if (isSelected) colorScheme.secondary else colorScheme.surfaceContainerHighest
     val contentColor = if (isSelected) colorScheme.onSecondary else colorScheme.onSurface
 
     Surface(
@@ -853,7 +852,7 @@ private fun KortFloatingToolButton(
         color = containerColor,
         border = BorderStroke(
             1.dp,
-            if (isSelected) danskStiColors.warning else colorScheme.outline.copy(alpha = 0.25f)
+            if (isSelected) colorScheme.secondary else colorScheme.outlineVariant
         ),
         modifier = Modifier
             .sizeIn(minHeight = 48.dp)

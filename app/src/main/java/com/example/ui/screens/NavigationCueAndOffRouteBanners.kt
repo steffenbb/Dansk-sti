@@ -106,7 +106,7 @@ fun NavigationTopCueAndAlertsStack(
             activeCueWithin500m.second <= TurnCueGenerator.CUE_FIRST_ALERT_METERS
         // UI audit batch 2: the card fades to green near a turn; a new cue slides up into place
         val cueCardColor by androidx.compose.animation.animateColorAsState(
-            if (isImmediateTurn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+            if (isImmediateTurn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             com.example.ui.theme.Motion.enter(), label = "nav_cue_card"
         )
         Surface(
@@ -114,7 +114,7 @@ fun NavigationTopCueAndAlertsStack(
             color = cueCardColor,
             tonalElevation = 6.dp,
             shadowElevation = 6.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("nav_top_card")
@@ -154,7 +154,7 @@ fun NavigationTopCueAndAlertsStack(
                         color = if (isImmediateTurn) {
                             MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f)
                         } else {
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                            MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
                         },
                         modifier = Modifier.size(44.dp)
                     ) {
@@ -354,7 +354,7 @@ fun NavigationTopCueAndAlertsStack(
         androidx.compose.animation.AnimatedVisibility(visible = isGpsWeakOrStale, enter = com.example.ui.theme.Motion.BannerEnter, exit = com.example.ui.theme.Motion.BannerExit) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.95f),
+                color = com.example.ui.theme.DanskStiTheme.colors.warning.copy(alpha = 0.95f),
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
@@ -368,14 +368,14 @@ fun NavigationTopCueAndAlertsStack(
                     Icon(
                         imageVector = Icons.Default.GpsOff,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondary,
+                        tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = stringResource(R.string.nav_gps_weak_minutes_format, gpsStaleMinutes),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondary
+                        color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                     )
                 }
             }
@@ -384,7 +384,7 @@ fun NavigationTopCueAndAlertsStack(
         androidx.compose.animation.AnimatedVisibility(visible = isDaylightWarningVisible, enter = com.example.ui.theme.Motion.BannerEnter, exit = com.example.ui.theme.Motion.BannerExit) {
             Surface(
                 shape = com.example.ui.theme.TileShape,
-                color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.95f),
+                color = com.example.ui.theme.DanskStiTheme.colors.warning.copy(alpha = 0.95f),
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -398,7 +398,7 @@ fun NavigationTopCueAndAlertsStack(
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondary,
+                        tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
@@ -409,7 +409,7 @@ fun NavigationTopCueAndAlertsStack(
                         ),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondary
+                        color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                     )
                 }
             }
@@ -437,9 +437,9 @@ fun NavigationTopCueAndAlertsStack(
         AnimatedBanner(liveState.privateForestSunsetWarning) { warningText ->
             Surface(
                 shape = com.example.ui.theme.TileShape,
-                color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.95f),
+                color = com.example.ui.theme.DanskStiTheme.colors.warning.copy(alpha = 0.95f),
                 shadowElevation = 4.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.2f)),
+                border = BorderStroke(1.dp, com.example.ui.theme.DanskStiTheme.colors.onWarning.copy(alpha = 0.2f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("nav_sunset_warning_banner")
@@ -452,7 +452,7 @@ fun NavigationTopCueAndAlertsStack(
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondary,
+                        tint = com.example.ui.theme.DanskStiTheme.colors.onWarning,
                         modifier = Modifier.size(22.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
@@ -460,12 +460,12 @@ fun NavigationTopCueAndAlertsStack(
                             text = warningText,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSecondary
+                            color = com.example.ui.theme.DanskStiTheme.colors.onWarning
                         )
                         Text(
                             text = stringResource(R.string.nav_private_forest_hours_note),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.85f)
+                            color = com.example.ui.theme.DanskStiTheme.colors.onWarning.copy(alpha = 0.85f)
                         )
                     }
                 }

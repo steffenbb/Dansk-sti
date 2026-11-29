@@ -81,14 +81,15 @@ class FixRound3Part4UiRevampTest {
     @Test
     fun testDesignSystemTokensTypographyShapesHapticsAndContrast() {
         // Colours
-        assertEquals(Color(0xFF2E6B3F), ForestGreenPrimary)
-        assertEquals(Color(0xFFDCEFE0), ForestGreenContainerLight)
-        assertEquals(Color(0xFFF2A33A), AccentAmber)
+        // Style batch S1: the palette follows the launcher icon (Sti, Lav, Rav) with green-tinted neutrals
+        assertEquals(Color(0xFF2D6A4F), ForestGreenPrimary)
+        assertEquals(Color(0xFFD8F3DC), ForestGreenContainerLight)
+        assertEquals(Color(0xFFE9A23B), AccentAmber)
         assertEquals(Color(0xFFC62828), ErrorRed)
         assertEquals(Color(0xFFFFFFFF), SurfaceLight)
-        assertEquals(Color(0xFFF6F7F5), BackgroundLight)
-        assertEquals(Color(0xFF121614), BackgroundDark)
-        assertEquals(Color(0xFF1B201D), SurfaceVariantDark)
+        assertEquals(Color(0xFFF1F5F0), BackgroundLight)
+        assertEquals(Color(0xFF0E1411), BackgroundDark)
+        assertEquals(Color(0xFF29342E), SurfaceVariantDark)
 
         // Contrast >= 4.5:1
         assertTrue(

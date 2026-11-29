@@ -267,7 +267,7 @@ fun PackingListContent(
                         color = if (gearItem.isPacked) {
                             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
                         } else {
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                            MaterialTheme.colorScheme.surfaceContainerHigh
                         },
                         modifier = Modifier
                             .fillMaxWidth()

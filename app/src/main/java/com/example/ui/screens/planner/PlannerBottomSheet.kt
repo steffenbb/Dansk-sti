@@ -226,7 +226,7 @@ fun PlannerBottomSheet(
         shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = cardModifier
     ) {
         Column(
@@ -338,7 +338,7 @@ fun PlannerBottomSheet(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = if (uiState.isOfflineRoute) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                        color = if (uiState.isOfflineRoute) MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
                         else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
                         modifier = Modifier.testTag("route_engine_mode_badge")
                     ) {
@@ -461,7 +461,7 @@ fun PlannerBottomSheet(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                MaterialTheme.colorScheme.surfaceContainerHigh,
                                 com.example.ui.theme.TileShape
                             )
                             .padding(2.dp),

@@ -203,9 +203,9 @@ fun WaypointRow(
     Surface(
         shape = com.example.ui.theme.TileShape,
         color = if (isSelected) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+            MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
         } else {
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            MaterialTheme.colorScheme.surfaceContainerHigh
         },
         border = if (isSelected) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
         modifier = Modifier
@@ -454,7 +454,7 @@ fun CustomWaypointRow(
 ) {
     Surface(
         shape = com.example.ui.theme.TileShape,
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)

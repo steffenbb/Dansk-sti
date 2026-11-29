@@ -225,7 +225,7 @@ fun OfflineTrailsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = com.example.ui.theme.CardShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Row(
                         modifier = Modifier.padding(16.dp),
@@ -233,7 +233,7 @@ fun OfflineTrailsScreen(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = colorScheme.primary.copy(alpha = 0.15f),
+                            color = colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                             modifier = Modifier.size(48.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -359,7 +359,7 @@ fun OfflineTrailsScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = com.example.ui.theme.CardShape,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Row(
                             modifier = Modifier
@@ -400,7 +400,7 @@ fun OfflineTrailsScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = com.example.ui.theme.CardShape,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Column(
                             modifier = Modifier
@@ -445,7 +445,7 @@ fun OfflineTrailsScreen(
                     Card(
                         shape = com.example.ui.theme.CardShape,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onTrailClick(item.trailId) }
@@ -459,7 +459,7 @@ fun OfflineTrailsScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = colorScheme.primary.copy(alpha = 0.12f),
+                                color = colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                                 modifier = Modifier.size(40.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

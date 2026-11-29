@@ -381,8 +381,8 @@ internal fun NavigationExpandedAheadDrawer(
 
             Card(
                 shape = com.example.ui.theme.CardShape,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("recorded_day_stats_card")
@@ -404,7 +404,7 @@ internal fun NavigationExpandedAheadDrawer(
                         )
                         Surface(
                             shape = com.example.ui.theme.ChipShape,
-                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
                         ) {
                             Text(
                                 text = stringResource(R.string.ui_navigationscreen_punkter_67, currentDayStat?.pointCount ?: 0),
@@ -658,7 +658,7 @@ fun ElevationPositionCanvas(points: List<GeoPointDto>, progressFraction: Float, 
     val dotColor = MaterialTheme.colorScheme.tertiary
     Card(
         shape = com.example.ui.theme.TileShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = if (onClick != null) modifier.clickable { onClick() } else modifier
     ) {
         Canvas(modifier = Modifier.fillMaxSize().padding(8.dp)) {

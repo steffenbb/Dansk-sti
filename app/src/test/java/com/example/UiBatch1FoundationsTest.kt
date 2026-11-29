@@ -93,9 +93,9 @@ class UiBatch1FoundationsTest {
     @Test
     fun windowBackground_matchesComposeTheme_inBothModes() {
         val res = listOf(File("src/main/res"), File("app/src/main/res")).first { it.exists() }
-        assertTrue(res.resolve("values/colors.xml").readText().contains("""<color name="window_background">#F6F7F5</color>"""))
-        assertTrue(res.resolve("values-night/colors.xml").readText().contains("""<color name="window_background">#121614</color>"""))
-        assertEquals(0xFFF6F7F5.toInt(), com.example.ui.theme.BackgroundLight.value.shr(32).toInt())
-        assertEquals(0xFF121614.toInt(), com.example.ui.theme.BackgroundDark.value.shr(32).toInt())
+        assertTrue(res.resolve("values/colors.xml").readText().contains("""<color name="window_background">#F1F5F0</color>"""))
+        assertTrue(res.resolve("values-night/colors.xml").readText().contains("""<color name="window_background">#0E1411</color>"""))
+        assertEquals(0xFFF1F5F0.toInt(), com.example.ui.theme.BackgroundLight.value.shr(32).toInt())
+        assertEquals(0xFF0E1411.toInt(), com.example.ui.theme.BackgroundDark.value.shr(32).toInt())
     }
 }

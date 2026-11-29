@@ -450,9 +450,9 @@ internal fun RouteBuilderFloatingToolbar(
 ) {
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         shadowElevation = 6.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -470,7 +470,7 @@ internal fun RouteBuilderFloatingToolbar(
             if (uiState.canUndo || uiState.canRedo) {
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canUndo) 0.7f else 0.3f),
+                    color = if (uiState.canUndo) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)
@@ -485,20 +485,20 @@ internal fun RouteBuilderFloatingToolbar(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Undo,
                             contentDescription = stringResource(R.string.planner_tool_undo),
-                            tint = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            tint = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = stringResource(R.string.planner_tool_undo),
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            color = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled)
                         )
                     }
                 }
 
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canRedo) 0.7f else 0.3f),
+                    color = if (uiState.canRedo) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)
@@ -513,13 +513,13 @@ internal fun RouteBuilderFloatingToolbar(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Redo,
                             contentDescription = stringResource(R.string.planner_tool_redo),
-                            tint = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            tint = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = stringResource(R.string.planner_tool_redo),
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            color = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled)
                         )
                     }
                 }
@@ -560,7 +560,7 @@ internal fun RouteBuilderFloatingToolbar(
             if (visibleWaypoints.size >= 2) {
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = if (uiState.isReverse) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                    color = if (uiState.isReverse) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)
@@ -589,7 +589,7 @@ internal fun RouteBuilderFloatingToolbar(
 
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
+                    color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)
@@ -604,20 +604,20 @@ internal fun RouteBuilderFloatingToolbar(
                         Icon(
                             imageVector = Icons.Default.Loop,
                             contentDescription = stringResource(R.string.planner_menu_close_loop),
-                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = stringResource(R.string.planner_menu_close_loop),
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled)
                         )
                     }
                 }
 
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
+                    color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)
@@ -632,20 +632,20 @@ internal fun RouteBuilderFloatingToolbar(
                         Icon(
                             imageVector = Icons.Default.AltRoute,
                             contentDescription = stringResource(R.string.planner_menu_out_and_back),
-                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled),
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
                             text = stringResource(R.string.planner_menu_out_and_back),
                             style = MaterialTheme.typography.labelMedium,
-                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled)
                         )
                     }
                 }
 
                 Surface(
                     shape = com.example.ui.theme.CardShape,
-                    color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                    color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(com.example.ui.theme.CardShape)

@@ -80,8 +80,8 @@ fun TrailCardImageHeader(
                     )
                     Surface(
                         shape = RoundedCornerShape(topEnd = 8.dp),
-                        color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f),
-                        contentColor = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim),
+                        contentColor = com.example.ui.theme.DanskStiTheme.colors.onPhotoScrim,
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .clickable {

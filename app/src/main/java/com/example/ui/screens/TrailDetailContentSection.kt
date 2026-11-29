@@ -592,9 +592,9 @@ internal fun TrailDetailDetailsSection(
                                 Card(
                                     shape = com.example.ui.theme.TileShape,
                                     colors = CardDefaults.cardColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                                     ),
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 16.dp, vertical = 4.dp)

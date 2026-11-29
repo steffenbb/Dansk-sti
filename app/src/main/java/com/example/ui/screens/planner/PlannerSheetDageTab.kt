@@ -174,9 +174,9 @@ fun PlannerDaySummaryCard(
         shape = com.example.ui.theme.TileShape,
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) {
-                MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
             } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                MaterialTheme.colorScheme.surfaceContainerHigh
             }
         ),
         border = BorderStroke(
@@ -184,7 +184,7 @@ fun PlannerDaySummaryCard(
             color = when {
                 isSelected -> MaterialTheme.colorScheme.primary
                 day.warnings.isNotEmpty() || day.arrivesAfterSunset -> dsColors.warning.copy(alpha = 0.7f)
-                else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+                else -> MaterialTheme.colorScheme.outlineVariant
             }
         ),
         modifier = Modifier
@@ -352,7 +352,7 @@ fun PlannerDaySummaryCard(
                     day.warnings.forEach { w ->
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = dsColors.warning.copy(alpha = 0.16f),
+                            color = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -506,7 +506,7 @@ fun AccessWarningCard(
     val warningColor = DanskStiTheme.colors.warning
     Card(
         shape = com.example.ui.theme.TileShape,
-        colors = CardDefaults.cardColors(containerColor = warningColor.copy(alpha = 0.12f)),
+        colors = CardDefaults.cardColors(containerColor = warningColor.copy(alpha = com.example.ui.theme.Alpha.Tint)),
         border = BorderStroke(1.dp, warningColor.copy(alpha = 0.8f)),
         modifier = Modifier
             .fillMaxWidth()
@@ -592,7 +592,7 @@ fun SupplyGapWarningCard(
     val dsColors = DanskStiTheme.colors
     Card(
         shape = com.example.ui.theme.TileShape,
-        colors = CardDefaults.cardColors(containerColor = dsColors.warning.copy(alpha = 0.14f)),
+        colors = CardDefaults.cardColors(containerColor = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint)),
         border = BorderStroke(1.dp, dsColors.overnight.copy(alpha = 0.6f)),
         modifier = Modifier
             .fillMaxWidth()

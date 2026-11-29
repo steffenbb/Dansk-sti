@@ -129,7 +129,7 @@ fun DanskStiBottomBar(
 
         HorizontalDivider(
             thickness = 1.dp,
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+            color = MaterialTheme.colorScheme.outlineVariant
         )
 
         NavigationBar(
@@ -245,7 +245,7 @@ fun DanskStiNavigationRail(
         }
         VerticalDivider(
             thickness = 1.dp,
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+            color = MaterialTheme.colorScheme.outlineVariant
         )
     }
 }

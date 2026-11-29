@@ -357,7 +357,7 @@ fun TrailDetailScreen(
                 if (isFetchingLiveRoute || (activeDownloadProgress != null && routeError == null)) {
                     Surface(
                         shape = com.example.ui.theme.CardShape,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .align(Alignment.Center)
@@ -437,7 +437,7 @@ fun TrailDetailScreen(
                 if (routeError != null && points.isEmpty() && !isLoading && !isFetchingLiveRoute) {
                     Surface(
                         shape = com.example.ui.theme.CardShape,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                         shadowElevation = 6.dp,
                         modifier = Modifier
@@ -502,7 +502,7 @@ fun TrailDetailScreen(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 4.dp,
                         modifier = Modifier.size(48.dp)
                     ) {
@@ -520,7 +520,7 @@ fun TrailDetailScreen(
 
                     Surface(
                         shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 4.dp,
                         modifier = Modifier.clickable { onOpenFullscreenMap(trailId) }
                     ) {
@@ -552,7 +552,7 @@ fun TrailDetailScreen(
                 if (segmentsCount == 0 && isLoading) {
                     Surface(
                         shape = com.example.ui.theme.CardShape,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                         shadowElevation = 6.dp,
                         modifier = Modifier
                             .align(Alignment.BottomCenter)

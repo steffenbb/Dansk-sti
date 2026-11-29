@@ -417,7 +417,7 @@ class NavigationMapOverlayManager(
                 if (boundaryPts.size >= 3) {
                     val polygon = Polygon(mapView).apply {
                         points = boundaryPts.map { GeoPoint(it.lat, it.lng) }
-                        fillPaint.color = danskStiColors.success.copy(alpha = 0.2f).toArgb()
+                        fillPaint.color = danskStiColors.success.copy(alpha = com.example.ui.theme.Alpha.Tint).toArgb()
                         outlinePaint.color = danskStiColors.success.copy(alpha = 0.5f).toArgb()
                         outlinePaint.strokeWidth = dp(1.5f)
                         title = ft.name

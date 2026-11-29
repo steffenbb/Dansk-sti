@@ -397,7 +397,7 @@ fun DiaryPhotoThumbnail(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .size(28.dp)
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f), CircleShape)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass), CircleShape)
                     .testTag("${testTag}_remove")
             ) {
                 Icon(
@@ -488,8 +488,8 @@ fun TripDiarySummaryList(
             }
             Surface(
                 shape = com.example.ui.theme.TileShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("trip_diary_summary_day_${entry.dayNumber}")

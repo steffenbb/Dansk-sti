@@ -142,7 +142,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                         uiState.overnightCandidatesByDay.forEach { (day, candidates) ->
                             item {
                                 Surface(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                    color = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                                     shape = RoundedCornerShape(6.dp),
                                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)
                                 ) {
@@ -158,7 +158,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                             items(candidates) { cand ->
                                 Card(
                                     shape = com.example.ui.theme.TileShape,
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable { viewModel.insertOvernightCandidate(cand) }
@@ -443,7 +443,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                         Card(
                             shape = com.example.ui.theme.TileShape,
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -505,8 +505,8 @@ internal fun RouteBuilderFeatureDialogsHost(
                         NearestPoiCategory.values().forEach { cat ->
                             Surface(
                                 shape = com.example.ui.theme.TileShape,
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable {

@@ -204,7 +204,7 @@ fun MarkedRouteDetailSheet(
                 // Length
                 Surface(
                     shape = com.example.ui.theme.TileShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
@@ -237,7 +237,7 @@ fun MarkedRouteDetailSheet(
                 // Estimated Time
                 Surface(
                     shape = com.example.ui.theme.TileShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
@@ -276,9 +276,9 @@ fun MarkedRouteDetailSheet(
             Card(
                 shape = com.example.ui.theme.TileShape,
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
                 ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(

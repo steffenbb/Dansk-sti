@@ -80,7 +80,7 @@ fun FeaturedTrailsSection(
                 val region = remember(trail) { GeoUtils.computeDanishRegionForTrail(trail) }
                 Card(
                     shape = CardShape,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     modifier = Modifier
                         .width(240.dp)

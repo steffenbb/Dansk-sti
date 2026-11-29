@@ -208,7 +208,7 @@ fun FullscreenMapScreen(
         ) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 shadowElevation = 6.dp,
                 modifier = Modifier
                     .size(48.dp)
@@ -227,7 +227,7 @@ fun FullscreenMapScreen(
             trail?.let { t ->
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 4.dp
                 ) {
                     Text(
@@ -245,7 +245,7 @@ fun FullscreenMapScreen(
         if (segments.isEmpty() && (isLoading || isFetchingLiveRoute)) {
             Surface(
                 shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 shadowElevation = 6.dp,
                 modifier = Modifier
                     .align(Alignment.Center)
@@ -278,7 +278,7 @@ fun FullscreenMapScreen(
         if (segments.isEmpty() && routeError != null && !isLoading && !isFetchingLiveRoute) {
             Surface(
                 shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                 shadowElevation = 8.dp,
                 modifier = Modifier

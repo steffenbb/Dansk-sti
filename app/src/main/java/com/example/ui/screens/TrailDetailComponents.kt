@@ -80,8 +80,8 @@ fun StatCardItem(
 ) {
     Surface(
         shape = com.example.ui.theme.CardShape,
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -128,7 +128,7 @@ fun RoundActionButton(
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             shadowElevation = 4.dp,
             modifier = Modifier
                 .size(48.dp)
@@ -216,8 +216,8 @@ fun ElevationProfileCanvas(
     val warningColor = DanskStiTheme.colors.warning
     Card(
         shape = com.example.ui.theme.CardShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -363,7 +363,7 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
     Card(
         shape = com.example.ui.theme.TileShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp)
@@ -375,7 +375,7 @@ fun OvernightSpotCard(spot: OvernightSpotItem) {
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = if (spot.type == "SHELTER") MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else warningColor.copy(alpha = 0.15f),
+                    color = if (spot.type == "SHELTER") MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint) else warningColor.copy(alpha = com.example.ui.theme.Alpha.Tint),
                     modifier = Modifier.size(40.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -514,7 +514,7 @@ fun PoiItemCard(
     Card(
         shape = com.example.ui.theme.TileShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
@@ -602,8 +602,8 @@ fun WeatherForecastCard(
     val appLocale = com.example.ui.components.rememberAppLocale()
     Card(
         shape = com.example.ui.theme.CardShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("trail_weather_forecast_card")

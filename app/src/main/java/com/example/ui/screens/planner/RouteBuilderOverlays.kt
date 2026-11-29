@@ -74,7 +74,7 @@ fun KigTegnSegmentedToggle(
             .heightIn(min = 48.dp)
             .testTag("kig_tegn_toggle"),
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         tonalElevation = 4.dp,
         shadowElevation = 4.dp
     ) {

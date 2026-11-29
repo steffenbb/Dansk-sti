@@ -31,7 +31,7 @@ import com.example.ui.theme.Motion
 fun OfflineBanner(visible: Boolean, modifier: Modifier = Modifier) {
     AnimatedVisibility(visible = visible, enter = Motion.ExpandEnter, exit = Motion.ExpandExit, modifier = modifier) {
         Surface(
-            color = DanskStiTheme.colors.warning.copy(alpha = 0.16f),
+            color = DanskStiTheme.colors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
             modifier = Modifier.fillMaxWidth().testTag("offline_banner")
         ) {
             Row(

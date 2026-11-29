@@ -71,8 +71,8 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier) {
         )
         Surface(
             shape = RoundedCornerShape(topEnd = 8.dp),
-            color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f),
-            contentColor = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim),
+            contentColor = com.example.ui.theme.DanskStiTheme.colors.onPhotoScrim,
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .clickable {
@@ -100,7 +100,7 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier) {
 fun TrailHeroToggleChip(showingPhoto: Boolean, onToggle: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
         shadowElevation = 4.dp,
         modifier = Modifier
             .clickable(onClick = com.example.ui.components.hapticClick { onToggle() })

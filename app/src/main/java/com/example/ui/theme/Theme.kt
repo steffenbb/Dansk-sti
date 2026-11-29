@@ -21,25 +21,29 @@ data class DanskStiColors(
     val routeCasing: Color,
     val water: Color,
     val offRoute: Color,
-    val overnight: Color
+    val overnight: Color,
+    /** Text and icons on [warning] (style batch S1). */
+    val onWarning: Color = OnAmber,
+    /** Text and icons on a dark scrim over a photo; white in both themes (style batch S1). */
+    val onPhotoScrim: Color = OnPhotoScrim
 )
 
 val LightDanskStiColors = DanskStiColors(
-    warning = Color(0xFFF2A33A),
-    danger = Color(0xFFC62828),
-    success = Color(0xFF2E6B3F),
+    warning = AccentAmber,
+    danger = ErrorRed,
+    success = ForestGreenPrimary,
     plannedRoute = Color(0xFF1E88E5),
     walkedRoute = Color(0xFF888888),
     routeCasing = Color(0xFFFFFFFF),
     water = Color(0xFFA3CDE3),
-    offRoute = Color(0xFFC62828),
+    offRoute = ErrorRed,
     overnight = Color(0xFFD84315)
 )
 
 val DarkDanskStiColors = DanskStiColors(
-    warning = Color(0xFFFFB74D),
+    warning = AccentAmberDark,
     danger = Color(0xFFEF5350),
-    success = Color(0xFF66BB7E),
+    success = ForestGreenDarkPrimary,
     plannedRoute = Color(0xFF64B5F6),
     walkedRoute = Color(0xFF9E9E9E),
     routeCasing = Color(0xFF14181C),
@@ -68,57 +72,85 @@ object DanskStiTheme {
         get() = currentWindowSizeClass()
 }
 
-// Requirement A:
-// Light theme by default, real dark theme.
-// Primary forest green #2E6B3F, primary container #DCEFE0,
-// accent amber #F2A33A, error #C62828,
-// surfaces white (#FFFFFF) / #F6F7F5 in light and #121614 / #1B201D in dark.
+// Style batch S1: every Material 3 role is set, so no component falls back to the default
+// (purple-tinted) baseline. secondary = selected/active (deep forest green), amber is
+// DanskStiColors.warning only, tertiary = fjord blue.
 val LightColorScheme = lightColorScheme(
     primary = ForestGreenPrimary,
     onPrimary = SurfaceLight,
     primaryContainer = ForestGreenContainerLight,
     onPrimaryContainer = ForestGreenOnContainerLight,
-    secondary = AccentAmber,
-    onSecondary = TextPrimaryLight,
-    secondaryContainer = SurfaceVariantLight,
-    onSecondaryContainer = TextPrimaryLight,
-    tertiary = WaterBlue,
+    inversePrimary = ForestGreenDarkSecondary,
+    secondary = ForestGreenDark,
+    onSecondary = SurfaceLight,
+    secondaryContainer = LichenContainerLight,
+    onSecondaryContainer = ForestGreenOnContainerLight,
+    tertiary = NordicBlue,
     onTertiary = SurfaceLight,
+    tertiaryContainer = FjordContainerLight,
+    onTertiaryContainer = Color(0xFF0B2A40),
     background = BackgroundLight,
     onBackground = TextPrimaryLight,
     surface = SurfaceLight,
     onSurface = TextPrimaryLight,
     surfaceVariant = SurfaceVariantLight,
     onSurfaceVariant = TextSecondaryLight,
-    outline = BorderSubtleLight,
+    surfaceTint = ForestGreenPrimary,
+    inverseSurface = Color(0xFF27312B),
+    inverseOnSurface = Color(0xFFEEF3EE),
     error = ErrorRed,
     onError = SurfaceLight,
     errorContainer = AlertRedContainer,
-    onErrorContainer = ErrorRed
+    onErrorContainer = Color(0xFF8C1D18),
+    outline = OutlineLight,
+    outlineVariant = OutlineVariantLight,
+    scrim = Color(0xFF000000),
+    surfaceBright = SurfaceLight,
+    surfaceDim = SurfaceDimLight,
+    surfaceContainerLowest = SurfaceContainerLowestLight,
+    surfaceContainerLow = SurfaceContainerLowLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    surfaceContainerHighest = SurfaceContainerHighestLight
 )
 
 val DarkColorScheme = darkColorScheme(
     primary = ForestGreenDarkPrimary,
-    onPrimary = TextPrimaryLight,
+    onPrimary = ForestGreenOnDarkPrimary,
     primaryContainer = ForestGreenDarkContainer,
     onPrimaryContainer = ForestGreenOnDarkContainer,
-    secondary = AccentAmber,
-    onSecondary = TextPrimaryLight,
-    secondaryContainer = SurfaceVariantDark,
-    onSecondaryContainer = TextPrimaryDark,
+    inversePrimary = ForestGreenPrimary,
+    secondary = ForestGreenDarkSecondary,
+    onSecondary = ForestGreenOnDarkPrimary,
+    secondaryContainer = LichenContainerDark,
+    onSecondaryContainer = ForestGreenOnDarkContainer,
     tertiary = NordicSky,
-    onTertiary = TextPrimaryLight,
+    onTertiary = Color(0xFF07263B),
+    tertiaryContainer = FjordContainerDark,
+    onTertiaryContainer = Color(0xFFD6E8F5),
     background = BackgroundDark,
     onBackground = TextPrimaryDark,
     surface = SurfaceDark,
     onSurface = TextPrimaryDark,
     surfaceVariant = SurfaceVariantDark,
     onSurfaceVariant = TextSecondaryDark,
-    outline = BorderSubtleDark,
-    error = ErrorRed,
-    onError = SurfaceLight,
+    surfaceTint = ForestGreenDarkPrimary,
+    inverseSurface = TextPrimaryDark,
+    inverseOnSurface = Color(0xFF1B241F),
+    error = ErrorRedDark,
+    onError = OnErrorDark,
     errorContainer = Color(0xFF491212),
-    onErrorContainer = Color(0xFFFFDAD6)
+    onErrorContainer = Color(0xFFFFDAD6),
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark,
+    scrim = Color(0xFF000000),
+    surfaceBright = SurfaceBrightDark,
+    surfaceDim = BackgroundDark,
+    surfaceContainerLowest = SurfaceContainerLowestDark,
+    surfaceContainerLow = SurfaceContainerLowDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceContainerHigh = SurfaceContainerHighDark,
+    surfaceContainerHighest = SurfaceContainerHighestDark
 )
 
 @Composable

@@ -362,7 +362,7 @@ fun DropPinBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = com.example.ui.theme.TileShape,
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                 )
             ) {
                 Column(
@@ -475,7 +475,7 @@ fun DropPinBottomSheet(
                     modifier = Modifier.fillMaxWidth(),
                     shape = com.example.ui.theme.TileShape,
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer
                     )
                 ) {
                     Column(

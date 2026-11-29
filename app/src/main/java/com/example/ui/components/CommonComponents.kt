@@ -265,7 +265,7 @@ fun MapCircleButton(
         color = bgColor,
         shadowElevation = MapButtonShadowElevation,
         tonalElevation = 2.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier
             .sizeIn(minWidth = MapButtonSize, minHeight = MapButtonSize)
             .size(MapButtonSize)
@@ -319,7 +319,7 @@ fun SkeletonLoadingList(
             Card(
                 shape = CardShape,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(Spacing.lg)) {

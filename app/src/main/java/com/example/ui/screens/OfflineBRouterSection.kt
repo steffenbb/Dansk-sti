@@ -65,7 +65,7 @@ internal fun OfflineBRouterDenmarkCard(
         border = BorderStroke(
             1.dp,
             if (brouterState.isAllDownloaded) colorScheme.primary.copy(alpha = 0.5f)
-            else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+            else MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -78,8 +78,8 @@ internal fun OfflineBRouterDenmarkCard(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = if (brouterState.isAllDownloaded) colorScheme.primary.copy(alpha = 0.15f)
-                    else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                    color = if (brouterState.isAllDownloaded) colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
+                    else MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {

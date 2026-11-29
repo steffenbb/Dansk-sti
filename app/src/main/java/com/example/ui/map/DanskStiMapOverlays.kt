@@ -88,7 +88,7 @@ internal fun BoxScope.DanskStiMapBottomAttributionAndBanners(
         if (transientMessage != null) {
             Surface(
                 shape = com.example.ui.theme.TileShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
                 modifier = Modifier
                     .clickable { onClearTransientMessage() }
                     .testTag("map_transient_message")
@@ -104,7 +104,7 @@ internal fun BoxScope.DanskStiMapBottomAttributionAndBanners(
         if (staleText != null) {
             Surface(
                 shape = com.example.ui.theme.TileShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
                 modifier = Modifier.testTag("map_stale_location_badge")
             ) {
                 Text(
@@ -170,7 +170,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
         SmallFloatingActionButton(
             interactionSource = mapFabSource1,
             onClick = onOpenLayersSheet,
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             contentColor = primaryColor,
             shape = CircleShape,
             elevation = FloatingActionButtonDefaults.elevation(4.dp),
@@ -187,7 +187,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
         SmallFloatingActionButton(
             interactionSource = mapFabSource2,
             onClick = onResetCompass,
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             contentColor = if (currentBearing != 0f) primaryColor else MaterialTheme.colorScheme.onSurface,
             shape = CircleShape,
             elevation = FloatingActionButtonDefaults.elevation(4.dp),
@@ -205,7 +205,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
         SmallFloatingActionButton(
             interactionSource = mapFabSource3,
             onClick = onMyLocationButtonClick,
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             contentColor = primaryColor,
             shape = CircleShape,
             elevation = FloatingActionButtonDefaults.elevation(4.dp),

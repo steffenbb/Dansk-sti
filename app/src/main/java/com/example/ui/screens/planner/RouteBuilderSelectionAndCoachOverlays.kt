@@ -184,7 +184,7 @@ fun CrosshairPlacementOverlay(
                     .padding(top = 128.dp)
                     .testTag("crosshair_actions_bar"),
                 shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 tonalElevation = 6.dp,
                 shadowElevation = 6.dp
             ) {

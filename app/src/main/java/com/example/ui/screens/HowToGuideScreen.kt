@@ -317,7 +317,7 @@ fun HowToGuideScreen(
                             color = if (initialSection == originalIdx) {
                                 MaterialTheme.colorScheme.primary
                             } else {
-                                MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+                                MaterialTheme.colorScheme.outlineVariant
                             }
                         ),
                         modifier = Modifier
@@ -342,7 +342,7 @@ fun HowToGuideScreen(
                             ) {
                                 Surface(
                                     shape = com.example.ui.theme.TileShape,
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                    color = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint),
                                     modifier = Modifier.size(44.dp)
                                 ) {
                                     Row(
@@ -389,7 +389,7 @@ fun HowToGuideScreen(
                                     section.bulletResList.forEachIndexed { stepIdx, stepRes ->
                                         Surface(
                                             shape = com.example.ui.theme.TileShape,
-                                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
                                             Row(

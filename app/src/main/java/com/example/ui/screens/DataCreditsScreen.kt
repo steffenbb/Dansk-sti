@@ -268,8 +268,8 @@ fun DataCreditsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surface
                     ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     modifier = Modifier.fillMaxWidth().testTag("credit_card_${credit.title.take(10).replace(" ", "_")}")
                 ) {
                     Column(
@@ -282,7 +282,7 @@ fun DataCreditsScreen(
                         ) {
                             Surface(
                                 shape = CircleShape,
-                                color = credit.iconTint.copy(alpha = 0.15f),
+                                color = credit.iconTint.copy(alpha = com.example.ui.theme.Alpha.Tint),
                                 modifier = Modifier.size(40.dp)
                             ) {
                                 Icon(

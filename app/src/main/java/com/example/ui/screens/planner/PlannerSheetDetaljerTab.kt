@@ -115,8 +115,8 @@ internal fun PlannerDetaljerTabContent(
     if (onOpenPackingList != null) {
         Surface(
             shape = com.example.ui.theme.TileShape,
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable { onOpenPackingList() }
@@ -192,7 +192,7 @@ internal fun PlannerDetaljerTabContent(
             val segments = listOf(
                 (q.trailKm / effTotal).toFloat() to dsColors.success,
                 (q.trackKm / effTotal).toFloat() to MaterialTheme.colorScheme.primary,
-                (q.roadWithSidewalkKm / effTotal).toFloat() to MaterialTheme.colorScheme.secondary,
+                (q.roadWithSidewalkKm / effTotal).toFloat() to com.example.ui.theme.DanskStiTheme.colors.warning,
                 (q.roadNoSidewalkKm / effTotal).toFloat() to dsColors.overnight,
                 (q.asphaltKm / effTotal).toFloat() to dsColors.walkedRoute,
                 (q.ferryKm / effTotal).toFloat() to dsColors.plannedRoute
@@ -248,7 +248,7 @@ internal fun PlannerDetaljerTabContent(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     QualityRowItem(
-                        color = MaterialTheme.colorScheme.secondary,
+                        color = com.example.ui.theme.DanskStiTheme.colors.warning,
                         label = stringResource(R.string.planner_quality_road_sidewalk),
                         km = q.roadWithSidewalkKm,
                         pct = q.roadWithSidewalkPct
@@ -343,7 +343,7 @@ internal fun PlannerDetaljerTabContent(
             uiState.daySummaries.forEach { day ->
                 Surface(
                     shape = com.example.ui.theme.ChipShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -417,7 +417,7 @@ fun RoadSectionWarningCard(
     val dsColors = DanskStiTheme.colors
     Card(
         shape = com.example.ui.theme.ChipShape,
-        colors = CardDefaults.cardColors(containerColor = dsColors.warning.copy(alpha = 0.16f)),
+        colors = CardDefaults.cardColors(containerColor = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint)),
         border = BorderStroke(1.dp, dsColors.overnight.copy(alpha = 0.5f)),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -469,11 +469,11 @@ fun WaypointWeatherEtaCard(
     Card(
         shape = com.example.ui.theme.TileShape,
         colors = CardDefaults.cardColors(
-            containerColor = if (weather.isAfterSunset) dsColors.warning.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+            containerColor = if (weather.isAfterSunset) dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint) else MaterialTheme.colorScheme.surfaceContainerHigh
         ),
         border = BorderStroke(
             1.dp,
-            if (weather.isAfterSunset) dsColors.overnight.copy(alpha = 0.7f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            if (weather.isAfterSunset) dsColors.overnight.copy(alpha = 0.7f) else MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -575,7 +575,7 @@ fun WaypointWeatherEtaCard(
                 Spacer(modifier = Modifier.height(4.dp))
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = dsColors.warning.copy(alpha = 0.2f),
+                    color = dsColors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -747,7 +747,7 @@ fun SheetHeightChip(
 ) {
     Surface(
         shape = com.example.ui.theme.ChipShape,
-        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
         modifier = Modifier
             .heightIn(min = 32.dp)
             .clickable(onClick = onClick)

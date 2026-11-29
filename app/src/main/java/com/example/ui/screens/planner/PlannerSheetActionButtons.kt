@@ -266,7 +266,7 @@ internal fun PlannerIconOverLabelButton(
     } else if (spec.enabled) {
         MaterialTheme.colorScheme.primary
     } else {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        MaterialTheme.colorScheme.onSurface.copy(alpha = com.example.ui.theme.Alpha.Disabled)
     }
 
     val containerColor = if (spec.isPrimary) {
@@ -285,7 +285,7 @@ internal fun PlannerIconOverLabelButton(
         BorderStroke(
             1.dp,
             if (spec.enabled) MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
-            else MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            else MaterialTheme.colorScheme.outlineVariant
         )
     }
 

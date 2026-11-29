@@ -321,7 +321,7 @@ internal fun ProfileDataSection(offlineCount: Int, totalMb: Double, content: @Co
         Surface(
             shape = com.example.ui.theme.CardShape,
             color = MaterialTheme.colorScheme.surface,
-            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)

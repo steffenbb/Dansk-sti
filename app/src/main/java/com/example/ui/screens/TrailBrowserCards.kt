@@ -182,9 +182,9 @@ fun TrailCard(
         ),
         border = BorderStroke(
             if (isSelected) 2.dp else 1.dp,
-            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .pressScale(cardInteraction)
@@ -368,8 +368,8 @@ fun DiscoveredHikingRouteCard(
     Card(
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
             .clip(CardShape)
@@ -482,8 +482,8 @@ fun NearbyOvernightSpotCard(
 
     Card(
         shape = CardShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier
             .fillMaxWidth()
             .testTag("nearby_spot_card_${spot.id}")
@@ -504,7 +504,7 @@ fun NearbyOvernightSpotCard(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = iconTint.copy(alpha = 0.15f),
+                        color = iconTint.copy(alpha = com.example.ui.theme.Alpha.Tint),
                         modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
@@ -535,7 +535,7 @@ fun NearbyOvernightSpotCard(
                 if (showDistance) {
                     Surface(
                         shape = com.example.ui.theme.ChipShape,
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = com.example.ui.theme.Alpha.Tint)
                     ) {
                         Text(
                             text = distanceText,

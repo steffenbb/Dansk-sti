@@ -238,8 +238,8 @@ fun PoiInfoSheet(
 
             Surface(
                 shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -277,7 +277,7 @@ fun PoiInfoSheet(
                     }
 
                     if (!poiData.capacityText.isNullOrBlank() || !poiData.bookingText.isNullOrBlank()) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         val capBookingLine = listOfNotNull(poiData.capacityText, poiData.bookingText).joinToString(" · ")
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -320,7 +320,7 @@ fun PoiInfoSheet(
                     }
 
                     if (!poiData.infoUrl.isNullOrBlank()) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         val noBrowserMsg = stringResource(R.string.poi_sheet_no_browser_found)
                         val cannotOpenMsg = stringResource(R.string.poi_sheet_cannot_open_link)
                         Row(
@@ -375,7 +375,7 @@ fun PoiInfoSheet(
                             Surface(
                                 shape = com.example.ui.theme.TileShape,
                                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                             ) {
                                 Text(
                                     text = fac,
@@ -619,7 +619,7 @@ fun AccessPolygonRulesDialog(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Surface(
                     shape = com.example.ui.theme.ChipShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {

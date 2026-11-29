@@ -308,7 +308,7 @@ fun MapLayersBottomSheet(
                         border = FilterChipDefaults.filterChipBorder(
                             enabled = true,
                             selected = selected,
-                            borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                            borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outlineVariant
                         ),
                         modifier = Modifier.testTag("map_dark_mode_${mode.name.lowercase()}")
                     )
@@ -359,7 +359,7 @@ fun MapLayersBottomSheet(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = selected,
-                                borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                                borderColor = if (selected) primaryColor else MaterialTheme.colorScheme.outlineVariant
                             ),
                             modifier = Modifier.testTag("map_override_${overrideMode.name.lowercase()}")
                         )
@@ -544,12 +544,12 @@ private fun BaseMapOptionCard(
             containerColor = if (isSelected) {
                 MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
             } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                MaterialTheme.colorScheme.surfaceContainer
             }
         ),
         border = BorderStroke(
             1.dp,
-            if (isSelected) primaryColor else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+            if (isSelected) primaryColor else MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -620,7 +620,7 @@ private fun LayerToggleRow(
     ) {
         Surface(
             shape = CircleShape,
-            color = iconTint.copy(alpha = 0.15f),
+            color = iconTint.copy(alpha = com.example.ui.theme.Alpha.Tint),
             modifier = Modifier.size(34.dp)
         ) {
             Icon(
@@ -694,7 +694,7 @@ fun MapAttributionPill(
     val containerColor = if (isDarkMode) {
         MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.85f)
     } else {
-        MaterialTheme.colorScheme.surface.copy(alpha = 0.88f)
+        MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass)
     }
     val contentColor = if (isDarkMode) {
         MaterialTheme.colorScheme.inverseOnSurface

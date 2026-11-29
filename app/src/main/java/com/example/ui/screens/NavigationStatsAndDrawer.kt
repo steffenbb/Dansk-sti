@@ -147,10 +147,10 @@ fun NavigationBottomOrSideControlsAndStats(
     ) {
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                 .clickable { viewModel.cycleMapMode() }
@@ -186,10 +186,10 @@ fun NavigationBottomOrSideControlsAndStats(
         ) {
             Surface(
                 shape = RoundedCornerShape(24.dp),
-                color = if (liveState.isPaused) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                color = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.warning else MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 tonalElevation = 6.dp,
                 shadowElevation = 4.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .clickable { viewModel.togglePause() }
@@ -203,7 +203,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     Icon(
                         imageVector = if (liveState.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
                         contentDescription = null,
-                        tint = if (liveState.isPaused) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
+                        tint = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.onWarning else MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
@@ -214,17 +214,17 @@ fun NavigationBottomOrSideControlsAndStats(
                         },
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = if (liveState.isPaused) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
+                        color = if (liveState.isPaused) com.example.ui.theme.DanskStiTheme.colors.onWarning else MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
 
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                 tonalElevation = 6.dp,
                 shadowElevation = 4.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
@@ -244,10 +244,10 @@ fun NavigationBottomOrSideControlsAndStats(
             Box {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     tonalElevation = 6.dp,
                     shadowElevation = 4.dp,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
@@ -336,7 +336,7 @@ fun NavigationBottomOrSideControlsAndStats(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = if (isLandscapeRightColumn) 0.dp else 8.dp,
         shadowElevation = if (isLandscapeRightColumn) 0.dp else 8.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("nav_bottom_card")
@@ -575,7 +575,7 @@ fun NavigationBottomOrSideControlsAndStats(
             ) {
                 Surface(
                     shape = com.example.ui.theme.TileShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 42.dp)
@@ -612,7 +612,7 @@ fun NavigationBottomOrSideControlsAndStats(
 
                 Surface(
                     shape = com.example.ui.theme.TileShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 42.dp)
@@ -649,7 +649,7 @@ fun NavigationBottomOrSideControlsAndStats(
 
                 Surface(
                     shape = com.example.ui.theme.TileShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 42.dp)
