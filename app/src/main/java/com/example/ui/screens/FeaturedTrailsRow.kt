@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import com.example.ui.theme.springClickable
+import com.example.ui.theme.bleedHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -69,10 +70,11 @@ fun FeaturedTrailsSection(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
+        // Polish P2: the carousel runs to the screen edges instead of being cut at the list padding
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.s3),
-            contentPadding = PaddingValues(end = Spacing.s4),
-            modifier = Modifier.fillMaxWidth()
+            contentPadding = PaddingValues(horizontal = Spacing.s4),
+            modifier = Modifier.bleedHorizontally(Spacing.s4).fillMaxWidth()
         ) {
             itemsIndexed(trails, key = { _, t -> "featured_${t.id}" }) { index, trail ->
                 // Bundled entries are Commons file titles, resolved (and cached) off the main thread

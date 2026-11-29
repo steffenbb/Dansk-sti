@@ -1595,4 +1595,8 @@ Gesendet von Dansk Sti</string>
     <string name="planner_days_empty_title">Hier erscheint dein Tagesplan</string>
     <string name="planner_route_empty_title">Hier erscheinen deine Punkte</string>
     <string name="planner_elevation_empty_title">Hier erscheint das Höhenprofil</string>
+    <string name="map_tool_short_plan">Planen</string>
+    <string name="map_tool_short_measure">Messen</string>
+    <string name="map_tool_short_offline">Offline</string>
+    <string name="map_tool_short_save">Merken</string>
 </resources>

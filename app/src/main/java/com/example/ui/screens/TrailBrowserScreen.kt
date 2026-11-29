@@ -55,6 +55,10 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -261,6 +265,21 @@ fun TrailBrowserScreen(
         }
     }
 
+    // Polish P2: on the list the search field slides away as the trails scroll up and comes back
+    // when the list is pulled down at the top, so small phones show more than the header
+    val canCollapseSearch by androidx.compose.runtime.rememberUpdatedState(!isMapView && searchQuery.isEmpty())
+    var searchFullPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var searchShownPx by remember { androidx.compose.runtime.mutableFloatStateOf(Float.NaN) }
+    val searchCollapse = remember {
+        CollapsingHeaderConnection(
+            minPx = { if (canCollapseSearch) 0f else searchFullPx },
+            maxPx = { searchFullPx },
+            height = { if (searchShownPx.isNaN()) searchFullPx else searchShownPx },
+            setHeight = { searchShownPx = it }
+        )
+    }
+    LaunchedEffect(canCollapseSearch) { if (!canCollapseSearch) searchShownPx = Float.NaN }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -268,6 +287,7 @@ fun TrailBrowserScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
+            .nestedScroll(searchCollapse)
     ) {
         // Top header bar: Title + Offline pill (if offline) + Liste / Kort segmented toggle
         Row(
@@ -305,7 +325,17 @@ fun TrailBrowserScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .clipToBounds()
+                .layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
+                    val full = placeable.height.toFloat()
+                    if (full != searchFullPx) searchFullPx = full
+                    val shown = if (searchShownPx.isNaN()) placeable.height else searchShownPx.toInt().coerceIn(0, placeable.height)
+                    layout(placeable.width, shown) { placeable.place(0, shown - placeable.height) }
+                }
+                .graphicsLayer { alpha = if (searchShownPx.isNaN() || searchFullPx <= 0f) 1f else (searchShownPx / searchFullPx).coerceIn(0f, 1f) }
                 .padding(horizontal = Spacing.s4)
+                .testTag("explore_search_container")
         ) {
             Surface(
                 shape = com.example.ui.theme.PillShape,

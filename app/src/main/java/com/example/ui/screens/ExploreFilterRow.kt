@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.horizontalScroll
+import com.example.ui.theme.horizontalFadingEdges
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -106,10 +107,13 @@ fun ExploreFilterRow(
         selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
     )
 
+    // Polish P2: the row fades out at the edge it can scroll towards
+    val filterScroll = rememberScrollState()
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
+            .horizontalFadingEdges(filterScroll)
+            .horizontalScroll(filterScroll)
             .padding(horizontal = Spacing.s4, vertical = Spacing.s2),
         horizontalArrangement = Arrangement.spacedBy(Spacing.s2),
         verticalAlignment = Alignment.CenterVertically

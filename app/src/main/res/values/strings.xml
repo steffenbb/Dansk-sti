@@ -1617,4 +1617,8 @@
     <string name="planner_days_empty_title">Din dagsplan vises her</string>
     <string name="planner_route_empty_title">Dine punkter vises her</string>
     <string name="planner_elevation_empty_title">Højdeprofilen vises her</string>
+    <string name="map_tool_short_plan">Planlæg</string>
+    <string name="map_tool_short_measure">Mål</string>
+    <string name="map_tool_short_offline">Offline</string>
+    <string name="map_tool_short_save">Gem</string>
 </resources>

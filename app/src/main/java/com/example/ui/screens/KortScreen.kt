@@ -5,11 +5,14 @@ import android.graphics.Paint
 import com.example.ui.theme.springClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +26,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -198,7 +200,7 @@ fun KortScreen(
             appIsDark = isDark,
             controlsTopPadding = 16.dp,
             controlsEndPadding = 16.dp,
-            attributionBottomPadding = 82.dp,
+            attributionBottomPadding = 88.dp,
             scaleBarBottomOffsetDp = 116f,
             layersButtonTestTag = "kort_layers_button",
             compassButtonTestTag = "kort_compass_button",
@@ -487,9 +489,9 @@ fun KortScreen(
                 }
 
                 // Floating tool row at the bottom: "Planlæg rute", "Gem punkt", "Mål afstand", "Offline-kort"
-                val toolScrollState = rememberScrollState()
+                // Polish P2: four equal tools that always fit – icon over a short label, no scrolling
                 Surface(
-                    shape = com.example.ui.theme.PillShape,
+                    shape = com.example.ui.theme.ToolTrayShape,
                     color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
                     shadowElevation = 8.dp,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -501,14 +503,14 @@ fun KortScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .horizontalScroll(toolScrollState)
                                 .padding(horizontal = 6.dp, vertical = 6.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             KortFloatingToolButton(
                                 icon = Icons.Rounded.Route,
-                                label = stringResource(R.string.map_tool_plan_route),
+                                label = stringResource(R.string.map_tool_short_plan),
+                                description = stringResource(R.string.map_tool_plan_route),
                                 isSelected = false,
                                 onClick = { onOpenPlanner(null, null, null) },
                                 testTag = "kort_tool_plan_route"
@@ -516,7 +518,8 @@ fun KortScreen(
 
                             KortFloatingToolButton(
                                 icon = Icons.Rounded.AddLocationAlt,
-                                label = stringResource(R.string.map_tool_save_point),
+                                label = stringResource(R.string.map_tool_short_save),
+                                description = stringResource(R.string.map_tool_save_point),
                                 isSelected = showSavePointDialog,
                                 onClick = {
                                     HapticFeedbackHelper.performPinHapticTick(view, "save_point_tool")
@@ -533,7 +536,8 @@ fun KortScreen(
 
                             KortFloatingToolButton(
                                 icon = Icons.Rounded.Straighten,
-                                label = stringResource(R.string.map_tool_measure_distance),
+                                label = stringResource(R.string.map_tool_short_measure),
+                                description = stringResource(R.string.map_tool_measure_distance),
                                 isSelected = isMeasuringDistance,
                                 onClick = {
                                     isMeasuringDistance = !isMeasuringDistance
@@ -543,7 +547,8 @@ fun KortScreen(
 
                             KortFloatingToolButton(
                                 icon = Icons.Rounded.CloudDownload,
-                                label = stringResource(R.string.map_tool_offline_maps),
+                                label = stringResource(R.string.map_tool_short_offline),
+                                description = stringResource(R.string.map_tool_offline_maps),
                                 isSelected = showAreaDownloadDialog,
                                 onClick = {
                                     val bbox = mapViewRef?.boundingBox
@@ -568,25 +573,6 @@ fun KortScreen(
                             )
                         }
 
-                        if (toolScrollState.canScrollForward) {
-                            Surface(
-                                shape = CircleShape,
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
-                                shadowElevation = 2.dp,
-                                modifier = Modifier
-                                    .align(Alignment.CenterEnd)
-                                    .padding(end = 4.dp)
-                                    .size(24.dp)
-                                    .testTag("kort_tool_row_scroll_indicator")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(2.dp)
-                                )
-                            }
-                        }
                     }
                 }
             }
@@ -834,15 +820,19 @@ private fun KortSosButton(onClick: () -> Unit, testTag: String) {
 }
 
 @Composable
-private fun KortFloatingToolButton(
+private fun RowScope.KortFloatingToolButton(
     icon: ImageVector,
     label: String,
+    description: String,
     isSelected: Boolean,
     onClick: () -> Unit,
     testTag: String
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val containerColor = if (isSelected) colorScheme.secondary else colorScheme.surfaceContainerHighest
+    val containerColor by androidx.compose.animation.animateColorAsState(
+        if (isSelected) colorScheme.secondary else colorScheme.surfaceContainerHighest,
+        com.example.ui.theme.Motion.micro(), label = "kort_tool_bg"
+    )
     val contentColor = if (isSelected) colorScheme.onSecondary else colorScheme.onSurface
 
     Surface(
@@ -853,28 +843,36 @@ private fun KortFloatingToolButton(
             if (isSelected) colorScheme.secondary else colorScheme.outlineVariant
         ),
         modifier = Modifier
-            .sizeIn(minHeight = 48.dp)
+            .weight(1f)
+            .sizeIn(minHeight = 56.dp)
             .clip(com.example.ui.theme.CardShape)
             .springClickable(onClick = onClick)
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+                role = androidx.compose.ui.semantics.Role.Button
+                selected = isSelected
+            }
             .testTag(testTag)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        Column(
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = label,
+                contentDescription = null,
                 tint = if (isSelected) colorScheme.onSecondary else colorScheme.primary,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(20.dp)
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelSmall,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                 color = contentColor,
-                maxLines = 1
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
         }
     }

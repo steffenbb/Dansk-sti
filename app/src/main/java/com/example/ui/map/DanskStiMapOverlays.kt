@@ -41,6 +41,7 @@ import com.example.R
 import com.example.data.local.MapLayersState
 import com.example.ui.components.MapAttributionPill
 import com.example.ui.components.OfflineStatusPill
+import androidx.compose.ui.layout.onSizeChanged
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Overlay
@@ -57,14 +58,16 @@ internal fun BoxScope.DanskStiMapBottomAttributionAndBanners(
     mapLayersState: MapLayersState,
     effectiveIsDark: Boolean,
     attributionStartPadding: Dp,
-    attributionBottomPadding: Dp
+    attributionBottomPadding: Dp,
+    onHeightChanged: (Int) -> Unit = {}
 ) {
     Column(
         modifier = Modifier
             .align(Alignment.BottomStart)
             .navigationBarsPadding()
             .imePadding()
-            .padding(start = attributionStartPadding, bottom = attributionBottomPadding),
+            .padding(start = attributionStartPadding, bottom = attributionBottomPadding)
+            .onSizeChanged { onHeightChanged(it.height) },
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         if (!isDeviceOnline) {

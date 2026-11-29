@@ -21,6 +21,8 @@ val Shapes = Shapes(
 )
 
 val CardShape = RoundedCornerShape(20.dp)
+/** Polish P2: a tray around [CardShape] tools with 6 dp padding, so the corners stay concentric. */
+val ToolTrayShape = RoundedCornerShape(26.dp)
 val ChipShape = RoundedCornerShape(8.dp)   // badges, small labels, inner rows
 val TileShape = RoundedCornerShape(12.dp)  // inner tiles, list rows, inputs
 val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)

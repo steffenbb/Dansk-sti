@@ -96,7 +96,7 @@ class UxBatch4Test {
         assertTrue(compose.onNodeWithTag("extra").getBoundsInRoot().top >= compose.onNodeWithTag("loc").getBoundsInRoot().bottom)
         val kort = ui.resolve("screens/KortScreen.kt").readText()
         assertTrue(kort.contains("KortSosButton(onClick = { showKortSos = true }, testTag = \"kort_tool_sos\")"))
-        assertEquals("four tools share the row", 4, Regex("""(?<!fun )KortFloatingToolButton\(\s*\n\s*icon""").findAll(kort).count())
+        assertEquals("four tools share the row", 4, Regex("""(?<!fun )(?<!RowScope\.)KortFloatingToolButton\(\s*\n\s*icon""").findAll(kort).count())
     }
 
     @Test

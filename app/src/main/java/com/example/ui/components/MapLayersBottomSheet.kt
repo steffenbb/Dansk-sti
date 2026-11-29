@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -697,19 +699,20 @@ fun MapAttributionPill(
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier
             .semantics { contentDescription = creditsDesc }
+            // Polish P2: a 32 dp target with a real info icon instead of an 11 sp "i"
+            .sizeIn(minWidth = 32.dp, minHeight = 32.dp)
             .clickable { expanded = !expanded }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = if (expanded) 8.dp else 6.dp, vertical = 3.dp)
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp)
         ) {
-            Text(
-                text = "i",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = contentColor,
+            Icon(
+                imageVector = androidx.compose.material.icons.Icons.Rounded.Info,
+                contentDescription = null,
+                tint = contentColor,
                 modifier = Modifier
-                    .padding(horizontal = 4.dp)
+                    .size(20.dp)
                     .testTag("map_attribution_info_button")
             )
             if (expanded) {

@@ -176,6 +176,9 @@ fun DanskStiMap(
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current.density
+    // Polish P2: the scale bar sits above the offline pill / attribution stack, never under it
+    var bottomBannersHeightPx by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val effectiveScaleBarOffsetDp = scaleBarOffsetAbove(scaleBarBottomOffsetDp, attributionBottomPadding.value, bottomBannersHeightPx / density)
     val colorScheme = MaterialTheme.colorScheme
 
     val settingsRepository = remember(context) { com.example.DanskStiApp.getSettingsRepository(context) }
@@ -492,7 +495,7 @@ fun DanskStiMap(
                         setAlignRight(false)
                         setScaleBarOffset(
                             (12f * density).toInt(),
-                            (scaleBarBottomOffsetDp * density).toInt()
+                            (effectiveScaleBarOffsetDp * density).toInt()
                         )
                         textPaint.color = scaleBarFg
                         barPaint.color = scaleBarFg
@@ -554,7 +557,7 @@ fun DanskStiMap(
                     sb.barPaint.color = fg
                     sb.setScaleBarOffset(
                         (12f * density).toInt(),
-                        (scaleBarBottomOffsetDp * density).toInt()
+                        (effectiveScaleBarOffsetDp * density).toInt()
                     )
                 }
             }
@@ -583,7 +586,8 @@ fun DanskStiMap(
             mapLayersState = mapLayersState,
             effectiveIsDark = effectiveIsDark,
             attributionStartPadding = attributionStartPadding,
-            attributionBottomPadding = attributionBottomPadding
+            attributionBottomPadding = attributionBottomPadding,
+            onHeightChanged = { bottomBannersHeightPx = it }
         )
 
         if (showStandardButtons) {
@@ -726,3 +730,6 @@ fun DanskStiMap(
     }
 }
 
+/** Polish P2: the scale bar's bottom offset (dp) so it clears the [stackHeightDp]-tall banner stack. */
+fun scaleBarOffsetAbove(requestedDp: Float, attributionBottomDp: Float, stackHeightDp: Float): Float =
+    maxOf(requestedDp, attributionBottomDp + stackHeightDp + 6f)

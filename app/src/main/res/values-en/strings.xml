@@ -1595,4 +1595,8 @@ Sent from Dansk Sti</string>
     <string name="planner_days_empty_title">Your day plan appears here</string>
     <string name="planner_route_empty_title">Your points appear here</string>
     <string name="planner_elevation_empty_title">The elevation profile appears here</string>
+    <string name="map_tool_short_plan">Plan</string>
+    <string name="map_tool_short_measure">Measure</string>
+    <string name="map_tool_short_offline">Offline</string>
+    <string name="map_tool_short_save">Save</string>
 </resources>

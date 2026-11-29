@@ -7,7 +7,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.horizontalScroll
+import com.example.ui.theme.bleedHorizontally
+import com.example.ui.theme.horizontalFadingEdges
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -249,13 +251,17 @@ fun HowToGuideScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    // Topic Filter Chips
-                    FlowRow(
+                    // Topic filter chips – Polish P2: one scrolling row instead of three wrapped rows
+                    val chipScroll = androidx.compose.foundation.rememberScrollState()
+                    androidx.compose.foundation.layout.Row(
                         modifier = Modifier
+                            .bleedHorizontally(16.dp)
                             .fillMaxWidth()
+                            .horizontalFadingEdges(chipScroll)
+                            .horizontalScroll(chipScroll)
+                            .padding(horizontal = 16.dp)
                             .testTag("how_to_guide_chips_row"),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         FilterChip(
                             selected = selectedCategoryIndex == 0,
