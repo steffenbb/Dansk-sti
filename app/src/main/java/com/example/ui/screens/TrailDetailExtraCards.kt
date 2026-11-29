@@ -523,3 +523,38 @@ fun openTransitDirectionsToStart(
         }
     }
 }
+
+/** "Del" on the trail page: the route as GPX when it's downloaded, else a text share. */
+internal fun shareTrailFromDetail(
+    context: android.content.Context,
+    t: com.example.data.model.TrailEntity,
+    points: List<com.example.data.model.GeoPointDto>,
+    totalKm: Double
+) {
+    if (points.isNotEmpty()) {
+        val gpxContent = com.example.util.GpxExporter.generateMultiSegmentGpx(
+            trail = t,
+            plan = null,
+            stages = emptyList(),
+            trailPoints = points,
+            shelters = emptyList()
+        )
+        com.example.util.GpxExporter.exportAndShareGpxFile(
+            context = context,
+            fileName = com.example.util.GpxExporter.buildSafeGpxFileName(t.name),
+            gpxContent = gpxContent,
+            shareTitle = context.getString(R.string.trail_detail_export_gpx_title_fmt, t.name)
+        )
+    } else {
+        val sendIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.trail_detail_share_text_fmt, t.name, totalKm))
+            type = "text/plain"
+        }
+        try {
+            context.startActivity(Intent.createChooser(sendIntent, context.getString(R.string.trail_detail_share_chooser_title)))
+        } catch (_: android.content.ActivityNotFoundException) {
+            com.example.ui.components.AppMessages.show(context.getString(R.string.trail_detail_share_no_app))
+        }
+    }
+}

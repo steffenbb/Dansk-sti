@@ -389,198 +389,21 @@ fun ProfileScreen(
                         modifier = Modifier.testTag("profile_start_time_value")
                     )
                 }
-                Slider(
-                    value = com.example.data.local.HikingSettingsRanges.startTimeToSliderIndex(appSettings.startTime),
-                    onValueChange = { rawIdx ->
-                        val newTime = com.example.data.local.HikingSettingsRanges.sliderIndexToStartTime(rawIdx)
-                        coroutineScope.launch {
-                            settingsRepository.setStartTime(newTime)
-                        }
-                    },
-                    valueRange = com.example.data.local.HikingSettingsRanges.START_TIME_SLIDER_RANGE,
-                    steps = com.example.data.local.HikingSettingsRanges.START_TIME_SLIDER_STEPS,
-                    colors = SliderDefaults.colors(
-                        thumbColor = MaterialTheme.colorScheme.primary,
-                        activeTrackColor = MaterialTheme.colorScheme.primary
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("profile_start_time_slider")
-                )
-                val startTimes = listOf("07:00", "08:00", "09:00", "10:00")
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.s2),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.s1)
-                ) {
-                    startTimes.forEach { timeStr ->
-                        val selected = appSettings.startTime == timeStr
-                        FilterChip(
-                            selected = selected,
-                            onClick = com.example.ui.components.hapticClick { 
-                                coroutineScope.launch {
-                                    settingsRepository.setStartTime(timeStr)
-                                }
-                            },
-                            label = {
-                                Text(
-                                    text = timeStr,
-                                    style = TabularLabelStyle,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                                )
-                            },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
-                            modifier = Modifier
-                                .heightIn(min = MinTouchTargetSize)
-                                .testTag("profile_start_time_chip_$timeStr")
-                        )
-                    }
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = Spacing.s2),
-                    color = MaterialTheme.colorScheme.outlineVariant
+                ProfileStartTimeChips(
+                    startTime = appSettings.startTime,
+                    onSetStartTime = { newTime -> coroutineScope.launch { settingsRepository.setStartTime(newTime) } }
                 )
 
-                // Stemmeguidning + Danish TTS voice check
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f).padding(end = Spacing.s2)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(Spacing.s2))
-                        Text(
-                            text = stringResource(R.string.profile_voice_guidance_danish),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    Switch(
-                        checked = appSettings.voiceGuidanceEnabled,
-                        onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
-                            coroutineScope.launch {
-                                settingsRepository.setVoiceGuidanceEnabled(enabled)
-                            }
-                            if (enabled) {
-                                DanishTtsChecker.checkDanishVoiceAvailability(context)
-                            }
-                        },
-                        modifier = Modifier.testTag("profile_voice_guidance_switch")
-                    )
-                }
-
-                if (isDanishVoiceInstalled == false) {
-                    Spacer(modifier = Modifier.height(Spacing.s1))
-                    Text(
-                        text = stringResource(R.string.profile_danish_tts_missing_warning),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DanskStiTheme.colors.warning,
-                        modifier = Modifier.testTag("profile_danish_tts_missing_text")
-                    )
-                } else if (isUsingDanishFallbackVoice) {
-                    Spacer(modifier = Modifier.height(Spacing.s1))
-                    Text(
-                        text = stringResource(R.string.profile_tts_fallback_to_danish_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.testTag("profile_tts_fallback_note_text")
-                    )
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = Spacing.s2),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
-
-                // Part H2: Vis sving på ur
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f).padding(end = Spacing.s2)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Watch,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(Spacing.s2))
-                        Text(
-                            text = stringResource(R.string.profile_watch_turn_cues),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    Switch(
-                        checked = appSettings.watchTurnCuesEnabled,
-                        onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
-                            coroutineScope.launch {
-                                settingsRepository.setWatchTurnCuesEnabled(enabled)
-                            }
-                        },
-                        modifier = Modifier.testTag("profile_watch_turn_cues_switch")
-                    )
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = Spacing.s2),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
-
-                // Part E1: Regnvarsel
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f).padding(end = Spacing.s2)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.WaterDrop,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(Spacing.s2))
-                        Text(
-                            text = stringResource(R.string.profile_rain_alert),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    Switch(
-                        checked = appSettings.rainAlertEnabled,
-                        onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
-                            coroutineScope.launch {
-                                settingsRepository.setRainAlertEnabled(enabled)
-                            }
-                        },
-                        modifier = Modifier.testTag("profile_rain_alert_switch")
-                    )
-                }
             }
+        }
+
+        // Section 1b: Under turen (UX batch 5: settings grouped by when they are used)
+        item {
+            ProfileDuringTripSectionCard(
+                appSettings = appSettings,
+                settingsRepository = settingsRepository,
+                coroutineScope = coroutineScope
+            )
         }
 
         // Section 2: Kort & Visning ("Udseende", "Kortet følger appen", "Sprog" on Android 13+)
@@ -758,8 +581,9 @@ fun ProfileScreen(
             }
         }
 
-        // Section 3: Data og lagerplads
+        // Section 3: Data og lagerplads, folded into one row (UX batch 5)
         item {
+            ProfileDataSection(offlineCount = downloadedTrails.size, totalMb = totalOfflineMapsMb.toDouble()) {
             ProfileStorageSectionCard(
                 downloadedTrailsCount = downloadedTrails.size,
                 totalOfflineMapsMb = totalOfflineMapsMb,
@@ -782,6 +606,7 @@ fun ProfileScreen(
                 },
                 cacheClearedMessage = cacheClearedMessage
             )
+            }
         }
 
         // Section 4: Om appen / Datakreditter & Kilder

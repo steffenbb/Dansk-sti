@@ -125,6 +125,7 @@ fun TrailBrowserScreen(
     val selectedMarkedRoute by viewModel.selectedMarkedRoute.collectAsState()
     val moreMarkedRoutes by viewModel.moreMarkedRoutes.collectAsState()
     val isLoadingMoreMarkedRoutes by viewModel.isLoadingMoreMarkedRoutes.collectAsState()
+    val isRefreshing by viewModel.isRefreshing.collectAsState()
     val downloadingDiscoveredRelationId by viewModel.downloadingDiscoveredRelationId.collectAsState()
     val downloadProgress by viewModel.downloadProgress.collectAsState()
 
@@ -474,78 +475,95 @@ fun TrailBrowserScreen(
                 .weight(1f)
         ) {
             if (!isMapView) {
-                if (errorMessage != null) {
-                    ErrorStateView(
-                        message = errorMessage ?: stringResource(R.string.state_error_default),
-                        onRetry = { viewModel.loadMetadataAndCounts() },
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else if (allTrails.isEmpty()) {
-                    SkeletonLoadingList(
-                        itemCount = 4,
-                        cardHeight = 148.dp,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else if (trails.isEmpty()) {
-                    EmptyStateView(
-                        icon = Icons.Default.Landscape,
-                        sentence = stringResource(R.string.explore_empty_trails),
-                        actionLabel = stringResource(R.string.explore_empty_action),
-                        onAction = { viewModel.clearAllFilters() },
-                        actionTestTag = "reset_filters_button",
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    val shortTrailsNearYou by viewModel.shortTrailsNearYou.collectAsState()
-                    val shortMarkedRoutesNearYou by viewModel.shortMarkedRoutesNearYou.collectAsState()
-                    TrailBrowserListContent(
-                        trails = trails,
-                        savedTrails = savedTrails,
-                        savedTrailIds = savedTrailIds,
-                        nearbyTrails = nearbyTrails,
-                        shortTrailsNearYou = shortTrailsNearYou,
-                        shortMarkedRoutesNearYou = shortMarkedRoutesNearYou,
-                        userLocation = userLocation,
-                        userLocationStaleMessage = userLocationStaleMessage,
-                        onPickAnotherStart = {
-                            isMapView = true
-                        },
-                        onCreateLoopFromHere = {
-                            val loc = userLocation
-                            if (loc != null) {
-                                onOpenRouteBuilder(loc.first, loc.second, "LOOP_FROM_HERE")
-                            } else {
-                                requestLocationForDiscovery(openNearbySheet = false)
-                            }
-                        },
-                        onSelectMarkedRoute = { route ->
-                            viewModel.selectMarkedRoute(route)
-                        },
-                        shelterCounts = shelterCounts,
-                        friTeltningCounts = friTeltningCounts,
-                        trailMetrics = trailMetrics,
-                        allGeometries = allGeometries,
-                        downloadedTrailMap = downloadedTrailMap,
-                        downloadProgress = downloadProgress,
-                        selectedTrailForPeek = selectedTrailForPeek,
-                        moreMarkedRoutes = moreMarkedRoutes,
-                        isLoadingMoreMarkedRoutes = isLoadingMoreMarkedRoutes,
-                        downloadingDiscoveredRelationId = downloadingDiscoveredRelationId,
-                        onRequestLocation = { requestLocationForDiscovery(openNearbySheet = false) },
-                        onToggleBookmark = { viewModel.toggleBookmark(it) },
-                        onTrailClick = onTrailClick,
-                        onDownloadDiscoveredRoute = { route ->
-                            viewModel.saveAndDownloadDiscoveredRoute(route) { savedTrail ->
-                                if (savedTrail != null) {
-                                    onTrailClick(savedTrail.id)
+                // Pull to refresh with a tick when the pull passes the threshold (UX batch 5)
+                val ptrState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
+                val ptrHaptics = com.example.ui.components.rememberHaptics()
+                val pastThreshold by remember { androidx.compose.runtime.derivedStateOf { ptrState.distanceFraction >= 1f } }
+                LaunchedEffect(pastThreshold) {
+                    if (pastThreshold) ptrHaptics(com.example.ui.components.HapticKind.TICK, "pull_refresh_threshold")
+                }
+                androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+                    isRefreshing = isRefreshing,
+                    onRefresh = {
+                        viewModel.refreshFromPull()
+                        refreshDeviceLocation(openNearbySpotsSheet = false)
+                    },
+                    state = ptrState,
+                    modifier = Modifier.fillMaxSize().testTag("explore_pull_to_refresh")
+                ) {
+                    if (errorMessage != null) {
+                        ErrorStateView(
+                            message = errorMessage ?: stringResource(R.string.state_error_default),
+                            onRetry = { viewModel.loadMetadataAndCounts() },
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else if (allTrails.isEmpty()) {
+                        SkeletonLoadingList(
+                            itemCount = 4,
+                            cardHeight = 148.dp,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else if (trails.isEmpty()) {
+                        EmptyStateView(
+                            icon = Icons.Default.Landscape,
+                            sentence = stringResource(R.string.explore_empty_trails),
+                            actionLabel = stringResource(R.string.explore_empty_action),
+                            onAction = { viewModel.clearAllFilters() },
+                            actionTestTag = "reset_filters_button",
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        val shortTrailsNearYou by viewModel.shortTrailsNearYou.collectAsState()
+                        val shortMarkedRoutesNearYou by viewModel.shortMarkedRoutesNearYou.collectAsState()
+                        TrailBrowserListContent(
+                            trails = trails,
+                            savedTrails = savedTrails,
+                            savedTrailIds = savedTrailIds,
+                            nearbyTrails = nearbyTrails,
+                            shortTrailsNearYou = shortTrailsNearYou,
+                            shortMarkedRoutesNearYou = shortMarkedRoutesNearYou,
+                            userLocation = userLocation,
+                            userLocationStaleMessage = userLocationStaleMessage,
+                            onPickAnotherStart = {
+                                isMapView = true
+                            },
+                            onCreateLoopFromHere = {
+                                val loc = userLocation
+                                if (loc != null) {
+                                    onOpenRouteBuilder(loc.first, loc.second, "LOOP_FROM_HERE")
+                                } else {
+                                    requestLocationForDiscovery(openNearbySheet = false)
                                 }
-                            }
-                        },
-                        // "Udvalgte ruter" only on the unfiltered list (UX batch 3)
-                        featuredTrails = if (searchQuery.isBlank() && trails.size == allTrails.size) {
-                            featuredTrails(allTrails, featuredPhotoTrailIds)
-                        } else emptyList()
-                    )
+                            },
+                            onSelectMarkedRoute = { route ->
+                                viewModel.selectMarkedRoute(route)
+                            },
+                            shelterCounts = shelterCounts,
+                            friTeltningCounts = friTeltningCounts,
+                            trailMetrics = trailMetrics,
+                            allGeometries = allGeometries,
+                            downloadedTrailMap = downloadedTrailMap,
+                            downloadProgress = downloadProgress,
+                            selectedTrailForPeek = selectedTrailForPeek,
+                            moreMarkedRoutes = moreMarkedRoutes,
+                            isLoadingMoreMarkedRoutes = isLoadingMoreMarkedRoutes,
+                            downloadingDiscoveredRelationId = downloadingDiscoveredRelationId,
+                            onRequestLocation = { requestLocationForDiscovery(openNearbySheet = false) },
+                            onToggleBookmark = { viewModel.toggleBookmark(it) },
+                            onTrailClick = onTrailClick,
+                            onDownloadDiscoveredRoute = { route ->
+                                viewModel.saveAndDownloadDiscoveredRoute(route) { savedTrail ->
+                                    if (savedTrail != null) {
+                                        onTrailClick(savedTrail.id)
+                                    }
+                                }
+                            },
+                            // "Udvalgte ruter" only on the unfiltered list (UX batch 3)
+                            featuredTrails = if (searchQuery.isBlank() && trails.size == allTrails.size) {
+                                featuredTrails(allTrails, featuredPhotoTrailIds)
+                            } else emptyList()
+                        )
+                    }
                 }
             } else {
                 TrailBrowserMapContent(

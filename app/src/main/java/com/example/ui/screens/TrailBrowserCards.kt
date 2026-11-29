@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.navigation.trailSharedBoundsName
 import com.example.data.model.DiscoveredHikingRouteDto
 import com.example.data.model.GeoPointDto
 import com.example.data.model.TrailDownloadProgress
@@ -202,7 +203,8 @@ fun TrailCard(
                 trail = trail,
                 points = points,
                 photo = firstPhotoState.value,
-                photoRepository = photoRepo
+                photoRepository = photoRepo,
+                sharedKey = com.example.ui.navigation.TrailSharedKeys.header(trail.id)
             )
             Column(
                 modifier = Modifier
@@ -218,6 +220,7 @@ fun TrailCard(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = trail.name,
+                            modifier = Modifier.trailSharedBoundsName(trail.id),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,

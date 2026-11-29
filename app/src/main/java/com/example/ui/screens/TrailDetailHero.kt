@@ -1,0 +1,151 @@
+package com.example.ui.screens
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.example.R
+import com.example.data.repository.TrailPhotoInfo
+import com.example.data.repository.TrailPhotoRepository
+
+/** The trail's first photo, loaded for the page header (UX batch 5). */
+class TrailHeroPhoto(val info: TrailPhotoInfo, val bitmap: Bitmap)
+
+/** Loads the hero photo off the main thread; null until loaded, or if there is none / no connection. */
+@Composable
+fun rememberTrailHeroPhoto(trailId: String): State<TrailHeroPhoto?> {
+    val context = LocalContext.current
+    val repo = remember(context) { TrailPhotoRepository(context) }
+    val state = remember(trailId) { mutableStateOf<TrailHeroPhoto?>(null) }
+    LaunchedEffect(trailId) {
+        val info = repo.getPhotosForTrail(trailId).firstOrNull() ?: return@LaunchedEffect
+        val bmp = repo.loadOrFetchPhotoBitmap(info.imageUrl) ?: return@LaunchedEffect
+        state.value = TrailHeroPhoto(info, bmp)
+    }
+    return state
+}
+
+/** The photo filling the header, with its Wikimedia credit as a small overlay that opens Commons. */
+@Composable
+fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Box(modifier = modifier.fillMaxSize().testTag("trail_detail_hero_photo")) {
+        Image(
+            bitmap = hero.bitmap.asImageBitmap(),
+            contentDescription = hero.info.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Surface(
+            shape = RoundedCornerShape(topEnd = 8.dp),
+            color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f),
+            contentColor = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .clickable {
+                    try {
+                        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, hero.info.commonsPageUrl.toUri()))
+                    } catch (_: Exception) {
+                        com.example.ui.components.AppMessages.show(context.getString(R.string.toast_no_app_for_link))
+                    }
+                }
+                .testTag("trail_detail_hero_attribution")
+        ) {
+            Text(
+                text = stringResource(R.string.trail_photo_attribution_fmt, hero.info.author, hero.info.license),
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+        }
+    }
+}
+
+/** "Kort" while the photo shows, "Foto" while the map shows. */
+@Composable
+fun TrailHeroToggleChip(showingPhoto: Boolean, onToggle: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+        shadowElevation = 4.dp,
+        modifier = Modifier
+            .clickable(onClick = com.example.ui.components.hapticClick { onToggle() })
+            .testTag("trail_detail_hero_toggle")
+    ) {
+        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = if (showingPhoto) Icons.Default.Map else Icons.Default.PhotoCamera,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = stringResource(if (showingPhoto) R.string.trail_detail_hero_show_map else R.string.trail_detail_hero_show_photo),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}
+
+/**
+ * Collapses the trail page's header as the details scroll up and expands it again when they are
+ * pulled down at the top (UX batch 5), so reading the page isn't done through a small window.
+ */
+class CollapsingHeaderConnection(
+    private val minPx: () -> Float,
+    private val maxPx: () -> Float,
+    private val height: () -> Float,
+    private val setHeight: (Float) -> Unit
+) : NestedScrollConnection {
+    private fun resize(dy: Float): Float {
+        val current = height().coerceIn(minPx(), maxPx())
+        val next = (current + dy).coerceIn(minPx(), maxPx())
+        setHeight(next)
+        return next - current
+    }
+
+    // Scrolling up: shrink the header before the list moves
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
+        if (available.y < 0f) Offset(0f, resize(available.y)) else Offset.Zero
+
+    // Pulling down once the list is at its top: grow the header back
+    override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
+        if (available.y > 0f) Offset(0f, resize(available.y)) else Offset.Zero
+}

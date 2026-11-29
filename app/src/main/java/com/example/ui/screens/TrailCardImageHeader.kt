@@ -21,9 +21,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.example.R
 import com.example.data.model.GeoPointDto
 import com.example.data.model.TrailEntity
+import com.example.ui.navigation.trailSharedBounds
 
 /**
  * The card's 16:9 image (UX batch 3). The Denmark locator map is always drawn underneath, so the
@@ -37,7 +39,9 @@ fun TrailCardImageHeader(
     photo: com.example.data.repository.TrailPhotoInfo?,
     photoRepository: com.example.data.repository.TrailPhotoRepository,
     modifier: Modifier = Modifier,
-    tagPrefix: String = "trail_card"
+    tagPrefix: String = "trail_card",
+    /** Shared with the trail page's header (UX batch 5); null for cards that shouldn't animate. */
+    sharedKey: String? = null
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var bitmap by remember(photo?.imageUrl) { androidx.compose.runtime.mutableStateOf<android.graphics.Bitmap?>(null) }
@@ -47,6 +51,7 @@ fun TrailCardImageHeader(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .trailSharedBounds(sharedKey)
             .aspectRatio(16f / 9f)
             .testTag("${tagPrefix}_image_${trail.id}")
     ) {
@@ -81,7 +86,7 @@ fun TrailCardImageHeader(
                             .align(Alignment.BottomStart)
                             .clickable {
                                 try {
-                                    context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(photo.commonsPageUrl)))
+                                    context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, photo.commonsPageUrl.toUri()))
                                 } catch (_: Exception) {
                                     com.example.ui.components.AppMessages.show(context.getString(R.string.toast_no_app_for_link))
                                 }

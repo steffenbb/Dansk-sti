@@ -83,7 +83,7 @@
 
     <!-- Profil / Settings (Requirement I) -->
     <string name="profile_title">Profil</string>
-    <string name="profile_section_hiking">Vandring &amp; Tempo</string>
+    <string name="profile_section_hiking">Min vandring</string>
     <string name="setting_my_pace">Mit tempo</string>
     <string name="setting_daily_target">Dagligt mål</string>
     <string name="setting_start_time">Starttidspunkt</string>
@@ -1597,4 +1597,12 @@
     </plurals>
     <string name="planner_empty_hint_first_point">Tryk på kortet for at sætte dit første punkt – eller vælg Rundtur eller Nærmeste.</string>
     <string name="planner_empty_hint_next_point">Tryk på kortet for at sætte næste punkt.</string>
+    <string name="trail_detail_hero_show_map">Kort</string>
+    <string name="trail_detail_hero_show_photo">Foto</string>
+    <string name="profile_section_during_trip">Under turen</string>
+    <string name="profile_start_time_other">Andet…</string>
+    <plurals name="profile_data_summary">
+        <item quantity="one">%1$d rute offline · %2$s MB</item>
+        <item quantity="other">%1$d ruter offline · %2$s MB</item>
+    </plurals>
 </resources>

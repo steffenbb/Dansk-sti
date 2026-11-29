@@ -67,7 +67,7 @@
     <string name="library_empty_offline">Noch keine Routen oder Karten für die Offline-Nutzung heruntergeladen.</string>
     <string name="library_empty_offline_action">Routen entdecken</string>
     <string name="profile_title">Profil</string>
-    <string name="profile_section_hiking">Wandern &amp; Tempo</string>
+    <string name="profile_section_hiking">Mein Wandern</string>
     <string name="setting_my_pace">Mein Tempo</string>
     <string name="setting_daily_target">Tagesziel</string>
     <string name="setting_start_time">Startzeit</string>
@@ -1575,4 +1575,12 @@ Gesendet von Dansk Sti</string>
     </plurals>
     <string name="planner_empty_hint_first_point">Tippe auf die Karte, um deinen ersten Punkt zu setzen – oder wähle Rundtour oder Nächste.</string>
     <string name="planner_empty_hint_next_point">Tippe auf die Karte, um den nächsten Punkt zu setzen.</string>
+    <string name="trail_detail_hero_show_map">Karte</string>
+    <string name="trail_detail_hero_show_photo">Foto</string>
+    <string name="profile_section_during_trip">Unterwegs</string>
+    <string name="profile_start_time_other">Andere…</string>
+    <plurals name="profile_data_summary">
+        <item quantity="one">%1$d Route offline · %2$s MB</item>
+        <item quantity="other">%1$d Routen offline · %2$s MB</item>
+    </plurals>
 </resources>

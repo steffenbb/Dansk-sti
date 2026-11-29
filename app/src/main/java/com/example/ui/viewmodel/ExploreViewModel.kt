@@ -270,6 +270,27 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    private val _isRefreshing = MutableStateFlow(false)
+    val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
+    /** Pull-to-refresh in Udforsk (UX batch 5): fetch the marked routes again (the catalogue is local). */
+    fun refreshFromPull() {
+        if (_isRefreshing.value) return
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            try {
+                val routes = withContext(Dispatchers.IO) { repository.getMoreMarkedHikingRoutes(forceRefresh = true) }
+                _rawMoreMarkedRoutes.value = routes
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Keep the current list when offline
+            } finally {
+                _isRefreshing.value = false
+            }
+        }
+    }
+
     fun refreshMoreMarkedRoutes(forceRefresh: Boolean = false) {
         viewModelScope.launch {
             _isLoadingMoreMarkedRoutes.value = true

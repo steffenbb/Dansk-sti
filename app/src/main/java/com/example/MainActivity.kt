@@ -230,6 +230,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(androidx.compose.animation.ExperimentalSharedTransitionApi::class)
 @Composable
 fun DanskStiAppRoot(
     windowSizeClass: WindowSizeClass = currentWindowAdaptiveInfo().windowSizeClass,
@@ -367,12 +368,13 @@ fun DanskStiAppRoot(
                         onClick = onContinueTrip
                     )
                 }
+                // UX batch 5: shared trail card -> trail page transition
+                androidx.compose.animation.SharedTransitionLayout(modifier = Modifier.weight(1f).fillMaxSize()) {
+                androidx.compose.runtime.CompositionLocalProvider(com.example.ui.navigation.LocalSharedTransitionScope provides this) {
                 NavHost(
                     navController = navController,
                     startDestination = Screen.Explore.route,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     // UI audit: replaces the default 700 ms cross-fade. Tabs fade through quickly;
                     // other screens slide in slightly from the side and back out on return.
                     enterTransition = { com.example.ui.navigation.ScreenTransitions.enter(initialState.destination.route, targetState.destination.route) },
@@ -382,6 +384,7 @@ fun DanskStiAppRoot(
                 ) {
             // Tab 1: Udforsk
             composable(Screen.Explore.route) {
+                com.example.ui.navigation.ProvideNavAnimatedScope(this) {
                 TrailBrowserScreen(
                     onTrailClick = { trailId ->
                         navController.navigate(Screen.TrailDetail.createRoute(trailId))
@@ -399,6 +402,7 @@ fun DanskStiAppRoot(
                         )
                     }
                 )
+                }
             }
 
             // Tab 2: Kort
@@ -524,6 +528,7 @@ fun DanskStiAppRoot(
                 arguments = listOf(navArgument("trailId") { type = NavType.StringType })
             ) { backStackEntry ->
                 val trailId = backStackEntry.arguments?.getString("trailId").orEmpty()
+                com.example.ui.navigation.ProvideNavAnimatedScope(this) {
                 TrailDetailScreen(
                     trailId = trailId,
                     onBack = { navController.popBackStack() },
@@ -549,6 +554,7 @@ fun DanskStiAppRoot(
                         )
                     }
                 )
+                }
             }
 
             // Secondary Destination: Fullscreen Trail Map ("Vis på kort")
@@ -654,6 +660,8 @@ fun DanskStiAppRoot(
                         navController.navigate(Screen.RouteBuilder.createRoute(baseTrailId = customTrailId))
                     }
                 )
+                }
+                }
                 }
                 }
             }

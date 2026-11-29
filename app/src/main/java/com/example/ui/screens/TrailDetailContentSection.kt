@@ -1,8 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.ui.graphics.graphicsLayer
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -39,11 +37,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,6 +53,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.ui.navigation.trailSharedBoundsName
 import com.example.data.model.DownloadedTrailEntity
 import com.example.data.model.GeoPointDto
 import com.example.data.model.TrailEntity
@@ -175,7 +170,7 @@ internal fun TrailDetailDetailsSection(
                         text = t.name,
                         style = MaterialTheme.typography.displayLarge,
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.testTag("trail_detail_name")
+                        modifier = Modifier.trailSharedBoundsName(trailId).testTag("trail_detail_name")
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -293,7 +288,8 @@ internal fun TrailDetailDetailsSection(
                         icon = Icons.Default.CloudDownload,
                         label = offlineButtonLabel,
                         tint = MaterialTheme.colorScheme.primary,
-                        onClick = { viewModel.requestOfflineDownloadEstimate() },
+                        // UX batch 5: once downloaded, the button opens the offline maps (replaces the link)
+                        onClick = { if (downloadedTrail != null && !isOfflineMapDownloading) onDownloadOffline(trailId) else viewModel.requestOfflineDownloadEstimate() },
                         testTag = "action_download_offline",
                         progressFraction = if (isOfflineMapDownloading) offlineMapProgressPct / 100f else null
                     )
@@ -302,34 +298,7 @@ internal fun TrailDetailDetailsSection(
                         icon = Icons.Default.Share,
                         label = stringResource(R.string.trail_detail_action_share),
                         tint = MaterialTheme.colorScheme.primary,
-                        onClick = {
-                            if (points.isNotEmpty()) {
-                                val gpxContent = com.example.util.GpxExporter.generateMultiSegmentGpx(
-                                    trail = t,
-                                    plan = null,
-                                    stages = emptyList(),
-                                    trailPoints = points,
-                                    shelters = emptyList()
-                                )
-                                com.example.util.GpxExporter.exportAndShareGpxFile(
-                                    context = context,
-                                    fileName = com.example.util.GpxExporter.buildSafeGpxFileName(t.name),
-                                    gpxContent = gpxContent,
-                                    shareTitle = context.getString(R.string.trail_detail_export_gpx_title_fmt, t.name)
-                                )
-                            } else {
-                                val sendIntent = Intent().apply {
-                                    action = Intent.ACTION_SEND
-                                    putExtra(Intent.EXTRA_TEXT, context.getString(R.string.trail_detail_share_text_fmt, t.name, totalKm))
-                                    type = "text/plain"
-                                }
-                                try {
-                                    context.startActivity(Intent.createChooser(sendIntent, context.getString(R.string.trail_detail_share_chooser_title)))
-                                } catch (_: ActivityNotFoundException) {
-                                    com.example.ui.components.AppMessages.show(context.getString(R.string.trail_detail_share_no_app))
-                                }
-                            }
-                        },
+                        onClick = { shareTrailFromDetail(context, t, points, totalKm) },
                         testTag = "action_share_trail"
                     )
 
@@ -342,8 +311,7 @@ internal fun TrailDetailDetailsSection(
                     )
                 }
 
-                // Only open the Offline screen from a "Se offline-kort" link
-                Row(
+                if (downloadedTrail == null) Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 2.dp),
@@ -384,50 +352,7 @@ internal fun TrailDetailDetailsSection(
 
             // Tabs: Oversigt, Overnatning, Vand & mad, Vejr, Transport
             item {
-                val tabs = listOf(
-                    stringResource(R.string.trail_detail_tab_overview),
-                    stringResource(R.string.trail_detail_tab_overnight),
-                    stringResource(R.string.trail_detail_tab_water_food),
-                    stringResource(R.string.trail_detail_tab_weather),
-                    stringResource(R.string.trail_detail_tab_transport)
-                )
-                val tabTags = listOf(
-                    "tab_oversigt",
-                    "tab_overnatning",
-                    "tab_vand_&_mad",
-                    "tab_vejr",
-                    "tab_transport"
-                )
-                ScrollableTabRow(
-                    selectedTabIndex = selectedTabIndex,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    edgePadding = 16.dp,
-                    indicator = { tabPositions ->
-                        if (selectedTabIndex < tabPositions.size) {
-                            TabRowDefaults.SecondaryIndicator(
-                                Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex]),
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                ) {
-                    tabs.forEachIndexed { index, title ->
-                        Tab(
-                            selected = selectedTabIndex == index,
-                            onClick = { onSelectTab(index) },
-                            text = {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = if (selectedTabIndex == index) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selectedTabIndex == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            },
-                            modifier = Modifier.testTag(tabTags.getOrElse(index) { "tab_$index" })
-                        )
-                    }
-                }
+                TrailDetailTabRow(selectedTabIndex = selectedTabIndex, onSelectTab = onSelectTab)
                 Spacer(modifier = Modifier.height(12.dp))
             }
 

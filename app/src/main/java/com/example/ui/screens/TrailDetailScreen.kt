@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.mutableFloatStateOf
+import com.example.ui.navigation.trailSharedBounds
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -205,6 +209,26 @@ fun TrailDetailScreen(
     ) {
         val useSideBySide = windowSizeClass.useSideBySideTrailDetail || maxWidth >= 600.dp || maxHeight < 480.dp
 
+        // UX batch 5: the trail photo as the header when there is one (the map is a tap away), and a
+        // header that collapses as the details scroll
+        val heroPhoto by rememberTrailHeroPhoto(trailId)
+        var showHeroPhoto by rememberSaveable(trailId) { mutableStateOf(true) }
+        val heroVisible = heroPhoto != null && showHeroPhoto
+        val headerDensity = androidx.compose.ui.platform.LocalDensity.current
+        val headerMaxPx = with(headerDensity) { (maxHeight * 0.40f).toPx() }
+        val headerMinPx = with(headerDensity) { 132.dp.toPx() }.coerceAtMost(headerMaxPx)
+        var headerHeightPx by remember(trailId) { mutableFloatStateOf(Float.NaN) }
+        val headerCollapse = remember(headerMinPx, headerMaxPx) {
+            CollapsingHeaderConnection(
+                minPx = { headerMinPx },
+                maxPx = { headerMaxPx },
+                height = { if (headerHeightPx.isNaN()) headerMaxPx else headerHeightPx },
+                setHeight = { headerHeightPx = it }
+            )
+        }
+        // The map buttons need room; hide them while the header is collapsed
+        val headerHasRoomForButtons = useSideBySide || headerHeightPx.isNaN() || headerHeightPx >= with(headerDensity) { 220.dp.toPx() }
+
         val headerSegments: List<TrailSegmentDto> = remember(trailGeometry, points) {
             trailGeometry?.segments ?: if (points.isNotEmpty()) {
                 listOf(TrailSegmentDto(type = TrailSegmentType.WALK, points = points))
@@ -217,6 +241,7 @@ fun TrailDetailScreen(
         val mapSection: @Composable (Modifier) -> Unit = { mapBoxModifier ->
             Box(
                 modifier = mapBoxModifier
+                    .trailSharedBounds(com.example.ui.navigation.TrailSharedKeys.header(trailId))
                     .testTag("trail_detail_top_map_box")
             ) {
                 com.example.ui.map.DanskStiMap(
@@ -230,6 +255,7 @@ fun TrailDetailScreen(
                     compassButtonTestTag = "trail_detail_compass_button",
                     myLocationButtonTestTag = "trail_detail_my_location_button",
                     markedRouteTapsEnabled = false,
+                    showStandardButtons = headerHasRoomForButtons,
                     onMapTap = {
                         if (routeError == null || points.isNotEmpty()) {
                             onOpenFullscreenMap(trailId)
@@ -319,6 +345,14 @@ fun TrailDetailScreen(
                         }
                     }
                 )
+                heroPhoto?.let { hero ->
+                    androidx.compose.animation.AnimatedVisibility(
+                        visible = showHeroPhoto,
+                        enter = androidx.compose.animation.fadeIn(),
+                        exit = androidx.compose.animation.fadeOut(),
+                        modifier = Modifier.matchParentSize()
+                    ) { TrailHeroImage(hero) }
+                }
 
                 if (isFetchingLiveRoute || (activeDownloadProgress != null && routeError == null)) {
                     Surface(
@@ -509,6 +543,9 @@ fun TrailDetailScreen(
                             )
                         }
                     }
+                    if (heroPhoto != null) {
+                        TrailHeroToggleChip(showingPhoto = showHeroPhoto, onToggle = { showHeroPhoto = !showHeroPhoto })
+                    }
                 }
 
                 val segmentsCount = trailGeometry?.segments?.size ?: 0
@@ -538,7 +575,7 @@ fun TrailDetailScreen(
                             )
                         }
                     }
-                } else if (segmentsCount > 0) {
+                } else if (segmentsCount > 0 && !heroVisible) {
                     Surface(
                         shape = com.example.ui.theme.TileShape,
                         color = MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.78f),
@@ -618,10 +655,12 @@ fun TrailDetailScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .nestedScroll(headerCollapse)
                     .testTag("trail_detail_vertical_column")
             ) {
-                mapSection(Modifier.fillMaxWidth().weight(0.40f))
-                detailsSection(Modifier.fillMaxWidth().weight(0.60f))
+                val headerPx = if (headerHeightPx.isNaN()) headerMaxPx else headerHeightPx.coerceIn(headerMinPx, headerMaxPx)
+                mapSection(Modifier.fillMaxWidth().height(with(headerDensity) { headerPx.toDp() }))
+                detailsSection(Modifier.fillMaxWidth().weight(1f))
             }
         }
     }

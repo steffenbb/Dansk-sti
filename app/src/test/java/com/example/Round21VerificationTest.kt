@@ -74,6 +74,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import androidx.compose.ui.test.performScrollToNode
 import org.junit.runner.RunWith
 import org.osmdroid.tileprovider.modules.DatabaseFileArchive
 import org.osmdroid.util.MapTileIndex
@@ -1785,6 +1786,9 @@ class Round21VerificationTest {
                 }
             }
             composeTestRule.waitForIdle()
+            // UX batch 5: the note is in the "Under turen" card further down the list
+            composeTestRule.onNodeWithTag("profile_screen_list")
+                .performScrollToNode(androidx.compose.ui.test.hasTestTag("profile_rain_alert_switch"))
             composeTestRule.onNodeWithTag("profile_tts_fallback_note_text", useUnmergedTree = true).assertExists()
         } finally {
             AppLocaleHelper.setApplicationLanguageTag(context, "")
