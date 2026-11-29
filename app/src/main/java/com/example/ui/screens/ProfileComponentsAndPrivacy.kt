@@ -469,6 +469,7 @@ internal fun ProfileStorageSectionCard(
             )
             Switch(
                 checked = downloadWifiOnly,
+                thumbContent = com.example.ui.components.switchThumbIcon(downloadWifiOnly),
                 onCheckedChange = com.example.ui.components.hapticToggle(onSetDownloadWifiOnly),
                 modifier = Modifier.testTag("profile_download_wifi_only_switch")
             )

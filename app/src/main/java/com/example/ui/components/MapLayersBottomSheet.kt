@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.ui.theme.springClickable
 import com.example.R
 
 import androidx.compose.ui.res.stringResource
@@ -322,6 +323,7 @@ fun MapLayersBottomSheet(
                 )
                 Switch(
                     checked = layersState.mapFollowsApp,
+                    thumbContent = com.example.ui.components.switchThumbIcon(layersState.mapFollowsApp),
                     onCheckedChange = com.example.ui.components.hapticToggle(onMapFollowsAppChanged),
                     modifier = Modifier.testTag("map_follows_app_switch")
                 )
@@ -539,7 +541,7 @@ private fun BaseMapOptionCard(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onClick() }
+            .springClickable(pressedScale = 0.98f) { onClick() }
             .testTag(testTag)
     ) {
         Row(
@@ -636,6 +638,7 @@ private fun LayerToggleRow(
 
         Switch(
             checked = checked,
+            thumbContent = com.example.ui.components.switchThumbIcon(checked),
             onCheckedChange = com.example.ui.components.hapticToggle(onCheckedChange),
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onPrimary,

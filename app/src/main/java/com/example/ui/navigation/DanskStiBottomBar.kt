@@ -1,5 +1,6 @@
 package com.example.ui.navigation
 
+import com.example.ui.theme.bookmarkPop
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.graphicsLayer
@@ -154,7 +155,9 @@ fun DanskStiBottomBar(
                     icon = {
                         Icon(
                             imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = tabLabel
+                            contentDescription = tabLabel,
+                            // Style batch S4: the newly selected tab's icon pops
+                            modifier = Modifier.bookmarkPop(isSelected)
                         )
                     },
                     label = {
@@ -219,7 +222,9 @@ fun DanskStiNavigationRail(
                         icon = {
                             Icon(
                                 imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                                contentDescription = tabLabel
+                                contentDescription = tabLabel,
+                                // Style batch S4: the newly selected tab's icon pops
+                                modifier = Modifier.bookmarkPop(isSelected)
                             )
                         },
                         label = {

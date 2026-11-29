@@ -221,3 +221,22 @@ fun Modifier.appearOnce(): Modifier = this.composed {
         scaleY = s
     }
 }
+
+/**
+ * Style batch S4: list items arrive instead of appearing – a fade and an 8 dp rise, 40 ms apart.
+ * Only the first [maxStaggered] items animate (the first screen), so scrolling further down
+ * doesn't keep animating; nothing animates when the system's animations are off.
+ */
+fun Modifier.staggeredAppear(index: Int, maxStaggered: Int = 8): Modifier = this.composed {
+    if (index >= maxStaggered || !rememberAnimationsEnabled()) return@composed Modifier
+    val progress = remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(40L * index)
+        progress.animateTo(1f, Motion.enter())
+    }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    Modifier.graphicsLayer {
+        alpha = progress.value
+        translationY = with(density) { 8.dp.toPx() } * (1f - progress.value)
+    }
+}

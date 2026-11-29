@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.staggeredAppear
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -325,7 +326,9 @@ internal fun TrailBrowserListContent(
                         isSaved = isSaved,
                         isSelected = selectedTrailForPeek?.id == trail.id,
                         onBookmarkClick = { onToggleBookmark(trail.id) },
-                        onClick = { onTrailClick(trail.id) }
+                        onClick = { onTrailClick(trail.id) },
+                        // Style batch S4: the first cards arrive one after another
+                        modifier = Modifier.staggeredAppear(trails.indexOf(trail))
                     )
                     }
                 }
@@ -569,7 +572,9 @@ internal fun TrailBrowserListContent(
                         isSaved = isSaved,
                         isSelected = selectedTrailForPeek?.id == trail.id,
                         onBookmarkClick = { onToggleBookmark(trail.id) },
-                        onClick = { onTrailClick(trail.id) }
+                        onClick = { onTrailClick(trail.id) },
+                        // Style batch S4: the first cards arrive one after another
+                        modifier = Modifier.staggeredAppear(trails.indexOf(trail))
                     )
                 }
 

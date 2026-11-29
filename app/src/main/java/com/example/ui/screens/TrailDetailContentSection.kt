@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.ui.graphics.graphicsLayer
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -236,7 +237,7 @@ internal fun TrailDetailDetailsSection(
                             }
                         }
                         Box(modifier = Modifier.weight(1f)) {
-                            val daysText = "$estimatedDays ${if (estimatedDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}"
+                            val daysText = "${com.example.ui.theme.countUp(estimatedDays)} ${if (estimatedDays == 1) stringResource(R.string.day_singular) else stringResource(R.string.day_plural)}"
                             StatCardItem(
                                 label = stringResource(R.string.trail_detail_stat_estimated_time),
                                 value = when {
@@ -596,7 +597,7 @@ internal fun TrailDetailDetailsSection(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 16.dp, vertical = 4.dp)
-                                        .clickable { showAllTransportStops = true }
+                                        .springClickable(pressedScale = 0.98f) { showAllTransportStops = true }
                                         .testTag("transport_show_all_stops_row")
                                 ) {
                                     Box(

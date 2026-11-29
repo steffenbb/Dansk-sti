@@ -479,6 +479,7 @@ fun ProfileScreen(
                     )
                     Switch(
                         checked = appSettings.mapFollowsApp,
+                        thumbContent = com.example.ui.components.switchThumbIcon(appSettings.mapFollowsApp),
                         onCheckedChange = com.example.ui.components.hapticToggle { checked ->
                             coroutineScope.launch {
                                 settingsRepository.setMapFollowsApp(checked)

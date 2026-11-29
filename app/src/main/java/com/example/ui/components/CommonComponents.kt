@@ -294,15 +294,23 @@ fun SkeletonLoadingList(
     modifier: Modifier = Modifier,
     testTag: String = "skeleton_loading_list"
 ) {
-    val transition = rememberInfiniteTransition(label = "skeleton_pulse")
-    val alpha by transition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.75f,
+    // Style batch S4: a soft highlight in the brand tint sweeps across, instead of the whole card pulsing
+    val transition = rememberInfiniteTransition(label = "skeleton_shimmer")
+    val sweep by transition.animateFloat(
+        initialValue = -0.4f,
+        targetValue = 1.4f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 850),
-            repeatMode = RepeatMode.Reverse
+            animation = tween(durationMillis = 1300, easing = androidx.compose.animation.core.LinearEasing),
+            repeatMode = RepeatMode.Restart
         ),
-        label = "skeleton_alpha"
+        label = "skeleton_sweep"
+    )
+    val base = MaterialTheme.colorScheme.surfaceContainerHigh
+    val highlight = MaterialTheme.colorScheme.primaryContainer
+    val shimmer = androidx.compose.ui.graphics.Brush.linearGradient(
+        colors = listOf(base, highlight, base),
+        start = androidx.compose.ui.geometry.Offset(sweep * 1400f - 350f, 0f),
+        end = androidx.compose.ui.geometry.Offset(sweep * 1400f + 350f, 200f)
     )
     val loadingCd = stringResource(R.string.loading_skeleton_cd)
 
@@ -327,7 +335,7 @@ fun SkeletonLoadingList(
                             .fillMaxWidth()
                             .height(cardHeight)
                             .clip(com.example.ui.theme.TileShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha))
+                            .background(shimmer)
                     )
                     Spacer(modifier = Modifier.height(Spacing.md))
                     Box(
@@ -335,7 +343,7 @@ fun SkeletonLoadingList(
                             .fillMaxWidth(0.65f)
                             .height(20.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha))
+                            .background(shimmer)
                     )
                     Spacer(modifier = Modifier.height(Spacing.sm))
                     Box(
@@ -343,7 +351,7 @@ fun SkeletonLoadingList(
                             .fillMaxWidth(0.45f)
                             .height(16.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha))
+                            .background(shimmer)
                     )
                 }
             }

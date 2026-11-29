@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.ui.theme.springClickable
 import com.example.R
 
 import androidx.compose.ui.res.stringResource
@@ -384,6 +385,7 @@ fun OfflineTrailsScreen(
                             }
                             Switch(
                                 checked = mapTilesWifiOnly,
+                                thumbContent = com.example.ui.components.switchThumbIcon(mapTilesWifiOnly),
                                 onCheckedChange = com.example.ui.components.hapticToggle { viewModel.setMapTilesWifiOnly(it) },
                                 colors = SwitchDefaults.colors(checkedThumbColor = colorScheme.primary),
                                 modifier = Modifier.testTag("switch_map_tiles_wifi_only")
@@ -447,7 +449,7 @@ fun OfflineTrailsScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onTrailClick(item.trailId) }
+                            .springClickable(pressedScale = 0.98f) { onTrailClick(item.trailId) }
                             .testTag("offline_trail_item_${item.trailId}")
                     ) {
                         Row(

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -75,7 +76,7 @@ internal fun RecordingLibraryCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .springClickable(pressedScale = 0.98f, onClick = onClick)
             .testTag("recording_card_${recording.planId}_${recording.dayNumber}")
     ) {
         Column(
@@ -218,7 +219,7 @@ internal fun OfflineTrailLibraryCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .springClickable(pressedScale = 0.98f, onClick = onClick)
             .testTag("offline_trail_item_${item.trailId}")
     ) {
         Column(

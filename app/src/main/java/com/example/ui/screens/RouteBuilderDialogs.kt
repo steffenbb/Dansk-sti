@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -384,7 +385,7 @@ internal fun RouteBuilderBasicDialogs(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable { viewModel.replaceOvernightWaypoint(cand) }
+                                    .springClickable(pressedScale = 0.98f) { viewModel.replaceOvernightWaypoint(cand) }
                                     .testTag("replace_candidate_${cand.id}")
                             ) {
                                 Row(

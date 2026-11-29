@@ -654,6 +654,7 @@ internal fun PlannerRoutingOptionsSection(
             )
             Switch(
                 checked = options.preferNature,
+                thumbContent = com.example.ui.components.switchThumbIcon(options.preferNature),
                 onCheckedChange = com.example.ui.components.hapticToggle { checked ->
                     onUpdateOptions(options.copy(preferNature = checked))
                 },
@@ -674,6 +675,7 @@ internal fun PlannerRoutingOptionsSection(
             )
             Switch(
                 checked = options.allowFerries,
+                thumbContent = com.example.ui.components.switchThumbIcon(options.allowFerries),
                 onCheckedChange = com.example.ui.components.hapticToggle { checked ->
                     onUpdateOptions(options.copy(allowFerries = checked))
                 },

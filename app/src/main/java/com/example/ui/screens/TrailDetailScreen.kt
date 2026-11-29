@@ -351,7 +351,12 @@ fun TrailDetailScreen(
                         enter = androidx.compose.animation.fadeIn(),
                         exit = androidx.compose.animation.fadeOut(),
                         modifier = Modifier.matchParentSize()
-                    ) { TrailHeroImage(hero) }
+                    ) {
+                        TrailHeroImage(hero, collapseFraction = {
+                            if (headerHeightPx.isNaN() || headerMaxPx <= headerMinPx) 0f
+                            else (headerMaxPx - headerHeightPx) / (headerMaxPx - headerMinPx)
+                        })
+                    }
                 }
 
                 if (isFetchingLiveRoute || (activeDownloadProgress != null && routeError == null)) {

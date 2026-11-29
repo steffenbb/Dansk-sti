@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -222,3 +223,15 @@ fun StiBadge(text: String, tone: StiTone, modifier: Modifier = Modifier, icon: I
         }
     }
 }
+
+/** Style batch S4: switches show a check in the thumb when on. */
+@Composable
+fun switchThumbIcon(checked: Boolean): (@Composable () -> Unit)? = if (checked) {
+    {
+        Icon(
+            imageVector = androidx.compose.material.icons.Icons.Rounded.Check,
+            contentDescription = null,
+            modifier = Modifier.size(androidx.compose.material3.SwitchDefaults.IconSize)
+        )
+    }
+} else null

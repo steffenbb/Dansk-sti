@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EventAvailable
 import androidx.compose.material.icons.rounded.WaterDrop
@@ -165,7 +166,7 @@ internal fun RouteBuilderFeatureDialogsHost(
                                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clickable { viewModel.insertOvernightCandidate(cand) }
+                                        .springClickable(pressedScale = 0.98f) { viewModel.insertOvernightCandidate(cand) }
                                         .testTag("candidate_${cand.id}")
                                 ) {
                                     Row(

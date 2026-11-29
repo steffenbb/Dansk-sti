@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.animation.animateContentSize
@@ -313,7 +314,7 @@ fun ShortMarkedRouteNearYouCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .springClickable(pressedScale = 0.98f, onClick = onClick)
             .testTag("short_trip_near_you_${route.osmRelationId}")
     ) {
         Row(

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -656,7 +657,7 @@ fun ElevationPositionCanvas(points: List<GeoPointDto>, progressFraction: Float, 
     Card(
         shape = com.example.ui.theme.TileShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        modifier = if (onClick != null) modifier.clickable { onClick() } else modifier
+        modifier = if (onClick != null) modifier.springClickable(pressedScale = 0.98f) { onClick() } else modifier
     ) {
         Canvas(modifier = Modifier.fillMaxSize().padding(8.dp)) {
             if (points.size < 2) return@Canvas

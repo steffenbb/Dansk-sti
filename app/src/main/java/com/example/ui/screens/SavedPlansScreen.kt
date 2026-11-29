@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.staggeredAppear
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -339,7 +340,7 @@ fun SavedPlansScreen(
                         if (savedPlans.isNotEmpty()) {
                         item(key = "header_plans") { LibrarySectionHeader(stringResource(R.string.library_tab_plans)) }
                             items(savedPlans, key = { "plan_${it.id}" }) { plan ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(savedPlans.indexOf(plan))) {
                                 val hasOfflinePlan = downloadedTrails.any { it.trailId == "plan:${plan.id}" }
                                 SwipeToDeleteWrapper(
                                     itemKey = "plan_${plan.id}",
@@ -383,7 +384,7 @@ fun SavedPlansScreen(
                         item(key = "header_routes") { LibrarySectionHeader(stringResource(R.string.library_tab_routes)) }
                         }
                             items(customRoutes, key = { "custom_${it.id}" }) { route ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(customRoutes.indexOf(route))) {
                                 val offlineItem = downloadedTrails.find { it.trailId == "route:${route.id}" }
                                 val currentHash = routeGeometryHashes[route.id]
                                 val isOfflineOutdated = offlineItem?.geometryHash != null &&
@@ -420,7 +421,7 @@ fun SavedPlansScreen(
                             }
 
                             items(savedTrails, key = { "saved_trail_${it.id}" }) { trail ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(savedTrails.indexOf(trail))) {
                                 SwipeToDeleteWrapper(
                                     itemKey = "saved_trail_${trail.id}",
                                     onDismissed = {
@@ -456,7 +457,7 @@ fun SavedPlansScreen(
                     ) {
                         libraryHeaderItems()
                             items(customWaypoints, key = { "wp_${it.id}" }) { wp ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(customWaypoints.indexOf(wp))) {
                                 SwipeToDeleteWrapper(
                                     itemKey = "wp_${wp.id}",
                                     onDismissed = {
@@ -496,7 +497,7 @@ fun SavedPlansScreen(
                     ) {
                         libraryHeaderItems()
                             items(recordedDays, key = { "rec_${it.planId}_${it.dayNumber}" }) { rec ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(recordedDays.indexOf(rec))) {
                                 SwipeToDeleteWrapper(
                                     itemKey = "rec_${rec.planId}_${rec.dayNumber}",
                                     onDismissed = {
@@ -582,7 +583,7 @@ fun SavedPlansScreen(
                             }
                         } else {
                             items(downloadedTrails, key = { "offline_${it.trailId}" }) { item ->
-                                androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
+                                androidx.compose.foundation.layout.Box(Modifier.animateItem().staggeredAppear(downloadedTrails.indexOf(item))) {
                                 val customRouteId = item.trailId.removePrefix("route:").toLongOrNull()
                                 val currentHash = if (customRouteId != null) routeGeometryHashes[customRouteId] else null
                                 val isOutdated = item.geometryHash != null &&

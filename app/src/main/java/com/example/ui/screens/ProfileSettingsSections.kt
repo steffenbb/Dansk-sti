@@ -137,6 +137,7 @@ internal fun ProfileDuringTripSectionCard(
                 }
                 Switch(
                     checked = appSettings.voiceGuidanceEnabled,
+                    thumbContent = com.example.ui.components.switchThumbIcon(appSettings.voiceGuidanceEnabled),
                     onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
                         coroutineScope.launch {
                             settingsRepository.setVoiceGuidanceEnabled(enabled)
@@ -198,6 +199,7 @@ internal fun ProfileDuringTripSectionCard(
                 }
                 Switch(
                     checked = appSettings.watchTurnCuesEnabled,
+                    thumbContent = com.example.ui.components.switchThumbIcon(appSettings.watchTurnCuesEnabled),
                     onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
                         coroutineScope.launch {
                             settingsRepository.setWatchTurnCuesEnabled(enabled)
@@ -238,6 +240,7 @@ internal fun ProfileDuringTripSectionCard(
                 }
                 Switch(
                     checked = appSettings.rainAlertEnabled,
+                    thumbContent = com.example.ui.components.switchThumbIcon(appSettings.rainAlertEnabled),
                     onCheckedChange = com.example.ui.components.hapticToggle { enabled ->
                         coroutineScope.launch {
                             settingsRepository.setRainAlertEnabled(enabled)

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.springClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import com.example.ui.theme.staggeredAppear
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -72,7 +74,7 @@ fun FeaturedTrailsSection(
             contentPadding = PaddingValues(end = Spacing.s4),
             modifier = Modifier.fillMaxWidth()
         ) {
-            items(trails, key = { "featured_${it.id}" }) { trail ->
+            itemsIndexed(trails, key = { _, t -> "featured_${t.id}" }) { index, trail ->
                 // Bundled entries are Commons file titles, resolved (and cached) off the main thread
                 var photo by remember(trail.id) { mutableStateOf<com.example.data.repository.TrailPhotoInfo?>(null) }
                 LaunchedEffect(trail.id) { photo = photoRepo.getPhotosForTrail(trail.id).firstOrNull() }
@@ -83,9 +85,10 @@ fun FeaturedTrailsSection(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     modifier = Modifier
+                        .staggeredAppear(index)
                         .width(240.dp)
                         .clip(CardShape)
-                        .clickable { onTrailClick(trail.id) }
+                        .springClickable(pressedScale = 0.98f) { onTrailClick(trail.id) }
                         .testTag("featured_card_${trail.id}")
                 ) {
                     TrailCardImageHeader(

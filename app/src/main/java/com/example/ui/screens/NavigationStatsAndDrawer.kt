@@ -280,6 +280,7 @@ fun NavigationBottomOrSideControlsAndStats(
                                 )
                                 Switch(
                                     checked = keepScreenOn,
+                                    thumbContent = com.example.ui.components.switchThumbIcon(keepScreenOn),
                                     onCheckedChange = com.example.ui.components.hapticToggle { viewModel.setKeepScreenOn(it) },
                                     modifier = Modifier.testTag("nav_keep_screen_on_switch")
                                 )
@@ -301,6 +302,7 @@ fun NavigationBottomOrSideControlsAndStats(
                                 )
                                 Switch(
                                     checked = voiceGuidance,
+                                    thumbContent = com.example.ui.components.switchThumbIcon(voiceGuidance),
                                     onCheckedChange = com.example.ui.components.hapticToggle { viewModel.setVoiceGuidance(it) },
                                     modifier = Modifier.testTag("nav_voice_guidance_switch")
                                 )

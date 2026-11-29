@@ -1,5 +1,6 @@
 package com.example.ui.screens.planner
 
+import com.example.ui.theme.springClickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -189,7 +190,7 @@ fun PlannerDaySummaryCard(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onCardClicked)
+            .springClickable(pressedScale = 0.98f, onClick = onCardClicked)
             .testTag("planner_day_card_${day.dayNumber}")
     ) {
         Column(

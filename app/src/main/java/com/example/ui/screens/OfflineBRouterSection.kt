@@ -269,6 +269,7 @@ internal fun OfflineBRouterDenmarkCard(
                     }
                     Switch(
                         checked = brouterState.wifiOnly,
+                        thumbContent = com.example.ui.components.switchThumbIcon(brouterState.wifiOnly),
                         onCheckedChange = com.example.ui.components.hapticToggle { viewModel.setBRouterWifiOnly(it) },
                         colors = SwitchDefaults.colors(checkedThumbColor = colorScheme.primary),
                         modifier = Modifier.testTag("switch_brouter_wifi_only")

@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.layout.ContentScale
@@ -60,14 +61,23 @@ fun rememberTrailHeroPhoto(trailId: String): State<TrailHeroPhoto?> {
 
 /** The photo filling the header, with its Wikimedia credit as a small overlay that opens Commons. */
 @Composable
-fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier) {
+fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier, collapseFraction: () -> Float = { 0f }) {
     val context = LocalContext.current
     Box(modifier = modifier.fillMaxSize().testTag("trail_detail_hero_photo")) {
         Image(
             bitmap = hero.bitmap.asImageBitmap(),
             contentDescription = hero.info.title,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+            // Style batch S4: gentle parallax – the photo zooms a little and drifts as the header collapses
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    val f = collapseFraction().coerceIn(0f, 1f)
+                    val s = 1f + 0.08f * f
+                    scaleX = s
+                    scaleY = s
+                    translationY = size.height * 0.12f * f
+                }
         )
         Surface(
             shape = RoundedCornerShape(topEnd = 8.dp),
