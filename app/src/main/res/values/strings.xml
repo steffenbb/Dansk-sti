@@ -73,20 +73,11 @@
     <string name="library_title">Mine ture</string>
     <string name="library_tab_plans">Planer</string>
     <string name="library_tab_routes">Ruter</string>
-    <string name="library_tab_points">Punkter</string>
-    <string name="library_tab_recordings">Optagelser</string>
     <string name="library_tab_offline">Offline</string>
     <string name="library_deleted_snackbar">Slettet</string>
     <string name="library_undo_action">Fortryd</string>
     <string name="snackbar_undo">Fortryd</string>
-    <string name="library_empty_plans">Du har ingen gemte turplaner endnu.</string>
     <string name="library_empty_plans_action">Planlæg ny tur</string>
-    <string name="library_empty_routes">Du har ingen gemte ruter endnu.</string>
-    <string name="library_empty_routes_action">Byg ny rute</string>
-    <string name="library_empty_points">Du har ingen gemte punkter på kortet endnu.</string>
-    <string name="library_empty_points_action">Åbn kortet</string>
-    <string name="library_empty_recordings">Ingen optagede vandrespor endnu.</string>
-    <string name="library_empty_recordings_action">Planlæg en tur</string>
     <string name="library_empty_offline">Ingen ruter eller kort er hentet til offline brug endnu.</string>
     <string name="library_empty_offline_action">Udforsk ruter</string>
 
@@ -1569,4 +1560,39 @@
     <string name="tip_trail_page_offline">Hent ruten, før du går – så virker kort og navigation også uden net.</string>
     <string name="tip_kort_layers">Brug lag-knappen øverst til højre for at vælge, hvad kortet viser.</string>
     <string name="planner_coach_skip">Spring over</string>
+    <string name="credit_natural_earth_subtitle">Danmarkskort på rutekortene</string>
+    <string name="credit_natural_earth_license">Fri brug (public domain)</string>
+    <string name="credit_natural_earth_desc">Danmarks kystlinje (1:50 m, forenklet), der viser hvor en rute ligger, før den er hentet.</string>
+    <string name="explore_sort_standard">Standard</string>
+    <string name="explore_sort_nearest">Nærmest</string>
+    <string name="explore_sort_shortest">Korteste</string>
+    <string name="explore_sort_longest">Længste</string>
+    <string name="explore_sort_most_shelters">Flest shelters</string>
+    <string name="explore_sort_name">A–Å</string>
+    <string name="explore_near_place_fmt">Nær %1$s</string>
+    <string name="explore_near_place_clear_cd">Fjern stedet</string>
+    <string name="explore_filters">Filtre</string>
+    <string name="explore_filters_count_fmt">Filtre (%1$d)</string>
+    <string name="explore_filters_reset">Nulstil</string>
+    <string name="explore_filters_trip_label">Turen</string>
+    <string name="explore_filters_overnight_label">Overnatning undervejs</string>
+    <string name="search_action_trails_near_here">Ruter nær her</string>
+    <string name="explore_section_featured">Udvalgte ruter</string>
+    <plurals name="explore_filters_show_results">
+        <item quantity="one">Vis %d rute</item>
+        <item quantity="other">Vis %d ruter</item>
+    </plurals>
+    <string name="library_tab_trips">Ture</string>
+    <string name="library_tab_places">Steder</string>
+    <string name="library_tab_history">Historik</string>
+    <string name="library_empty_all">Her samler du dine ture, ruter, steder og optagelser. Start med at planlægge en tur eller find en rute.</string>
+    <string name="library_empty_explore_action">Find en rute i Udforsk</string>
+    <string name="library_resume_title_fmt">Fortsæt %1$s</string>
+    <string name="library_resume_progress_fmt">Dag %1$d af %2$d · %3$s km tilbage</string>
+    <string name="library_resume_action">Fortsæt</string>
+    <string name="library_offline_summary_none">Offline-kort og -ruter</string>
+    <plurals name="library_offline_summary">
+        <item quantity="one">%1$d rute offline · %2$s</item>
+        <item quantity="other">%1$d ruter offline · %2$s</item>
+    </plurals>
 </resources>

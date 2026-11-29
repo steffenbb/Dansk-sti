@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.AddLocationAlt
 import androidx.compose.material.icons.filled.Cabin
 import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material.icons.filled.Forest
+import androidx.compose.material.icons.filled.Hiking
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Route
@@ -60,6 +61,8 @@ fun GroupedPlaceSearchDropdown(
     onRouteHere: (lat: Double, lng: Double, name: String) -> Unit,
     onAddAsPoint: (lat: Double, lng: Double, name: String) -> Unit,
     onShowOnMap: (lat: Double, lng: Double, name: String) -> Unit,
+    /** Udforsk only: "Ruter nær her" sorts the trail list by distance from the place (UX batch 3). */
+    onTrailsNearHere: ((lat: Double, lng: Double, name: String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     if (groupedResults.isEmpty) return
@@ -234,7 +237,9 @@ fun GroupedPlaceSearchDropdown(
                             showMapTestTag = "search_place_show_map_$idx",
                             onRouteHere = { onRouteHere(place.lat, place.lng, place.displayName) },
                             onAddAsPoint = { onAddAsPoint(place.lat, place.lng, place.displayName) },
-                            onShowOnMap = { onShowOnMap(place.lat, place.lng, place.displayName) }
+                            onShowOnMap = { onShowOnMap(place.lat, place.lng, place.displayName) },
+                            onTrailsNearHere = onTrailsNearHere?.let { cb -> { cb(place.lat, place.lng, place.displayName) } },
+                            trailsNearTestTag = "search_place_trails_near_$idx"
                         )
                     }
                 }
@@ -271,7 +276,9 @@ private fun PlaceActionButtonsRow(
     showMapTestTag: String,
     onRouteHere: () -> Unit,
     onAddAsPoint: () -> Unit,
-    onShowOnMap: () -> Unit
+    onShowOnMap: () -> Unit,
+    onTrailsNearHere: (() -> Unit)? = null,
+    trailsNearTestTag: String = ""
 ) {
     Row(
         modifier = Modifier
@@ -280,6 +287,28 @@ private fun PlaceActionButtonsRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        if (onTrailsNearHere != null) {
+            Button(
+                onClick = onTrailsNearHere,
+                shape = com.example.ui.theme.TileShape,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                modifier = Modifier
+                    .sizeIn(minHeight = 36.dp)
+                    .testTag(trailsNearTestTag)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Hiking,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = stringResource(R.string.search_action_trails_near_here),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
         Button(
             onClick = onRouteHere,
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),

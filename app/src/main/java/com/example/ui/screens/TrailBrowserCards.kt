@@ -62,7 +62,6 @@ import com.example.data.model.TrailDownloadProgress
 import com.example.data.model.TrailEntity
 import com.example.ui.components.EmptyStateView
 import com.example.ui.components.SkeletonLoadingList
-import com.example.ui.components.TrailGeometryThumbnail
 import com.example.ui.components.formatDanishElevationMeters
 import com.example.ui.components.formatDanishKm
 import com.example.ui.components.formatDownloadedDateDanish
@@ -197,43 +196,18 @@ fun TrailCard(
             .testTag(testTagOverride ?: "trail_card_${trail.id}")
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            firstPhotoState.value?.let { photo ->
-                TrailCardPhotoHeader(
-                    photo = photo,
-                    photoRepository = photoRepo,
-                    trailId = trail.id
-                )
-            }
-            Row(
+            // One 16:9 image area for every card (UX batch 3): the trail photo, or a map of Denmark
+            // with the trail's real route / bounding box while there is none (or it can't load)
+            TrailCardImageHeader(
+                trail = trail,
+                points = points,
+                photo = firstPhotoState.value,
+                photoRepository = photoRepo
+            )
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(Spacing.s4),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Map thumbnail drawn from trail geometry
-                val thumbnailPoints = remember(points, trail) {
-                    if (!points.isNullOrEmpty()) {
-                        points
-                    } else if (trail.bboxSouth != null && trail.bboxNorth != null && trail.bboxWest != null && trail.bboxEast != null) {
-                        listOf(
-                            GeoPointDto(trail.bboxSouth, trail.bboxWest),
-                            GeoPointDto((trail.bboxSouth + trail.bboxNorth) / 2.0, (trail.bboxWest + trail.bboxEast) / 2.0),
-                            GeoPointDto(trail.bboxNorth, trail.bboxEast)
-                        )
-                    } else {
-                        emptyList()
-                    }
-                }
-
-                TrailGeometryThumbnail(
-                    points = thumbnailPoints,
-                    modifier = Modifier.size(96.dp)
-                )
-
-            Spacer(modifier = Modifier.width(Spacing.s4))
-
-            Column(
-                modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(Spacing.s1)
             ) {
                 Row(
@@ -377,7 +351,6 @@ fun TrailCard(
                 }
             }
         }
-        }
     }
 }
 
@@ -485,17 +458,6 @@ fun DiscoveredHikingRouteCard(
             }
         }
     }
-}
-
-@Composable
-fun RouteThumbnailCanvas(
-    points: List<GeoPointDto>?,
-    modifier: Modifier = Modifier
-) {
-    TrailGeometryThumbnail(
-        points = points ?: emptyList(),
-        modifier = modifier
-    )
 }
 
 @Composable
@@ -770,4 +732,5 @@ internal fun TrailBrowserNearbySheet(
         }
     }
 }
+
 

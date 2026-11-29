@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +32,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cabin
@@ -45,11 +43,7 @@ import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -89,7 +83,6 @@ import com.example.ui.theme.DanskStiTheme
 import com.example.ui.theme.SheetTopShape
 import com.example.ui.theme.Spacing
 import com.example.ui.viewmodel.ExploreViewModel
-import com.example.ui.viewmodel.LengthFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -117,11 +110,7 @@ fun TrailBrowserScreen(
     val userLocation by viewModel.userLocation.collectAsState()
     val userLocationStaleMessage by viewModel.userLocationStaleMessage.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
-    val selectedRegion by viewModel.selectedRegion.collectAsState()
-    val lengthFilter by viewModel.lengthFilter.collectAsState()
-    val flerdagesOnly by viewModel.flerdagesOnly.collectAsState()
-    val sheltersUndervejs by viewModel.sheltersUndervejs.collectAsState()
-    val friTeltningOnly by viewModel.friTeltningOnly.collectAsState()
+    val featuredPhotoTrailIds = remember(context) { com.example.data.repository.TrailPhotoRepository(context).bundledPhotoTrailIds() }
     val shelterCounts by viewModel.shelterCounts.collectAsState()
     val friTeltningCounts by viewModel.friTeltningCounts.collectAsState()
     val trailMetrics by viewModel.trailMetrics.collectAsState()
@@ -142,10 +131,6 @@ fun TrailBrowserScreen(
     var isMapView by rememberSaveable { mutableStateOf(false) }
     var mapViewRef by remember { mutableStateOf<MapView?>(null) }
 
-    var showRegionMenu by remember { mutableStateOf(false) }
-    var showLengthMenu by remember { mutableStateOf(false) }
-
-    val regions = listOf("Alle", "Jylland", "Fyn & Øerne", "Sjælland & Lolland-Falster", "Bornholm")
 
     @SuppressLint("MissingPermission")
     fun refreshDeviceLocation(openNearbySpotsSheet: Boolean = false) {
@@ -468,183 +453,19 @@ fun TrailBrowserScreen(
                     isMapView = true
                     mapViewRef?.controller?.animateTo(GeoPoint(lat, lng), 13.0, 600L)
                 },
+                onTrailsNearHere = { lat, lng, name -> viewModel.showTrailsNearPlace(lat, lng, name) },
                 modifier = Modifier.padding(horizontal = Spacing.s4, vertical = Spacing.s1)
             )
         }
 
-        // Filter chips: Region, Længde, Flerdages, Shelters undervejs, Fri teltning
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.s4, vertical = Spacing.s2),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s2),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box {
-                val hasRegion = selectedRegion != null && selectedRegion != "Alle"
-                FilterChip(
-                    selected = hasRegion,
-                    onClick = com.example.ui.components.hapticClick { showRegionMenu = true },
-                    label = {
-                        Text(
-                            text = if (hasRegion) selectedRegion!! else stringResource(R.string.explore_filter_region),
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    },
-                    trailingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.ExpandMore,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    ),
-                    modifier = Modifier
-                        .sizeIn(minHeight = 48.dp)
-                        .testTag("filter_chip_region")
-                )
-                DropdownMenu(
-                    expanded = showRegionMenu,
-                    onDismissRequest = { showRegionMenu = false }
-                ) {
-                    regions.forEach { reg ->
-                        DropdownMenuItem(
-                            text = { Text(reg) },
-                            onClick = {
-                                viewModel.setSelectedRegion(if (reg == "Alle") null else reg)
-                                showRegionMenu = false
-                            },
-                            modifier = Modifier.testTag("filter_region_${reg.lowercase()}")
-                        )
-                    }
-                }
-            }
-
-            Box {
-                val hasLength = lengthFilter != LengthFilter.ALL
-                FilterChip(
-                    selected = hasLength,
-                    onClick = com.example.ui.components.hapticClick { showLengthMenu = true },
-                    label = {
-                        Text(
-                            text = if (hasLength) lengthFilter.label else stringResource(R.string.explore_filter_length),
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    },
-                    trailingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.ExpandMore,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    ),
-                    modifier = Modifier
-                        .sizeIn(minHeight = 48.dp)
-                        .testTag("filter_chip_length")
-                )
-                DropdownMenu(
-                    expanded = showLengthMenu,
-                    onDismissRequest = { showLengthMenu = false }
-                ) {
-                    LengthFilter.values().forEach { lf ->
-                        DropdownMenuItem(
-                            text = { Text(lf.label) },
-                            onClick = {
-                                viewModel.setLengthFilter(lf)
-                                showLengthMenu = false
-                            }
-                        )
-                    }
-                }
-            }
-
-            FilterChip(
-                selected = flerdagesOnly,
-                onClick = com.example.ui.components.hapticClick { viewModel.toggleFlerdagesOnly() },
-                label = {
-                    Text(
-                        text = stringResource(R.string.explore_filter_multiday),
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
-                modifier = Modifier
-                    .sizeIn(minHeight = 48.dp)
-                    .testTag("filter_chip_flerdages")
-            )
-
-            FilterChip(
-                selected = sheltersUndervejs,
-                onClick = com.example.ui.components.hapticClick { viewModel.toggleSheltersUndervejs() },
-                label = {
-                    Text(
-                        text = stringResource(R.string.explore_filter_shelters),
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
-                modifier = Modifier
-                    .sizeIn(minHeight = 48.dp)
-                    .testTag("filter_chip_shelters")
-            )
-
-            FilterChip(
-                selected = friTeltningOnly,
-                onClick = com.example.ui.components.hapticClick { viewModel.toggleFriTeltningOnly() },
-                label = {
-                    Text(
-                        text = stringResource(R.string.explore_filter_fri_teltning),
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ),
-                modifier = Modifier
-                    .sizeIn(minHeight = 48.dp)
-                    .testTag("filter_chip_fri_teltning")
-            )
-
-            FilterChip(
-                selected = showNearbySheet,
-                onClick = com.example.ui.components.hapticClick { requestLocationForDiscovery(openNearbySheet = true) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Default.MyLocation,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                },
-                label = {
-                    Text(
-                        text = stringResource(R.string.explore_section_near_you),
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.secondary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onSecondary
-                ),
-                modifier = Modifier
-                    .sizeIn(minHeight = 48.dp)
-                    .testTag("near_me_button")
-            )
-        }
+        // Region, Længde, Filtre (n), sort and "Tæt på dig" (UX batch 3)
+        ExploreFilterRow(
+            viewModel = viewModel,
+            showNearbySheet = showNearbySheet,
+            hasLocation = userLocation != null,
+            resultCount = trails.size,
+            onNearMe = { requestLocationForDiscovery(openNearbySheet = true) }
+        )
 
         // Main Content: Either Liste or Kort
         Box(
@@ -719,7 +540,11 @@ fun TrailBrowserScreen(
                                     onTrailClick(savedTrail.id)
                                 }
                             }
-                        }
+                        },
+                        // "Udvalgte ruter" only on the unfiltered list (UX batch 3)
+                        featuredTrails = if (searchQuery.isBlank() && trails.size == allTrails.size) {
+                            featuredTrails(allTrails, featuredPhotoTrailIds)
+                        } else emptyList()
                     )
                 }
             } else {

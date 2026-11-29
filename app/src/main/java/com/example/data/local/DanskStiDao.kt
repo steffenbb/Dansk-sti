@@ -135,6 +135,10 @@ interface DanskStiDao {
     @Query("SELECT * FROM trip_progress WHERE isCompleted = 1")
     fun getCompletedTripProgressFlow(): Flow<List<TripProgressEntity>>
 
+    /** The most recently active trip that isn't finished (Mine ture's "Fortsæt" card). */
+    @Query("SELECT * FROM trip_progress WHERE isCompleted = 0 ORDER BY lastActiveTimestamp DESC LIMIT 1")
+    fun getLatestUnfinishedTripProgressFlow(): Flow<TripProgressEntity?>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveTripProgress(progress: TripProgressEntity)
 

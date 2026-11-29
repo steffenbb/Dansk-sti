@@ -193,6 +193,15 @@ fun DataCreditsScreen(
             url = "https://commons.wikimedia.org/",
             icon = Icons.Default.Landscape,
             iconTint = colorScheme.primary
+        ),
+        DataCreditItem(
+            title = "Natural Earth",
+            subtitle = stringResource(R.string.credit_natural_earth_subtitle),
+            license = stringResource(R.string.credit_natural_earth_license),
+            description = stringResource(R.string.credit_natural_earth_desc),
+            url = "https://www.naturalearthdata.com/",
+            icon = Icons.Default.Map,
+            iconTint = colorScheme.primary
         )
     )
     val noBrowserText = stringResource(R.string.error_no_browser_found)

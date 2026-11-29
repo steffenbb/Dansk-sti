@@ -364,7 +364,10 @@ fun EmptyStateView(
     onAction: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     testTag: String = "empty_state_view",
-    actionTestTag: String = "empty_state_action_button"
+    actionTestTag: String = "empty_state_action_button",
+    secondaryActionLabel: String? = null,
+    onSecondaryAction: (() -> Unit)? = null,
+    secondaryActionTestTag: String = "empty_state_secondary_action_button"
 ) {
     val resolvedAction = onActionClick ?: onAction ?: {}
     Column(
@@ -410,6 +413,16 @@ fun EmptyStateView(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
+        }
+        if (secondaryActionLabel != null && onSecondaryAction != null) {
+            androidx.compose.material3.TextButton(
+                onClick = onSecondaryAction,
+                modifier = Modifier
+                    .heightIn(min = MinTouchTargetSize)
+                    .testTag(secondaryActionTestTag)
+            ) {
+                Text(text = secondaryActionLabel, style = MaterialTheme.typography.labelLarge)
+            }
         }
     }
 }
@@ -476,128 +489,6 @@ fun ErrorStateView(
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             }
-        }
-    }
-}
-
-/**
- * Map thumbnail of the trail drawn from its real geometry.
- */
-@Composable
-fun TrailGeometryThumbnail(
-    points: List<GeoPointDto>,
-    modifier: Modifier = Modifier,
-    isDark: Boolean = DanskStiTheme.isDark,
-    fallbackCenterLat: Double = 56.0,
-    fallbackCenterLng: Double = 10.5
-) {
-    val stiColors = DanskStiTheme.colors
-    val bgColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (isDark) 0.35f else 0.65f)
-    val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-    val routeColor = MaterialTheme.colorScheme.primary
-    val casingColor = stiColors.routeCasing
-    val startPinColor = stiColors.success
-    val endPinColor = stiColors.danger
-
-    Canvas(
-        modifier = modifier
-            .background(bgColor)
-    ) {
-        val w = size.width
-        val h = size.height
-        if (w <= 0f || h <= 0f) return@Canvas
-
-        // Topographic-inspired subtle contour arcs
-        val strokeThin = 1.dp.toPx()
-        for (i in 1..3) {
-            val y = h * (i / 4f)
-            drawLine(
-                color = gridColor,
-                start = Offset(0f, y),
-                end = Offset(w, y),
-                strokeWidth = strokeThin
-            )
-        }
-        for (i in 1..4) {
-            val x = w * (i / 5f)
-            drawLine(
-                color = gridColor,
-                start = Offset(x, 0f),
-                end = Offset(x, h),
-                strokeWidth = strokeThin
-            )
-        }
-
-        val validPoints = points.filter { it.lat in 53.0..59.0 && it.lng in 7.0..16.0 }
-        if (validPoints.size >= 2) {
-            val minLat = validPoints.minOf { it.lat }
-            val maxLat = validPoints.maxOf { it.lat }
-            val minLng = validPoints.minOf { it.lng }
-            val maxLng = validPoints.maxOf { it.lng }
-
-            val dLat = (maxLat - minLat).coerceAtLeast(0.005)
-            val dLng = (maxLng - minLng).coerceAtLeast(0.005)
-            val padX = w * 0.14f
-            val padY = h * 0.18f
-            val drawW = (w - 2 * padX).coerceAtLeast(10f)
-            val drawH = (h - 2 * padY).coerceAtLeast(10f)
-
-            val step = (validPoints.size / 120).coerceAtLeast(1)
-            val path = Path()
-            var firstOffset: Offset? = null
-            var lastOffset: Offset? = null
-
-            var idx = 0
-            while (idx < validPoints.size) {
-                val pt = validPoints[idx]
-                val nx = ((pt.lng - minLng) / dLng).toFloat().coerceIn(0f, 1f)
-                val ny = (1.0 - (pt.lat - minLat) / dLat).toFloat().coerceIn(0f, 1f)
-                val pos = Offset(padX + nx * drawW, padY + ny * drawH)
-                if (firstOffset == null) {
-                    firstOffset = pos
-                    path.moveTo(pos.x, pos.y)
-                } else {
-                    path.lineTo(pos.x, pos.y)
-                }
-                lastOffset = pos
-                idx += step
-            }
-            // Ensure final point is included
-            val lastPt = validPoints.last()
-            val endPos = Offset(
-                padX + ((lastPt.lng - minLng) / dLng).toFloat().coerceIn(0f, 1f) * drawW,
-                padY + (1.0 - (lastPt.lat - minLat) / dLat).toFloat().coerceIn(0f, 1f) * drawH
-            )
-            path.lineTo(endPos.x, endPos.y)
-            lastOffset = endPos
-
-            // Draw casing + trail line
-            drawPath(
-                path = path,
-                color = casingColor,
-                style = Stroke(width = 5.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-            )
-            drawPath(
-                path = path,
-                color = routeColor,
-                style = Stroke(width = 3.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-            )
-
-            // Start & End markers
-            firstOffset?.let { start ->
-                drawCircle(color = casingColor, radius = 5.5.dp.toPx(), center = start)
-                drawCircle(color = startPinColor, radius = 4.dp.toPx(), center = start)
-            }
-            lastOffset?.let { end ->
-                drawCircle(color = casingColor, radius = 5.5.dp.toPx(), center = end)
-                drawCircle(color = endPinColor, radius = 4.dp.toPx(), center = end)
-            }
-        } else {
-            // Single center marker when geometry is not yet synced
-            val center = Offset(w * 0.5f, h * 0.5f)
-            drawCircle(color = routeColor.copy(alpha = 0.25f), radius = 16.dp.toPx(), center = center)
-            drawCircle(color = casingColor, radius = 6.dp.toPx(), center = center)
-            drawCircle(color = routeColor, radius = 4.5.dp.toPx(), center = center)
         }
     }
 }

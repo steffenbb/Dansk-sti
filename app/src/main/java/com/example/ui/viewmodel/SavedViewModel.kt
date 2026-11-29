@@ -61,6 +61,9 @@ sealed class DeletedLibraryItem {
     data class OfflineTrail(val item: DownloadedTrailEntity) : DeletedLibraryItem()
 }
 
+/** A started, unfinished trip shown at the top of Mine ture. */
+data class ResumableTrip(val plan: TripPlanEntity, val progress: TripProgressEntity)
+
 class SavedViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app: DanskStiApp
@@ -81,6 +84,14 @@ class SavedViewModel(application: Application) : AndroidViewModel(application) {
     val completedPlanIds: StateFlow<Set<Long>> = dao.getCompletedTripProgressFlow()
         .map { list -> list.filter { it.isCompleted }.map { it.planId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+
+    /** The unfinished trip to continue, with its plan (UX batch 3). */
+    val resumableTrip: StateFlow<ResumableTrip?> = kotlinx.coroutines.flow.combine(
+        dao.getLatestUnfinishedTripProgressFlow(),
+        savedPlans
+    ) { progress, plans ->
+        progress?.let { p -> plans.firstOrNull { it.id == p.planId }?.let { ResumableTrip(it, p) } }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     // 2. Ruter (Saved trails + Custom routes)
     val savedTrails: StateFlow<List<TrailEntity>> = repository.getSavedTrails()

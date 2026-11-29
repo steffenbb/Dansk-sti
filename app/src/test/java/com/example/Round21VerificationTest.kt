@@ -2136,8 +2136,8 @@ class Round21VerificationTest {
         assertTrue(firstEntry.has("dogsNote"))
         assertTrue(firstEntry.has("officialUrl"))
 
-        // 2. Plain language strings & Optagelser empty-state action
-        assertEquals("Planlæg en tur", context.getString(R.string.library_empty_recordings_action))
+        // 2. Plain language strings & Mine ture's single empty state (UX batch 3 replaced the per-group ones)
+        assertEquals("Find en rute i Udforsk", context.getString(R.string.library_empty_explore_action))
         assertEquals(
             "Afmærkede vandreruter fra OpenStreetMap, som ikke er i kataloget",
             context.getString(R.string.explore_more_marked_routes_subtitle)

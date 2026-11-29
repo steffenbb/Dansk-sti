@@ -96,6 +96,13 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
     private val _friTeltningOnly = MutableStateFlow(false)
     val friTeltningOnly: StateFlow<Boolean> = _friTeltningOnly.asStateFlow()
 
+    // UX batch 3: sort order for "Alle ruter", and the searched place "Nærmest" measures from
+    private val _trailSort = MutableStateFlow(TrailSort.STANDARD)
+    val trailSort: StateFlow<TrailSort> = _trailSort.asStateFlow()
+
+    private val _sortPlace = MutableStateFlow<SortReference?>(null)
+    val sortPlace: StateFlow<SortReference?> = _sortPlace.asStateFlow()
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
@@ -398,7 +405,7 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
     }
 
     @Suppress("UNCHECKED_CAST")
-    val filteredTrails: StateFlow<List<TrailEntity>> = combine(
+    private val unsortedFilteredTrails = combine(
         allTrails,
         _searchQuery,
         _selectedRegion,
@@ -467,6 +474,24 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
             matchesQuery && matchesRegion && matchesLength && matchesFlerdages &&
                 matchesOvernightEnum && matchesSheltersChip && matchesFriTeltningChip
         }
+    }
+
+    /** The filtered trails in the chosen sort order (UX batch 3). */
+    val filteredTrails: StateFlow<List<TrailEntity>> = combine(
+        unsortedFilteredTrails,
+        _trailSort,
+        _sortPlace,
+        _userLocation,
+        _shelterCounts
+    ) { trails, sort, place, location, sCounts ->
+        val reference = place ?: location?.let { SortReference(it.first, it.second) }
+        TrailSorting.sort(
+            trails = trails,
+            sort = sort,
+            reference = reference,
+            kmOf = { com.example.data.repository.CatalogueLengths.effectiveKm(it, getApplication()) },
+            sheltersOf = { sCounts[it.id] ?: 0 }
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), com.example.data.local.PreseededData.getInitialTrails())
 
     val nearbyTrails: StateFlow<List<TrailEntity>> = combine(
@@ -620,6 +645,31 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
 
     fun toggleFriTeltningOnly() {
         _friTeltningOnly.value = !_friTeltningOnly.value
+    }
+
+    fun setTrailSort(sort: TrailSort) {
+        _trailSort.value = sort
+        if (sort != TrailSort.NEAREST) _sortPlace.value = null
+    }
+
+    /** "Ruter nær <sted>" from search: sort by distance from that place. */
+    fun showTrailsNearPlace(lat: Double, lng: Double, name: String) {
+        _sortPlace.value = SortReference(lat, lng, name)
+        _trailSort.value = TrailSort.NEAREST
+        _searchQuery.value = ""
+    }
+
+    fun clearSortPlace() {
+        _sortPlace.value = null
+        if (_userLocation.value == null) _trailSort.value = TrailSort.STANDARD
+    }
+
+    /** "Nulstil" in the Filtre sheet: the filters that live in the sheet. */
+    fun resetSheetFilters() {
+        _overnightFilter.value = OvernightFilter.ALL
+        _flerdagesOnly.value = false
+        _sheltersUndervejs.value = false
+        _friTeltningOnly.value = false
     }
 
     fun clearAllFilters() {

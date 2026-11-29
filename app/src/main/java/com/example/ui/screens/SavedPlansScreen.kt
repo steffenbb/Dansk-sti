@@ -1,9 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,24 +18,18 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Wifi
@@ -56,7 +48,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -71,7 +62,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -84,22 +74,22 @@ import com.example.data.model.TripPlanEntity
 import com.example.ui.components.EmptyStateView
 import com.example.ui.theme.CardShape
 import com.example.ui.theme.Spacing
-import com.example.ui.theme.TabularLabelStyle
 import com.example.ui.viewmodel.SavedViewModel
 import com.example.util.routing.BRouterSegments
 import kotlinx.coroutines.launch
 
+/** Mine ture's groups (UX batch 3). OFFLINE is opened from the offline summary row, not a chip. */
 enum class LibrarySegment(val titleRes: Int, val tag: String) {
-    PLANER(R.string.library_tab_plans, "library_tab_planer"),
-    RUTER(R.string.library_tab_routes, "library_tab_ruter"),
-    PUNKTER(R.string.library_tab_points, "library_tab_punkter"),
-    OPTAGELSER(R.string.library_tab_recordings, "library_tab_optagelser"),
+    TURE(R.string.library_tab_trips, "library_tab_ture"),
+    STEDER(R.string.library_tab_places, "library_tab_steder"),
+    HISTORIK(R.string.library_tab_history, "library_tab_historik"),
     OFFLINE(R.string.library_tab_offline, "library_tab_offline")
 }
 
 /**
  * Mine ture (library):
- * - Segmented: Planer, Ruter, Punkter, Optagelser, Offline.
+ * - A "Fortsæt" card for a started trip, an offline summary row, then the groups Ture (plans and
+ *   routes), Steder (points) and Historik (recordings); empty groups are hidden.
  * - Each item opens in the planner or on the map.
  * - Swipe to delete with "Fortryd" snackbar.
  */
@@ -135,6 +125,8 @@ fun SavedPlansScreen(
     val brouterState by viewModel.brouterState.collectAsState()
     val isDownloading by viewModel.isDownloading.collectAsState()
     val downloadProgressText by viewModel.downloadProgressText.collectAsState()
+    val resumableTrip by viewModel.resumableTrip.collectAsState()
+    val liveNavState by com.example.service.NavigationTrackingService.liveState.collectAsState()
 
     var activePackingListPlan by remember { mutableStateOf<TripPlanEntity?>(null) }
     var activeDiaryTarget by remember { mutableStateOf<com.example.data.model.RecordedDayStatEntity?>(null) }
@@ -143,7 +135,7 @@ fun SavedPlansScreen(
     var pendingCascadeDeleteRoute by remember { mutableStateOf<com.example.data.model.CustomRouteEntity?>(null) }
     var pendingCascadeDeletePlan by remember { mutableStateOf<TripPlanEntity?>(null) }
 
-    var selectedSegmentIndex by rememberSaveable { mutableIntStateOf(initialSegmentIndex.coerceIn(0, 4)) }
+    var selectedSegmentIndex by rememberSaveable { mutableIntStateOf(initialSegmentIndex.coerceIn(0, LibrarySegment.values().lastIndex)) }
     val segments = LibrarySegment.values()
     var isSegmentsExpanded by remember { mutableStateOf(false) }
 
@@ -186,6 +178,19 @@ fun SavedPlansScreen(
         }
     }
 
+    val segmentCounts = mapOf(
+        LibrarySegment.TURE to savedPlans.size + customRoutes.size + savedTrails.size,
+        LibrarySegment.STEDER to customWaypoints.size,
+        LibrarySegment.HISTORIK to recordedDays.size
+    )
+    val libraryIsEmpty = segmentCounts.values.all { it == 0 }
+    // A group that empties (e.g. last item deleted) falls back to the first group with content
+    val selectedSegment = segments[selectedSegmentIndex].let { sel ->
+        if (sel != LibrarySegment.OFFLINE && (segmentCounts[sel] ?: 0) == 0) {
+            segmentCounts.entries.firstOrNull { it.value > 0 }?.key ?: sel
+        } else sel
+    }
+
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         modifier = modifier
@@ -200,7 +205,8 @@ fun SavedPlansScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
+            // Only once there is something in the library; the empty state has its own actions
+            if (!libraryIsEmpty) FloatingActionButton(
                 onClick = onCreateNewCustomRoute,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -246,92 +252,93 @@ fun SavedPlansScreen(
             }
             com.example.ui.components.OfflineBanner(visible = !isDeviceOnline)
 
-            // Segmented bar: Planer, Ruter, Punkter, Optagelser, Offline
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.s4, vertical = Spacing.s2),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s2),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                segments.forEachIndexed { index, seg ->
-                    val isSelected = selectedSegmentIndex == index
-                    val countBadge = when (seg) {
-                        LibrarySegment.PLANER -> savedPlans.size
-                        LibrarySegment.RUTER -> customRoutes.size + savedTrails.size
-                        LibrarySegment.PUNKTER -> customWaypoints.size
-                        LibrarySegment.OPTAGELSER -> recordedDays.size
-                        LibrarySegment.OFFLINE -> downloadedTrails.size
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
-                        ),
-                        modifier = Modifier
-                            .sizeIn(minHeight = 48.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .clickable { selectedSegmentIndex = index }
-                            .testTag(seg.tag)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = stringResource(seg.titleRes),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                            )
-                            if (countBadge > 0) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant
-                                ) {
-                                    Text(
-                                        text = countBadge.toString(),
-                                        style = TabularLabelStyle,
-                                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                    )
-                                }
-                            }
-                        }
+            // Groups with content, as chips with counts
+            if (!libraryIsEmpty) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = Spacing.s4, vertical = Spacing.s2),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s2),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    segments.filter { it != LibrarySegment.OFFLINE && (segmentCounts[it] ?: 0) > 0 }.forEach { seg ->
+                        LibrarySegmentChip(
+                            seg = seg,
+                            count = segmentCounts[seg] ?: 0,
+                            isSelected = selectedSegment == seg,
+                            onClick = { selectedSegmentIndex = seg.ordinal }
+                        )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(Spacing.s2))
+            Spacer(modifier = Modifier.height(Spacing.s1))
+
+            // The "Fortsæt" card and the offline row scroll with each list, so small screens keep
+            // the full height for the list itself
+            val resumeTripToShow = resumableTrip?.takeIf { trip ->
+                // The bottom bar already shows a trip that is being tracked
+                !(liveNavState.isTracking && liveNavState.planId == trip.plan.id)
+            }
+            val libraryHeaderItems: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+                resumeTripToShow?.let { trip ->
+                    item(key = "resume_trip") {
+                        ResumeTripCard(trip = trip, onContinue = { onStartNavigation(trip.plan.id) })
+                    }
+                }
+                item(key = "offline_summary") {
+                    OfflineSummaryRow(
+                        count = downloadedTrails.size,
+                        totalBytes = downloadedTrails.sumOf { it.sizeBytes },
+                        selected = selectedSegment == LibrarySegment.OFFLINE,
+                        onClick = {
+                            selectedSegmentIndex = if (selectedSegment == LibrarySegment.OFFLINE) LibrarySegment.TURE.ordinal else LibrarySegment.OFFLINE.ordinal
+                        }
+                    )
+                }
+            }
 
             // Segment Content
-            when (segments[selectedSegmentIndex]) {
-                LibrarySegment.PLANER -> {
-                    if (savedPlans.isEmpty()) {
-                        EmptyStateView(
-                            icon = Icons.Default.CalendarMonth,
-                            sentence = stringResource(R.string.library_empty_plans),
-                            actionLabel = stringResource(R.string.library_empty_plans_action),
-                            onAction = onCreateNewCustomRoute,
-                            actionTestTag = "empty_plans_action_button",
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .testTag("library_plans_list"),
-                            contentPadding = PaddingValues(
-                                start = Spacing.s4,
-                                end = Spacing.s4,
-                                bottom = 96.dp
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.s3)
-                        ) {
+            when {
+                selectedSegment != LibrarySegment.OFFLINE && libraryIsEmpty -> {
+                    // One clear start for a new user (UX batch 3)
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = Spacing.s4),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s3)
+                    ) {
+                        libraryHeaderItems()
+                        item(key = "library_empty") {
+                    EmptyStateView(
+                        icon = Icons.Default.Route,
+                        sentence = stringResource(R.string.library_empty_all),
+                        actionLabel = stringResource(R.string.library_empty_plans_action),
+                        onAction = onCreateNewCustomRoute,
+                        actionTestTag = "empty_plans_action_button",
+                        secondaryActionLabel = stringResource(R.string.library_empty_explore_action),
+                        onSecondaryAction = onExploreTrails,
+                        secondaryActionTestTag = "empty_library_explore_button"
+                    )
+                        }
+                    }
+                }
+
+                selectedSegment == LibrarySegment.TURE -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .testTag("library_plans_list"),
+                        contentPadding = PaddingValues(
+                            start = Spacing.s4,
+                            end = Spacing.s4,
+                            bottom = 96.dp
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s3)
+                    ) {
+                        libraryHeaderItems()
+                        if (savedPlans.isNotEmpty()) {
+                        item(key = "header_plans") { LibrarySectionHeader(stringResource(R.string.library_tab_plans)) }
                             items(savedPlans, key = { "plan_${it.id}" }) { plan ->
                                 androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
                                 val hasOfflinePlan = downloadedTrails.any { it.trailId == "plan:${plan.id}" }
@@ -373,31 +380,9 @@ fun SavedPlansScreen(
                                 }
                             }
                         }
-                    }
-                }
-
-                LibrarySegment.RUTER -> {
-                    if (customRoutes.isEmpty() && savedTrails.isEmpty()) {
-                        EmptyStateView(
-                            icon = Icons.Default.Route,
-                            sentence = stringResource(R.string.library_empty_routes),
-                            actionLabel = stringResource(R.string.library_empty_routes_action),
-                            onAction = onExploreTrails,
-                            actionTestTag = "empty_routes_action_button",
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .testTag("library_routes_list"),
-                            contentPadding = PaddingValues(
-                                start = Spacing.s4,
-                                end = Spacing.s4,
-                                bottom = 96.dp
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.s3)
-                        ) {
+                        if (customRoutes.isNotEmpty() || savedTrails.isNotEmpty()) {
+                        item(key = "header_routes") { LibrarySectionHeader(stringResource(R.string.library_tab_routes)) }
+                        }
                             items(customRoutes, key = { "custom_${it.id}" }) { route ->
                                 androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
                                 val offlineItem = downloadedTrails.find { it.trailId == "route:${route.id}" }
@@ -455,32 +440,22 @@ fun SavedPlansScreen(
                                 }
                                 }
                             }
-                        }
                     }
                 }
 
-                LibrarySegment.PUNKTER -> {
-                    if (customWaypoints.isEmpty()) {
-                        EmptyStateView(
-                            icon = Icons.Default.Place,
-                            sentence = stringResource(R.string.library_empty_points),
-                            actionLabel = stringResource(R.string.library_empty_points_action),
-                            onAction = onOpenMap,
-                            actionTestTag = "empty_points_action_button",
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .testTag("library_points_list"),
-                            contentPadding = PaddingValues(
-                                start = Spacing.s4,
-                                end = Spacing.s4,
-                                bottom = 96.dp
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.s3)
-                        ) {
+                selectedSegment == LibrarySegment.STEDER -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .testTag("library_points_list"),
+                        contentPadding = PaddingValues(
+                            start = Spacing.s4,
+                            end = Spacing.s4,
+                            bottom = 96.dp
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s3)
+                    ) {
+                        libraryHeaderItems()
                             items(customWaypoints, key = { "wp_${it.id}" }) { wp ->
                                 androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
                                 SwipeToDeleteWrapper(
@@ -505,32 +480,22 @@ fun SavedPlansScreen(
                                 }
                                 }
                             }
-                        }
                     }
                 }
 
-                LibrarySegment.OPTAGELSER -> {
-                    if (recordedDays.isEmpty()) {
-                        EmptyStateView(
-                            icon = Icons.Default.FiberManualRecord,
-                            sentence = stringResource(R.string.library_empty_recordings),
-                            actionLabel = stringResource(R.string.library_empty_recordings_action),
-                            onAction = onCreateNewCustomRoute,
-                            actionTestTag = "empty_recordings_action_button",
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .testTag("library_recordings_list"),
-                            contentPadding = PaddingValues(
-                                start = Spacing.s4,
-                                end = Spacing.s4,
-                                bottom = 96.dp
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.s3)
-                        ) {
+                selectedSegment == LibrarySegment.HISTORIK -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .testTag("library_recordings_list"),
+                        contentPadding = PaddingValues(
+                            start = Spacing.s4,
+                            end = Spacing.s4,
+                            bottom = 96.dp
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.s3)
+                    ) {
+                        libraryHeaderItems()
                             items(recordedDays, key = { "rec_${it.planId}_${it.dayNumber}" }) { rec ->
                                 androidx.compose.foundation.layout.Box(Modifier.animateItem()) {
                                 SwipeToDeleteWrapper(
@@ -553,11 +518,10 @@ fun SavedPlansScreen(
                                 }
                                 }
                             }
-                        }
                     }
                 }
 
-                LibrarySegment.OFFLINE -> {
+                else -> {
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxSize()
@@ -569,6 +533,7 @@ fun SavedPlansScreen(
                         ),
                         verticalArrangement = Arrangement.spacedBy(Spacing.s3)
                     ) {
+                        libraryHeaderItems()
                         if (isDownloading) {
                             item(key = "trail_downloading_banner") {
                                 Card(

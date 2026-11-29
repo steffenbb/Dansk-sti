@@ -101,7 +101,8 @@ internal fun TrailBrowserListContent(
     onRequestLocation: () -> Unit,
     onToggleBookmark: (String) -> Unit,
     onTrailClick: (String) -> Unit,
-    onDownloadDiscoveredRoute: (DiscoveredHikingRouteDto) -> Unit
+    onDownloadDiscoveredRoute: (DiscoveredHikingRouteDto) -> Unit,
+    featuredTrails: List<TrailEntity> = emptyList()
 ) {
     // Read the daily target once for every trail card in the list (UI audit: was one settings collector per card)
     val listSettingsContext = androidx.compose.ui.platform.LocalContext.current
@@ -130,6 +131,9 @@ internal fun TrailBrowserListContent(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s4),
                 verticalArrangement = Arrangement.spacedBy(Spacing.s4)
             ) {
+                if (featuredTrails.isNotEmpty()) item(key = "section_featured", span = { GridItemSpan(maxLineSpan) }) {
+                    FeaturedTrailsSection(trails = featuredTrails, onTrailClick = onTrailClick)
+                }
                 item(key = "section_near_you_header", span = { GridItemSpan(maxLineSpan) }) {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s1)) {
                         Text(
@@ -380,6 +384,9 @@ internal fun TrailBrowserListContent(
                 ),
                 verticalArrangement = Arrangement.spacedBy(Spacing.s4)
             ) {
+                if (featuredTrails.isNotEmpty()) item(key = "section_featured") {
+                    FeaturedTrailsSection(trails = featuredTrails, onTrailClick = onTrailClick)
+                }
                 item(key = "section_near_you_header") {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s1)) {
                         Text(

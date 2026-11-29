@@ -44,6 +44,25 @@ class TrailPhotoRepository(private val context: Context) {
         }
     }
 
+    /** Trail ids with bundled photos, in the catalogue's order (UX batch 3: "Udvalgte ruter"). */
+    fun bundledPhotoTrailIds(): List<String> = try {
+        val jsonText = context.assets.open(ASSET_PATH).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        parseBundledPhotoTrailIds(jsonText)
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    fun parseBundledPhotoTrailIds(jsonText: String): List<String> = try {
+        val trailsArr = JSONObject(jsonText).optJSONArray("trails")
+        if (trailsArr == null) emptyList() else (0 until trailsArr.length()).mapNotNull { i ->
+            val obj = trailsArr.optJSONObject(i) ?: return@mapNotNull null
+            val hasPhotos = (obj.optJSONArray("photos")?.length() ?: 0) > 0
+            obj.optString("id").takeIf { it.isNotBlank() && hasPhotos }
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
     /**
      * Reads bundled `trail_photos.json` asset for explicit Wikimedia Commons `"File:..."` titles.
      */
