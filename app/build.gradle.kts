@@ -13,8 +13,8 @@ android {
     applicationId = "com.aistudio.dansksti.hktvwp"
     minSdk = 24
     targetSdk = 36
-    versionCode = 29
-    versionName = "29.02"
+    versionCode = 30
+    versionName = "30.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
