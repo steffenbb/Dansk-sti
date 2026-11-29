@@ -303,14 +303,28 @@ fun PlannerBottomSheet(
                 pathShareLabel
             )
 
-            Text(
-                text = peekSummaryText,
-                style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("route_summary_text")
-            )
+            if (visibleWaypoints.size >= 2) {
+                Text(
+                    text = peekSummaryText,
+                    style = com.example.ui.theme.TabularLabelStyle.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("route_summary_text")
+                )
+            } else {
+                // UX batch 4: no "0,0 km · Sti: ukendt" before there is a route; say what to do instead
+                Text(
+                    text = stringResource(
+                        if (visibleWaypoints.isEmpty()) R.string.planner_empty_hint_first_point else R.string.planner_empty_hint_next_point
+                    ),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("planner_empty_hint")
+                )
+            }
 
             FlowRow(
                 modifier = Modifier

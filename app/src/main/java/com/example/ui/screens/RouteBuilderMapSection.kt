@@ -466,59 +466,62 @@ internal fun RouteBuilderFloatingToolbar(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canUndo) 0.7f else 0.3f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable(enabled = uiState.canUndo) { viewModel.undo() }
-                    .testTag("btn_undo")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+            // Fortryd/Gendan appear once there is history (UX batch 4)
+            if (uiState.canUndo || uiState.canRedo) {
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canUndo) 0.7f else 0.3f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable(enabled = uiState.canUndo) { viewModel.undo() }
+                        .testTag("btn_undo")
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Undo,
-                        contentDescription = stringResource(R.string.planner_tool_undo),
-                        tint = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.planner_tool_undo),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Undo,
+                            contentDescription = stringResource(R.string.planner_tool_undo),
+                            tint = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.planner_tool_undo),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (uiState.canUndo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                 }
-            }
 
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canRedo) 0.7f else 0.3f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable(enabled = uiState.canRedo) { viewModel.redo() }
-                    .testTag("btn_redo")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (uiState.canRedo) 0.7f else 0.3f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable(enabled = uiState.canRedo) { viewModel.redo() }
+                        .testTag("btn_redo")
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Redo,
-                        contentDescription = stringResource(R.string.planner_tool_redo),
-                        tint = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.planner_tool_redo),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Redo,
+                            contentDescription = stringResource(R.string.planner_tool_redo),
+                            tint = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.planner_tool_redo),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (uiState.canRedo) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                 }
             }
 
@@ -553,117 +556,120 @@ internal fun RouteBuilderFloatingToolbar(
                 }
             }
 
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = if (uiState.isReverse) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.reverseRoute() }
-                    .testTag("btn_reverse_route")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+            // Route tools appear once there are two points (UX batch 4)
+            if (visibleWaypoints.size >= 2) {
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = if (uiState.isReverse) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.reverseRoute() }
+                        .testTag("btn_reverse_route")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.SwapVert,
-                        contentDescription = stringResource(R.string.planner_tool_reverse),
-                        tint = if (uiState.isReverse) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.planner_tool_reverse),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (uiState.isReverse) FontWeight.Bold else FontWeight.Medium,
-                        color = if (uiState.isReverse) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SwapVert,
+                            contentDescription = stringResource(R.string.planner_tool_reverse),
+                            tint = if (uiState.isReverse) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.planner_tool_reverse),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (uiState.isReverse) FontWeight.Bold else FontWeight.Medium,
+                            color = if (uiState.isReverse) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
-            }
 
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.closeRouteLoop() }
-                    .testTag("btn_close_route_loop")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.closeRouteLoop() }
+                        .testTag("btn_close_route_loop")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Loop,
-                        contentDescription = stringResource(R.string.planner_menu_close_loop),
-                        tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.planner_menu_close_loop),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Loop,
+                            contentDescription = stringResource(R.string.planner_menu_close_loop),
+                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.planner_menu_close_loop),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                 }
-            }
 
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.appendOutAndBack() }
-                    .testTag("btn_out_and_back")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (visibleWaypoints.size >= 2) 0.7f else 0.3f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable(enabled = visibleWaypoints.size >= 2) { viewModel.appendOutAndBack() }
+                        .testTag("btn_out_and_back")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.AltRoute,
-                        contentDescription = stringResource(R.string.planner_menu_out_and_back),
-                        tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.planner_menu_out_and_back),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AltRoute,
+                            contentDescription = stringResource(R.string.planner_menu_out_and_back),
+                            tint = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.planner_menu_out_and_back),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (visibleWaypoints.size >= 2) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                 }
-            }
 
-            Surface(
-                shape = com.example.ui.theme.CardShape,
-                color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(com.example.ui.theme.CardShape)
-                    .clickable { viewModel.toggleOvernightTool() }
-                    .testTag("btn_overnight_tool")
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Surface(
+                    shape = com.example.ui.theme.CardShape,
+                    color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(com.example.ui.theme.CardShape)
+                        .clickable { viewModel.toggleOvernightTool() }
+                        .testTag("btn_overnight_tool")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.NightShelter,
-                        contentDescription = stringResource(R.string.nav_next_overnight),
-                        tint = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.nav_next_overnight),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (uiState.isOvernightToolActive) FontWeight.Bold else FontWeight.Medium,
-                        color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.NightShelter,
+                            contentDescription = stringResource(R.string.nav_next_overnight),
+                            tint = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.nav_next_overnight),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (uiState.isOvernightToolActive) FontWeight.Bold else FontWeight.Medium,
+                            color = if (uiState.isOvernightToolActive) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                 }
             }
 

@@ -120,7 +120,8 @@ class FixRound3Part3Test {
         // Re-invoking with identical data does not recreate markers
         val poisOverlayAfter = manager.getOverlay(MapLayersOverlayManager.KEY_POIS)
         assertTrue(poisOverlayBefore === poisOverlayAfter)
-        assertEquals(PoiClusterOverlay.CLUSTER_BELOW_ZOOM, 13.0, 0.001)
+        // UX batch 4: type icons from zoom 12 (was 13)
+        assertEquals(PoiClusterOverlay.CLUSTER_BELOW_ZOOM, 12.0, 0.001)
     }
 
     /**

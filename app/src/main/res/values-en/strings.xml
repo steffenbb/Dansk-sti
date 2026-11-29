@@ -133,7 +133,7 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Calculating trail route…</string>
-    <string name="planner_sheet_chip_map">Map</string>
+    <string name="planner_sheet_chip_map">Route</string>
     <string name="planner_sheet_chip_days">Days</string>
     <string name="planner_sheet_chip_details">Details</string>
     <string name="planner_sheet_toggle_cd">Toggle route sheet height</string>
@@ -1573,4 +1573,6 @@ Sent from Dansk Sti</string>
         <item quantity="one">%1$d route offline · %2$s</item>
         <item quantity="other">%1$d routes offline · %2$s</item>
     </plurals>
+    <string name="planner_empty_hint_first_point">Tap the map to set your first point – or choose Loop or Nearest.</string>
+    <string name="planner_empty_hint_next_point">Tap the map to set the next point.</string>
 </resources>

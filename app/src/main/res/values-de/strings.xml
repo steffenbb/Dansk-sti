@@ -133,7 +133,7 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Route entlang von Wegen wird berechnet…</string>
-    <string name="planner_sheet_chip_map">Karte</string>
+    <string name="planner_sheet_chip_map">Route</string>
     <string name="planner_sheet_chip_days">Tage</string>
     <string name="planner_sheet_chip_details">Details</string>
     <string name="planner_sheet_toggle_cd">Höhe des Routenblatts umschalten</string>
@@ -1573,4 +1573,6 @@ Gesendet von Dansk Sti</string>
         <item quantity="one">%1$d Route offline · %2$s</item>
         <item quantity="other">%1$d Routen offline · %2$s</item>
     </plurals>
+    <string name="planner_empty_hint_first_point">Tippe auf die Karte, um deinen ersten Punkt zu setzen – oder wähle Rundtour oder Nächste.</string>
+    <string name="planner_empty_hint_next_point">Tippe auf die Karte, um den nächsten Punkt zu setzen.</string>
 </resources>

@@ -79,7 +79,7 @@ class Stress1MapAndPoiRenderingTest {
         val highZoomClusters = overlay.lastFrameClustersDrawn
         val highZoomSingles = overlay.lastFrameSinglePoisDrawn
         println("Stress1 high-zoom (14.5): clusters=$highZoomClusters, singles=$highZoomSingles")
-        assertEquals("At zoom >= 13.0 there must be 0 clusters drawn", 0, highZoomClusters)
+        assertEquals("At zoom >= 12.0 there must be 0 clusters drawn", 0, highZoomClusters)
         assertTrue("At zoom 14.5 viewport culling must draw only visible subset of 1000 POIs (got $highZoomSingles)", highZoomSingles in 1..400)
 
         // Stress test 50,000-point route projection via CoarseRouteIndex
@@ -293,7 +293,12 @@ class Stress1MapAndPoiRenderingTest {
             )
             assertTrue("Expected routes drawn > 0 at zoom ${zoomLevel.toInt()}", routesDrawn > 0)
             assertTrue("Expected vertices drawn > 0 at zoom ${zoomLevel.toInt()}", verticesDrawn > 0)
-            assertTrue("Expected POI clusters or single POIs drawn > 0 at zoom ${zoomLevel.toInt()}", (clustersDrawn + singlesDrawn) > 0)
+            if (zoomLevel < com.example.ui.navigation.PoiClusterOverlay.HIDE_BELOW_ZOOM) {
+                // UX batch 4: the country view shows trails, not POI bubbles
+                assertEquals("No POIs at country zoom ${zoomLevel.toInt()}", 0, clustersDrawn + singlesDrawn)
+            } else {
+                assertTrue("Expected POI clusters or single POIs drawn > 0 at zoom ${zoomLevel.toInt()}", (clustersDrawn + singlesDrawn) > 0)
+            }
         }
 
         runCombinedBenchmark(7.0, 54.4, 58.0, 7.8, 15.5)

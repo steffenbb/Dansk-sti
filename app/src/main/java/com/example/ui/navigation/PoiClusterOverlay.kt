@@ -25,8 +25,10 @@ typealias PoiItem = MapPoiItem
 /**
  * Unified Clustered Layer for Dansk Sti (Requirement A):
  * - Shelters, fri teltning, water, toilets, shops, transit, and my points in one clustered layer.
- * - Below zoom 13 (CLUSTER_BELOW_ZOOM = 13.0): groups markers into a 60 dp grid and draws circle with count; tap zooms in.
- * - At zoom 13+: shows individual icons (32 dp, white circle background, type-specific color).
+ * - Below zoom 9 (HIDE_BELOW_ZOOM): only the user's own points; the country view shows the map and trails
+ *   instead of hundreds of bubbles (UX batch 4).
+ * - Below zoom 12 (CLUSTER_BELOW_ZOOM): groups markers into a 60 dp grid and draws a quiet count disc; tap zooms in.
+ * - At zoom 12+: shows individual icons (32 dp, white circle background, type-specific color).
  * - Selected marker grows to 40 dp (animated, UI audit batch 4).
  */
 class PoiClusterOverlay(
@@ -44,7 +46,13 @@ class PoiClusterOverlay(
     }
 
     companion object {
-        const val CLUSTER_BELOW_ZOOM = 13.0
+        const val CLUSTER_BELOW_ZOOM = 12.0
+        /** UX batch 4: places appear from regional zoom; the user's own points are always shown. */
+        const val HIDE_BELOW_ZOOM = 9.0
+
+        /** The items drawn at [zoom]. */
+        internal fun visibleAt(zoom: Double, items: List<MapPoiItem>): List<MapPoiItem> =
+            if (zoom < HIDE_BELOW_ZOOM) items.filter { it.type == "my_point" } else items
         /** UI audit batch 4: the selected marker grows from 32 to 40 dp over this time, with a slight overshoot. */
         const val SELECT_ANIM_MS = 150L
     }
@@ -134,13 +142,14 @@ class PoiClusterOverlay(
         synchronized(this) {
             activeClusters.clear()
             activeSingleItems.clear()
+            val drawItems = visibleAt(zoom, poiItems)
 
             if (zoom < CLUSTER_BELOW_ZOOM) {
                 // Below zoom 13: Group into a ~60 dp grid
                 val gridSizePx = 60f * density
                 gridBuckets.clear()
 
-                for (poi in poiItems) {
+                for (poi in drawItems) {
                     scratchGeoPoint.setCoords(poi.lat, poi.lng)
                     projection.toPixels(scratchGeoPoint, tempPoint)
                     val px = tempPoint.x.toFloat()
@@ -193,7 +202,7 @@ class PoiClusterOverlay(
                 }
             } else {
                 // At zoom 13+: Show individual icons (32 dp, selected 40 dp)
-                for (poi in poiItems) {
+                for (poi in drawItems) {
                     scratchGeoPoint.setCoords(poi.lat, poi.lng)
                     projection.toPixels(scratchGeoPoint, tempPoint)
                     val px = tempPoint.x.toFloat()

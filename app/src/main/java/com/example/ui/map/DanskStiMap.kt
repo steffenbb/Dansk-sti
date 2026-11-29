@@ -168,6 +168,8 @@ fun DanskStiMap(
     onMapReady: ((MapView) -> Unit)? = null,
     updateOverlaysKey: Any? = Unit,
     onUpdateOverlays: ((mapView: MapView, overlayManager: MapLayersOverlayManager, isDarkMap: Boolean) -> Unit)? = null,
+    /** Extra buttons under the standard map buttons (Kort: 112 / SOS, UX batch 4). */
+    extraControls: (@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit)? = null,
     overlayContent: (@Composable BoxScope.(isDarkMap: Boolean, layersState: MapLayersState) -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -591,6 +593,7 @@ fun DanskStiMap(
                 layersButtonTestTag = layersButtonTestTag,
                 compassButtonTestTag = compassButtonTestTag,
                 myLocationButtonTestTag = myLocationButtonTestTag,
+                extraControls = extraControls,
                 currentBearing = currentBearing,
                 isRequestingCurrentLocation = liveLocationState.isRequestingCurrentLocation,
                 onOpenLayersSheet = { showLayersSheet = true },

@@ -147,6 +147,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
     layersButtonTestTag: String,
     compassButtonTestTag: String,
     myLocationButtonTestTag: String,
+    extraControls: (@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit)? = null,
     currentBearing: Float,
     isRequestingCurrentLocation: Boolean,
     onOpenLayersSheet: () -> Unit,
@@ -227,6 +228,7 @@ internal fun BoxScope.DanskStiMapStandardButtonsColumn(
                 )
             }
         }
+        extraControls?.invoke(this)
     }
 }
 

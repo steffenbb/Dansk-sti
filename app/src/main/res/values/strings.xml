@@ -156,7 +156,7 @@
     <string name="elevation_slope_medium" formatted="false">3–8%</string>
     <string name="elevation_slope_high" formatted="false">&gt; 8%</string>
     <string name="planner_calculating_route">Beregner rute langs stier…</string>
-    <string name="planner_sheet_chip_map">Kort</string>
+    <string name="planner_sheet_chip_map">Rute</string>
     <string name="planner_sheet_chip_days">Dage</string>
     <string name="planner_sheet_chip_details">Detaljer</string>
     <string name="planner_sheet_toggle_cd">Skift højde på ruteark</string>
@@ -1595,4 +1595,6 @@
         <item quantity="one">%1$d rute offline · %2$s</item>
         <item quantity="other">%1$d ruter offline · %2$s</item>
     </plurals>
+    <string name="planner_empty_hint_first_point">Tryk på kortet for at sætte dit første punkt – eller vælg Rundtur eller Nærmeste.</string>
+    <string name="planner_empty_hint_next_point">Tryk på kortet for at sætte næste punkt.</string>
 </resources>

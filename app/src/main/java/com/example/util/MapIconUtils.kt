@@ -202,57 +202,59 @@ object MapIconUtils {
     }
 
     /**
-     * Draws a clustered count circle (below zoom 12).
+     * Draws a cluster count (below zoom 12) as a quiet white disc with a thin green outline and a
+     * green number, so clusters don't dominate the map (UX batch 4).
      */
     fun getClusterCountDrawable(context: Context, count: Int): Drawable {
         clusterCountCache.get(count)?.let { return it }
         return run {
             val density = context.resources.displayMetrics.density
             val sizeDp = when {
-                count < 10 -> 36
-                count < 100 -> 40
-                else -> 46
+                count < 10 -> 28
+                count < 100 -> 32
+                else -> 38
             }
             val sizePx = (sizeDp * density).toInt()
             val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
 
             val center = sizePx / 2f
-            val radius = center - 2f * density
+            val radius = center - 1.5f * density
+            val green = android.graphics.Color.parseColor("#2E7D32")
 
-            // Shadow
+            // Soft shadow
             val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.parseColor("#44000000")
+                color = android.graphics.Color.parseColor("#26000000")
                 style = Paint.Style.FILL
             }
-            canvas.drawCircle(center, center + 1.5f * density, radius, shadowPaint)
+            canvas.drawCircle(center, center + 1f * density, radius, shadowPaint)
 
-            // Dark Forest Green circle
+            // White disc
             val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.parseColor("#2E7D32")
+                color = android.graphics.Color.WHITE
                 style = Paint.Style.FILL
             }
             canvas.drawCircle(center, center, radius, circlePaint)
 
-            // Crisp white ring
+            // Thin outline
             val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.WHITE
+                color = green
                 style = Paint.Style.STROKE
-                strokeWidth = 2.2f * density
+                strokeWidth = 1.2f * density
             }
             canvas.drawCircle(center, center, radius, borderPaint)
 
             // Count text
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.WHITE
-                textSize = (if (count < 100) 14f else 12f) * density
+                color = green
+                textSize = (if (count < 100) 12f else 11f) * density
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                 textAlign = Paint.Align.CENTER
             }
             val countStr = count.toString()
             val textBounds = Rect()
             textPaint.getTextBounds(countStr, 0, countStr.length, textBounds)
-            val yOffset = center + textBounds.height() / 2f - 1f * density
+            val yOffset = center + textBounds.height() / 2f
             canvas.drawText(countStr, center, yOffset, textPaint)
 
             BitmapDrawable(context.resources, bitmap)

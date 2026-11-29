@@ -204,6 +204,10 @@ fun KortScreen(
             compassButtonTestTag = "kort_compass_button",
             myLocationButtonTestTag = "kort_my_location_button",
             markedRouteTapsEnabled = !isMeasuringDistance,
+            // 112 / SOS always visible as its own red button under the location button (UX batch 4)
+            extraControls = {
+                KortSosButton(onClick = { showKortSos = true }, testTag = "kort_tool_sos")
+            },
             onMapReady = { mv -> mapViewRef = mv },
             onMapTap = { geoPoint ->
                 if (isMeasuringDistance) {
@@ -540,13 +544,6 @@ fun KortScreen(
                             )
 
                             KortFloatingToolButton(
-                                icon = Icons.Default.Sos,
-                                label = stringResource(R.string.map_tool_sos),
-                                isSelected = showKortSos,
-                                onClick = { showKortSos = true },
-                                testTag = "kort_tool_sos"
-                            )
-                            KortFloatingToolButton(
                                 icon = Icons.Default.CloudDownload,
                                 label = stringResource(R.string.map_tool_offline_maps),
                                 isSelected = showAreaDownloadDialog,
@@ -820,6 +817,22 @@ fun computeMeasuredDistanceMeters(points: List<GeoPoint>): Double {
         sum += GeoUtils.haversineMeters(p1.latitude, p1.longitude, p2.latitude, p2.longitude)
     }
     return sum
+}
+
+/** 112 / SOS: a small red button that is always visible on Kort (UX batch 4). */
+@Composable
+private fun KortSosButton(onClick: () -> Unit, testTag: String) {
+    androidx.compose.material3.SmallFloatingActionButton(
+        onClick = onClick,
+        containerColor = MaterialTheme.colorScheme.error,
+        contentColor = MaterialTheme.colorScheme.onError,
+        shape = CircleShape,
+        modifier = Modifier
+            .size(48.dp)
+            .testTag(testTag)
+    ) {
+        Icon(imageVector = Icons.Default.Sos, contentDescription = stringResource(R.string.map_tool_sos))
+    }
 }
 
 @Composable

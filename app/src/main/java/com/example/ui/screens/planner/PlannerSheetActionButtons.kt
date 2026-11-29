@@ -130,8 +130,10 @@ internal fun PlannerSheetActionButtonGrid(
     val primaryColor = MaterialTheme.colorScheme.primary
     val plannedRouteColor = DanskStiTheme.colors.plannedRoute
 
+    // UX batch 4: Foreslå overnatning, Start and Del appear once there are two points
+    val hasRoute = visibleWaypointsCount >= 2
     val items = buildList {
-        add(
+        if (hasRoute) add(
             PlannerActionItemSpec(
                 testTag = "btn_find_overnight",
                 label = if (uiState.isFindingOvernight) {
@@ -147,7 +149,7 @@ internal fun PlannerSheetActionButtonGrid(
                 onClick = onSuggestOvernightStops
             )
         )
-        add(
+        if (hasRoute) add(
             PlannerActionItemSpec(
                 testTag = "btn_start_planned_navigation",
                 label = if (uiState.isStarting) {
@@ -195,7 +197,7 @@ internal fun PlannerSheetActionButtonGrid(
                 onClick = onOpenNearestPoiDialog
             )
         )
-        add(
+        if (hasRoute) add(
             PlannerActionItemSpec(
                 testTag = "btn_share_route_sheet",
                 label = stringResource(R.string.action_share),
