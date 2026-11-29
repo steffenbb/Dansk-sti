@@ -297,6 +297,7 @@ fun RouteBuilderScreen(
     }
 
     val localView = LocalView.current
+    com.example.ui.screens.planner.PlannerFailureHaptics(uiState.failedLegs.size, uiState.trailGeometryDownloadFailed)
 
     val openSaveDialogLambda = {
         renameRouteName = uiState.routeName.ifBlank {

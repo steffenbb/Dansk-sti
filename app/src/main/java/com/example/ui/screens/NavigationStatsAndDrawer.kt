@@ -153,7 +153,7 @@ fun NavigationBottomOrSideControlsAndStats(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                .clickable { viewModel.cycleMapMode() }
+                .clickable(onClick = com.example.ui.components.hapticClick { viewModel.cycleMapMode() })
                 .testTag("nav_map_mode_button")
         ) {
             Row(
@@ -192,7 +192,7 @@ fun NavigationBottomOrSideControlsAndStats(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                    .clickable { viewModel.togglePause() }
+                    .clickable(onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) { viewModel.togglePause() })
                     .testTag("nav_pause_resume_button")
             ) {
                 Row(
@@ -228,7 +228,7 @@ fun NavigationBottomOrSideControlsAndStats(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .clickable { viewModel.toggleBatterySaver() }
+                    .clickable(onClick = com.example.ui.components.hapticClick { viewModel.toggleBatterySaver() })
                     .testTag("toggle_battery_mode_button")
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -251,7 +251,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .clickable { onSetShowNavMenu(true) }
+                        .clickable(onClick = com.example.ui.components.hapticClick { onSetShowNavMenu(true) })
                         .testTag("nav_menu_button")
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -361,7 +361,7 @@ fun NavigationBottomOrSideControlsAndStats(
                             }
                         }
                     }
-                    .clickable { onToggleDrawerExpanded() }
+                    .clickable(onClick = com.example.ui.components.hapticClick { onToggleDrawerExpanded() })
                     .testTag("nav_expand_ahead_button"),
                 contentAlignment = Alignment.Center
             ) {
@@ -708,7 +708,7 @@ fun NavigationBottomOrSideControlsAndStats(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Button(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) {
                         viewModel.stopTrip()
                         onBack()
                     },
@@ -733,7 +733,7 @@ fun NavigationBottomOrSideControlsAndStats(
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 52.dp)
                         .clip(com.example.ui.theme.CardShape)
-                        .clickable { viewModel.setSosSheet(true) }
+                        .clickable(onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.HEAVY) { viewModel.setSosSheet(true) })
                         .testTag("nav_sos_button")
                 ) {
                     Box(

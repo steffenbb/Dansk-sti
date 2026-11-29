@@ -163,7 +163,7 @@ internal fun BRouterOfflineDataCard(
                         trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                     )
                     androidx.compose.material3.FilledTonalButton(
-                        onClick = { viewModel.cancelBRouterDownload() },
+                        onClick = com.example.ui.components.hapticClick { viewModel.cancelBRouterDownload() },
                         modifier = Modifier
                             .align(Alignment.End)
                             .testTag("btn_brouter_cancel")
@@ -175,7 +175,7 @@ internal fun BRouterOfflineDataCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onToggleSegmentsExpanded() }
+                        .clickable(onClick = com.example.ui.components.hapticClick { onToggleSegmentsExpanded() })
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -244,7 +244,7 @@ internal fun BRouterOfflineDataCard(
                 Spacer(modifier = Modifier.height(Spacing.s2))
                 if (brouterState.isAllDownloaded) {
                     Button(
-                        onClick = { viewModel.updateBRouterData() },
+                        onClick = com.example.ui.components.hapticClick { viewModel.updateBRouterData() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("btn_brouter_update")
                     ) {
@@ -254,7 +254,7 @@ internal fun BRouterOfflineDataCard(
                     }
                 } else {
                     Button(
-                        onClick = { viewModel.downloadBRouterData() },
+                        onClick = com.example.ui.components.hapticClick { viewModel.downloadBRouterData() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("btn_brouter_download")
                     ) {
@@ -353,7 +353,7 @@ internal fun SavedPlansModalsAndDialogs(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { includeAerial = !includeAerial }
+                            .clickable(onClick = com.example.ui.components.hapticClick { includeAerial = !includeAerial })
                     ) {
                         Checkbox(
                             checked = includeAerial,
@@ -368,7 +368,7 @@ internal fun SavedPlansModalsAndDialogs(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { includeTerrain = !includeTerrain }
+                            .clickable(onClick = com.example.ui.components.hapticClick { includeTerrain = !includeTerrain })
                     ) {
                         Checkbox(
                             checked = includeTerrain,
@@ -383,7 +383,7 @@ internal fun SavedPlansModalsAndDialogs(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { wifiOnly = !wifiOnly }
+                            .clickable(onClick = com.example.ui.components.hapticClick { wifiOnly = !wifiOnly })
                     ) {
                         Checkbox(
                             checked = wifiOnly,
@@ -398,7 +398,7 @@ internal fun SavedPlansModalsAndDialogs(
             },
             confirmButton = {
                 Button(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick {
                         pendingOfflineDownloadRoute?.let { route ->
                             viewModel.downloadCustomRouteOffline(
                                 route = route,
@@ -453,7 +453,7 @@ internal fun SavedPlansModalsAndDialogs(
             },
             confirmButton = {
                 Button(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.REJECT) {
                         cascadeRoute?.let {
                             viewModel.deleteCustomRouteWithUndo(it, alsoDeleteOfflineMap = true)
                             showUndoSnackbar(it.name)
@@ -476,7 +476,7 @@ internal fun SavedPlansModalsAndDialogs(
                         Text(stringResource(R.string.btn_cancel))
                     }
                     androidx.compose.material3.FilledTonalButton(
-                        onClick = {
+                        onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.REJECT) {
                             cascadeRoute?.let {
                                 viewModel.deleteCustomRouteWithUndo(it, alsoDeleteOfflineMap = false)
                                 showUndoSnackbar(it.name)

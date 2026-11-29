@@ -115,7 +115,7 @@ fun NavigationBatterySaverScreen(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                        .clickable { onExitBatterySaver() }
+                        .clickable(onClick = com.example.ui.components.hapticClick { onExitBatterySaver() })
                         .testTag("exit_battery_mode_button")
                 ) {
                     Box(
@@ -181,7 +181,7 @@ fun NavigationBatterySaverScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Button(
-                                    onClick = onRerouteBack,
+                                    onClick = com.example.ui.components.hapticClick { onRerouteBack() },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = MaterialTheme.colorScheme.onError,
                                         contentColor = danskStiColors.offRoute
@@ -198,7 +198,7 @@ fun NavigationBatterySaverScreen(
                                     )
                                 }
                                 OutlinedButton(
-                                    onClick = onTakeDetour,
+                                    onClick = com.example.ui.components.hapticClick { onTakeDetour() },
                                     border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onError),
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onError),
                                     modifier = Modifier
@@ -334,7 +334,7 @@ fun NavigationBatterySaverScreen(
                         color = danskStiColors.danger,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                            .clickable { onOpenSos() }
+                            .clickable(onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.HEAVY) { onOpenSos() })
                             .testTag("battery_mode_sos_button")
                     ) {
                         Row(
@@ -363,7 +363,7 @@ fun NavigationBatterySaverScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                            .clickable(enabled = hasGpsFix) { onShareLocation() }
+                            .clickable(enabled = hasGpsFix, onClick = com.example.ui.components.hapticClick { onShareLocation() })
                             .testTag("battery_mode_share_button")
                     ) {
                         Row(
@@ -494,7 +494,7 @@ fun NavigationCampAndContinuePrompts(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
-                        onClick = { viewModel.stopForToday() },
+                        onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) { viewModel.stopForToday() },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier
                             .weight(1f)
@@ -508,7 +508,7 @@ fun NavigationCampAndContinuePrompts(
                         )
                     }
                     androidx.compose.material3.FilledTonalButton(
-                        onClick = onDismissCampArrival,
+                        onClick = com.example.ui.components.hapticClick { onDismissCampArrival() },
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .testTag("nav_camp_arrival_dismiss_button")
@@ -555,7 +555,7 @@ fun NavigationCampAndContinuePrompts(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Button(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) {
                         viewModel.setPaused(false)
                         viewModel.dismissContinueDayPrompt()
                     },
@@ -630,7 +630,7 @@ fun NavigationTripCompletedSummaryDialog(
             }
         } else null,
         confirmButton = {
-            Button(onClick = onFinishAndBack, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("nav_trip_completed_close_button")) {
+            Button(onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) { onFinishAndBack() }, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("nav_trip_completed_close_button")) {
                 Text(stringResource(R.string.nav_trip_completed_finish_button), fontWeight = FontWeight.Bold)
             }
         }

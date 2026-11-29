@@ -312,7 +312,7 @@ fun NavigationTopCueAndAlertsStack(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
-                            onClick = onRerouteBack,
+                            onClick = com.example.ui.components.hapticClick { onRerouteBack() },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.onError,
                                 contentColor = danskStiColors.offRoute
@@ -330,7 +330,7 @@ fun NavigationTopCueAndAlertsStack(
                         }
 
                         OutlinedButton(
-                            onClick = onTakeDetour,
+                            onClick = com.example.ui.components.hapticClick { onTakeDetour() },
                             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onError),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onError),
                             modifier = Modifier

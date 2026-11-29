@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import com.example.ui.theme.bookmarkPop
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -116,13 +119,18 @@ fun RoundActionButton(
     tint: Color,
     onClick: () -> Unit,
     testTag: String,
-    progressFraction: Float? = null
+    progressFraction: Float? = null,
+    haptic: com.example.ui.components.HapticKind = com.example.ui.components.HapticKind.TICK,
+    popWhen: Boolean? = null
 ) {
+    // Polish P3: every round action is felt; [popWhen] gives the save button the bookmark pop
+    val haptics = com.example.ui.components.rememberHaptics()
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .testTag(testTag)
-            .springClickable(onClick = onClick)
+            .springClickable(onClick = { haptics(haptic, testTag); onClick() })
+            .semantics(mergeDescendants = true) { role = androidx.compose.ui.semantics.Role.Button }
             .padding(horizontal = 4.dp)
     ) {
         Surface(
@@ -146,9 +154,11 @@ fun RoundActionButton(
                 }
                 Icon(
                     imageVector = icon,
-                    contentDescription = label,
+                    contentDescription = null,
                     tint = tint,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier
+                        .then(if (popWhen != null) Modifier.bookmarkPop(popWhen) else Modifier)
+                        .size(24.dp)
                 )
             }
         }

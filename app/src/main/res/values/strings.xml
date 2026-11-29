@@ -1621,4 +1621,8 @@
     <string name="map_tool_short_measure">Mål</string>
     <string name="map_tool_short_offline">Offline</string>
     <string name="map_tool_short_save">Gem</string>
+    <string name="kort_save_point_note">Gemt fra Kort</string>
+    <string name="kort_save_point_saved_fmt">Punkt “%1$s” gemt i Mine ture</string>
+    <string name="undo_item_photo_fmt">Foto (%1$s)</string>
+    <string name="undo_item_day_fmt">Dag %1$d</string>
 </resources>

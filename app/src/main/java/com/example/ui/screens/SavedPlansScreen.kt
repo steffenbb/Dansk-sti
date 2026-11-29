@@ -162,7 +162,10 @@ fun SavedPlansScreen(
         }
     }
 
+    // Polish P3: every delete here is felt as well as seen (the snackbar offers Fortryd)
+    val deleteHaptics = com.example.ui.components.rememberHaptics()
     fun showUndoSnackbar(itemName: String) {
+        deleteHaptics(com.example.ui.components.HapticKind.REJECT, "deleted_with_undo")
         activeSnackbarJob?.cancel()
         activeSnackbarJob = coroutineScope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
@@ -475,7 +478,7 @@ fun SavedPlansScreen(
                                         },
                                         onDeletePhoto = {
                                             viewModel.deleteWaypointPhotoWithUndo(wp)
-                                            showUndoSnackbar("Foto (${wp.name})")
+                                            showUndoSnackbar(context.getString(R.string.undo_item_photo_fmt, wp.name))
                                         }
                                     )
                                 }
@@ -503,7 +506,7 @@ fun SavedPlansScreen(
                                     itemKey = "rec_${rec.planId}_${rec.dayNumber}",
                                     onDismissed = {
                                         viewModel.deleteRecordingWithUndo(rec)
-                                        showUndoSnackbar("Dag ${rec.dayNumber}")
+                                        showUndoSnackbar(context.getString(R.string.undo_item_day_fmt, rec.dayNumber))
                                     }
                                 ) {
                                     RecordingLibraryCard(
@@ -513,7 +516,7 @@ fun SavedPlansScreen(
                                         onOpenDiary = { activeDiaryTarget = rec },
                                         onDelete = {
                                             viewModel.deleteRecordingWithUndo(rec)
-                                            showUndoSnackbar("Dag ${rec.dayNumber}")
+                                            showUndoSnackbar(context.getString(R.string.undo_item_day_fmt, rec.dayNumber))
                                         }
                                     )
                                 }

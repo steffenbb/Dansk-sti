@@ -544,7 +544,7 @@ fun OfflineTrailsScreen(
             },
             confirmButton = {
                 TextButton(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.REJECT) {
                         activeSnackbarJob?.cancel()
                         snackbarHostState.currentSnackbarData?.dismiss()
                         viewModel.deleteDownloadedTrailWithUndo(trail)

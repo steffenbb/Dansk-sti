@@ -273,7 +273,9 @@ internal fun TrailDetailDetailsSection(
                         label = if (isSaved) stringResource(R.string.trail_detail_action_saved) else stringResource(R.string.btn_save),
                         tint = if (isSaved) DanskStiTheme.colors.warning else MaterialTheme.colorScheme.primary,
                         onClick = { viewModel.toggleSave() },
-                        testTag = "action_save_trail"
+                        testTag = "action_save_trail",
+                        haptic = if (isSaved) com.example.ui.components.HapticKind.TICK else com.example.ui.components.HapticKind.CONFIRM,
+                        popWhen = isSaved
                     )
 
                     val offlineButtonLabel = when {
@@ -623,7 +625,7 @@ internal fun TrailDetailDetailsSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedButton(
-                    onClick = { onPlanTrip(trailId) },
+                    onClick = com.example.ui.components.hapticClick { onPlanTrip(trailId) },
                     border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                     modifier = Modifier
@@ -645,7 +647,7 @@ internal fun TrailDetailDetailsSection(
                 }
 
                 Button(
-                    onClick = {
+                    onClick = com.example.ui.components.hapticClick(com.example.ui.components.HapticKind.CONFIRM) {
                         viewModel.startTrailNow(onPlanCreated = {})
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),

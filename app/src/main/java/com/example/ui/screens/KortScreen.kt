@@ -512,7 +512,7 @@ fun KortScreen(
                                 label = stringResource(R.string.map_tool_short_plan),
                                 description = stringResource(R.string.map_tool_plan_route),
                                 isSelected = false,
-                                onClick = { onOpenPlanner(null, null, null) },
+                                onClick = com.example.ui.components.hapticClick { onOpenPlanner(null, null, null) },
                                 testTag = "kort_tool_plan_route"
                             )
 
@@ -539,7 +539,7 @@ fun KortScreen(
                                 label = stringResource(R.string.map_tool_short_measure),
                                 description = stringResource(R.string.map_tool_measure_distance),
                                 isSelected = isMeasuringDistance,
-                                onClick = {
+                                onClick = com.example.ui.components.hapticClick {
                                     isMeasuringDistance = !isMeasuringDistance
                                 },
                                 testTag = "kort_tool_measure_distance"
@@ -550,7 +550,7 @@ fun KortScreen(
                                 label = stringResource(R.string.map_tool_short_offline),
                                 description = stringResource(R.string.map_tool_offline_maps),
                                 isSelected = showAreaDownloadDialog,
-                                onClick = {
+                                onClick = com.example.ui.components.hapticClick {
                                     val bbox = mapViewRef?.boundingBox
                                     if (bbox != null && bbox.latSouth != bbox.latNorth) {
                                         areaMinLat = minOf(bbox.latSouth, bbox.latNorth)
@@ -757,16 +757,19 @@ fun KortScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        val finalName = savePointName.trim().ifBlank { "Mit punkt" }
+                        // Polish P3/P4: a confirm haptic and translated texts
+                        val finalName = savePointName.trim().ifBlank { context.getString(R.string.drop_pin_default_saved_name) }
+                        val savedNote = context.getString(R.string.kort_save_point_note)
+                        val savedMsg = context.getString(R.string.kort_save_point_saved_fmt, finalName)
                         showSavePointDialog = false
-                        HapticFeedbackHelper.performPinHapticTick(view, "save_custom_waypoint")
+                        HapticFeedbackHelper.perform(view, com.example.ui.components.HapticKind.CONFIRM, "save_custom_waypoint")
                         coroutineScope.launch(Dispatchers.IO) {
                             val app = context.applicationContext as DanskStiApp
                             app.database.danskStiDao().insertUserCustomWaypoint(
                                 UserCustomWaypointEntity(
                                     id = "wp_${UUID.randomUUID()}",
                                     name = finalName,
-                                    note = "Gemt fra Kort",
+                                    note = savedNote,
                                     lat = currentSaveLat,
                                     lng = currentSaveLng,
                                     createdAt = System.currentTimeMillis()
@@ -774,7 +777,7 @@ fun KortScreen(
                             )
                         }
                         coroutineScope.launch {
-                            snackbarHostState.showSnackbar("Punkt '$finalName' gemt i Mine ture")
+                            snackbarHostState.showSnackbar(savedMsg)
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = colorScheme.primary),
