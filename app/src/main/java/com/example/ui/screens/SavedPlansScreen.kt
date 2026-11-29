@@ -318,7 +318,8 @@ fun SavedPlansScreen(
                         actionTestTag = "empty_plans_action_button",
                         secondaryActionLabel = stringResource(R.string.library_empty_explore_action),
                         onSecondaryAction = onExploreTrails,
-                        secondaryActionTestTag = "empty_library_explore_button"
+                        secondaryActionTestTag = "empty_library_explore_button",
+                        illustrated = true
                     )
                         }
                     }

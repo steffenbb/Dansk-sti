@@ -374,7 +374,9 @@ fun EmptyStateView(
     actionTestTag: String = "empty_state_action_button",
     secondaryActionLabel: String? = null,
     onSecondaryAction: (() -> Unit)? = null,
-    secondaryActionTestTag: String = "empty_state_secondary_action_button"
+    secondaryActionTestTag: String = "empty_state_secondary_action_button",
+    /** Style batch S5: the landscape illustration instead of the icon circle. */
+    illustrated: Boolean = false
 ) {
     val resolvedAction = onActionClick ?: onAction ?: {}
     Column(
@@ -385,7 +387,13 @@ fun EmptyStateView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Surface(
+        if (illustrated) {
+            LandscapeIllustration(
+                modifier = Modifier
+                    .size(width = 240.dp, height = 140.dp)
+                    .clip(CardShape)
+            )
+        } else Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.primaryContainer,
             modifier = Modifier.size(56.dp)

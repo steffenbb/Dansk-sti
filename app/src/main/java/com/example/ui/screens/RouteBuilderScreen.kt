@@ -663,8 +663,10 @@ fun RouteBuilderScreen(
                                     com.example.ui.components.AppMessages.show(context.getString(R.string.toast_map_position_not_ready))
                                 }
                             },
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            contentColor = MaterialTheme.colorScheme.tertiary,
+                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
+                            contentColor = MaterialTheme.colorScheme.primary,
+                            shape = androidx.compose.foundation.shape.CircleShape,
+                            elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(4.dp, 4.dp, 4.dp, 4.dp),
                             modifier = Modifier
                                 .size(48.dp)
                                 .testTag("btn_add_custom_waypoint")
@@ -678,8 +680,10 @@ fun RouteBuilderScreen(
                                     val map = mapViewInstance ?: return@FloatingActionButton
                                     zoomToRoute(map, visibleWaypoints)
                                 },
-                                containerColor = MaterialTheme.colorScheme.surface,
-                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
+                                contentColor = MaterialTheme.colorScheme.primary,
+                                shape = androidx.compose.foundation.shape.CircleShape,
+                                elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(4.dp, 4.dp, 4.dp, 4.dp),
                                 modifier = Modifier
                                     .size(48.dp)
                                     .testTag("btn_recenter")

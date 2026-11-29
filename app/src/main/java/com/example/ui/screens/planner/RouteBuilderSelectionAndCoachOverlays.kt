@@ -100,16 +100,16 @@ fun CrosshairPlacementOverlay(
                     .clickable { onOpenCrosshair() }
                     .semantics { contentDescription = crosshairCd }
                     .testTag("open_crosshair_button"),
+                // Style batch S5: the same glass look as every other map button
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                tonalElevation = 6.dp,
-                shadowElevation = 6.dp
+                color = MaterialTheme.colorScheme.surface.copy(alpha = com.example.ui.theme.Alpha.Glass),
+                shadowElevation = 4.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Rounded.Add,
                         contentDescription = crosshairCd,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }

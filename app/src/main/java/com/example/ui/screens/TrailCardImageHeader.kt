@@ -1,12 +1,13 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -78,9 +79,16 @@ fun TrailCardImageHeader(
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
+                    // Style batch S5: a soft gradient instead of a grey box behind the credit
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.42f)
+                            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.Color.Transparent, MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim))))
+                    )
                     Surface(
-                        shape = RoundedCornerShape(topEnd = 8.dp),
-                        color = MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim),
+                        color = androidx.compose.ui.graphics.Color.Transparent,
                         contentColor = com.example.ui.theme.DanskStiTheme.colors.onPhotoScrim,
                         modifier = Modifier
                             .align(Alignment.BottomStart)

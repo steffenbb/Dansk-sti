@@ -451,6 +451,7 @@ fun TrailBrowserScreen(
                             actionLabel = stringResource(R.string.explore_empty_action),
                             onAction = { viewModel.clearAllFilters() },
                             actionTestTag = "reset_filters_button",
+                        illustrated = true,
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {

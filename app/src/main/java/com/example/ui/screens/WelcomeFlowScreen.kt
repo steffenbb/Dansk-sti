@@ -55,6 +55,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -223,11 +224,13 @@ fun WelcomeFlowScreen(
 @Composable
 private fun WelcomeIntroPage() {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(96.dp)) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Hiking, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(52.dp))
-            }
-        }
+        // Style batch S5: the brand illustration instead of a single icon
+        com.example.ui.components.LandscapeIllustration(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(180.dp)
+                .clip(com.example.ui.theme.CardShape)
+        )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             stringResource(R.string.welcome_title),

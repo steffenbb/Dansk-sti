@@ -3,6 +3,9 @@ package com.example.ui.screens
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -79,9 +81,23 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier, collapse
                     translationY = size.height * 0.12f * f
                 }
         )
+        // Style batch S5: soft gradients keep the back button and the credit readable without boxes
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .fillMaxHeight(0.35f)
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(MaterialTheme.colorScheme.scrim.copy(alpha = 0.35f), androidx.compose.ui.graphics.Color.Transparent)))
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .fillMaxHeight(0.35f)
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.Color.Transparent, MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim))))
+        )
         Surface(
-            shape = RoundedCornerShape(topEnd = 8.dp),
-            color = MaterialTheme.colorScheme.scrim.copy(alpha = com.example.ui.theme.Alpha.Scrim),
+            color = androidx.compose.ui.graphics.Color.Transparent,
             contentColor = com.example.ui.theme.DanskStiTheme.colors.onPhotoScrim,
             modifier = Modifier
                 .align(Alignment.BottomStart)

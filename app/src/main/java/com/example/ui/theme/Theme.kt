@@ -25,7 +25,9 @@ data class DanskStiColors(
     /** Text and icons on [warning] (style batch S1). */
     val onWarning: Color = OnAmber,
     /** Text and icons on a dark scrim over a photo; white in both themes (style batch S1). */
-    val onPhotoScrim: Color = OnPhotoScrim
+    val onPhotoScrim: Color = OnPhotoScrim,
+    /** Terracotta highlight from the icon (Lyng) for illustrations; never for errors (style batch S5). */
+    val highlight: Color = HeatherClay
 )
 
 val LightDanskStiColors = DanskStiColors(
@@ -49,7 +51,8 @@ val DarkDanskStiColors = DanskStiColors(
     routeCasing = Color(0xFF14181C),
     water = Color(0xFF1F4E6E),
     offRoute = Color(0xFFEF5350),
-    overnight = Color(0xFFFF8A65)
+    overnight = Color(0xFFFF8A65),
+    highlight = HeatherClayDark
 )
 
 val LocalDanskStiColors = staticCompositionLocalOf { LightDanskStiColors }
