@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import com.example.ui.theme.staggeredAppear
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -141,7 +142,7 @@ internal fun TrailBrowserListContent(
                             text = stringResource(R.string.explore_section_near_you),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier
+                            modifier = Modifier.stiHeading()
                                 .padding(top = Spacing.s1)
                                 .testTag("section_near_you")
                         )
@@ -206,7 +207,7 @@ internal fun TrailBrowserListContent(
                             text = stringResource(R.string.explore_section_short_trails_near_you),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier
+                            modifier = Modifier.stiHeading()
                                 .padding(top = Spacing.s2)
                                 .testTag("section_short_trails_near_you")
                         )
@@ -263,7 +264,7 @@ internal fun TrailBrowserListContent(
                         text = stringResource(R.string.explore_section_saved),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier
+                        modifier = Modifier.stiHeading()
                             .padding(top = Spacing.s2)
                             .testTag("section_saved")
                     )
@@ -300,7 +301,7 @@ internal fun TrailBrowserListContent(
                         text = stringResource(R.string.explore_section_all_trails),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier
+                        modifier = Modifier.stiHeading()
                             .padding(top = Spacing.s2)
                             .testTag("section_all_trails")
                     )
@@ -396,7 +397,7 @@ internal fun TrailBrowserListContent(
                             text = stringResource(R.string.explore_section_near_you),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier
+                            modifier = Modifier.stiHeading()
                                 .padding(top = Spacing.s1)
                                 .testTag("section_near_you")
                         )
@@ -459,7 +460,7 @@ internal fun TrailBrowserListContent(
                             text = stringResource(R.string.explore_section_short_trails_near_you),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier
+                            modifier = Modifier.stiHeading()
                                 .padding(top = Spacing.s2)
                                 .testTag("section_short_trails_near_you")
                         )
@@ -512,7 +513,7 @@ internal fun TrailBrowserListContent(
                         text = stringResource(R.string.explore_section_saved),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier
+                        modifier = Modifier.stiHeading()
                             .padding(top = Spacing.s2)
                             .testTag("section_saved")
                     )
@@ -547,7 +548,7 @@ internal fun TrailBrowserListContent(
                         text = stringResource(R.string.explore_section_all_trails),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier
+                        modifier = Modifier.stiHeading()
                             .padding(top = Spacing.s2)
                             .testTag("section_all_trails")
                     )
@@ -713,7 +714,7 @@ private fun MoreMarkedRoutesHeader() {
             text = stringResource(R.string.explore_section_more_marked_routes),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.testTag("section_more_marked_routes")
+            modifier = Modifier.stiHeading().testTag("section_more_marked_routes")
         )
         Text(
             text = stringResource(R.string.explore_more_marked_routes_subtitle),

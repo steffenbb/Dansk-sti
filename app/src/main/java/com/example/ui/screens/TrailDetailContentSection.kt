@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import com.example.ui.theme.springClickable
 import androidx.compose.ui.graphics.graphicsLayer
 import android.net.Uri
@@ -170,7 +171,7 @@ internal fun TrailDetailDetailsSection(
                         text = t.name,
                         style = MaterialTheme.typography.displayLarge,
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.trailSharedBoundsName(trailId).testTag("trail_detail_name")
+                        modifier = Modifier.stiHeading().trailSharedBoundsName(trailId).testTag("trail_detail_name")
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -323,8 +324,8 @@ internal fun TrailDetailDetailsSection(
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
-                            .clickable { onDownloadOffline(trailId) }
-                            .padding(vertical = 4.dp, horizontal = 8.dp)
+                            .clickable(onClick = com.example.ui.components.hapticClick { onDownloadOffline(trailId) })
+                            .padding(vertical = 12.dp, horizontal = 12.dp)
                             .testTag("see_offline_maps_link")
                     )
                 }
@@ -410,6 +411,7 @@ internal fun TrailDetailDetailsSection(
                             } else {
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_underlag_200),
+                                modifier = Modifier.stiHeading(),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -428,6 +430,7 @@ internal fun TrailDetailDetailsSection(
 
                             Text(
                                 text = stringResource(R.string.ui_traildetailscreen_forsyning_p_ruten_201),
+                                modifier = Modifier.stiHeading(),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface

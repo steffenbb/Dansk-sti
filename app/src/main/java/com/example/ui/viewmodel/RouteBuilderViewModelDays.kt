@@ -158,7 +158,7 @@ fun RouteBuilderViewModel.suggestOvernightStops() {
                                 insertWaypointOnTrailAtKm(
                                     trailKm = proj.trailKm,
                                     role = WaypointRole.OVERNIGHT,
-                                    name = String.format(Locale.GERMAN, "Etapeslut Dag %d (km %.1f)", stage.dayNumber, proj.trailKm)
+                                    name = plannerText(com.example.R.string.wp_name_stage_end_day_km_fmt, stage.dayNumber, plannerKm(proj.trailKm))
                                 )
                             }
                         } else {
@@ -166,7 +166,7 @@ fun RouteBuilderViewModel.suggestOvernightStops() {
                                 lat = ptAtEnd.lat,
                                 lng = ptAtEnd.lng,
                                 role = WaypointRole.OVERNIGHT,
-                                name = "Etapeslut Dag ${stage.dayNumber}",
+                                name = plannerText(com.example.R.string.wp_name_stage_end_day_fmt, stage.dayNumber),
                                 linkedPoiId = null
                             )
                         }
@@ -323,7 +323,7 @@ internal suspend fun RouteBuilderViewModel.addStopOrDetourSuspend(
         lng = lng,
         role = role,
         legModeToNext = LegMode.SNAP,
-        name = name ?: if (role == WaypointRole.OVERNIGHT) "Overnatning" else "Via",
+        name = name ?: plannerText(if (role == WaypointRole.OVERNIGHT) com.example.R.string.wp_name_overnight else com.example.R.string.wp_name_via),
         linkedPoiId = linkedPoiId
     )
 
@@ -550,8 +550,8 @@ internal fun RouteBuilderViewModel.buildDaySummariesSync(
         stage.warningMessage?.takeIf { it.isNotBlank() }?.let { dayWarnings.add(it) }
         val arrivalTimeStr = if (stage.estimatedWalkMinutes > 0) {
             val totalMinutes = state.startHour * 60 + stage.estimatedWalkMinutes
-            String.format(Locale.GERMAN, "kl. %02d:%02d", (totalMinutes / 60) % 24, totalMinutes % 60)
-        } else "kl. --:--"
+            plannerText(com.example.R.string.ui_profilescreen_kl_99, String.format(Locale.ROOT, "%02d:%02d", (totalMinutes / 60) % 24, totalMinutes % 60))
+        } else plannerText(com.example.R.string.ui_profilescreen_kl_99, "--:--")
 
         if (stage.isAfterSunset) {
             val sunsetMsg = localizedCtx.getString(

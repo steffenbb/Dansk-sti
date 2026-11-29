@@ -13,7 +13,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Locale
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.min
@@ -82,7 +81,7 @@ fun RouteBuilderViewModel.trailTapOvernightHere() {
     insertWaypointOnTrailAtKm(
         trailKm = proj.trailKm,
         role = WaypointRole.OVERNIGHT,
-        name = String.format(Locale.GERMAN, "Overnatning (km %.1f)", proj.trailKm)
+        name = plannerText(com.example.R.string.wp_name_overnight_km_fmt, plannerKm(proj.trailKm))
     )
 }
 
@@ -94,7 +93,7 @@ fun RouteBuilderViewModel.trailTapAddViaHere() {
     insertWaypointOnTrailAtKm(
         trailKm = proj.trailKm,
         role = WaypointRole.VIA,
-        name = String.format(Locale.GERMAN, "Punkt (km %.1f)", proj.trailKm)
+        name = plannerText(com.example.R.string.wp_name_point_km_fmt, plannerKm(proj.trailKm))
     )
 }
 
@@ -334,7 +333,7 @@ fun RouteBuilderViewModel.addStopOrDetour(
             insertWaypointOnTrailAtKm(
                 trailKm = proj.trailKm,
                 role = role,
-                name = name ?: String.format(Locale.GERMAN, "Punkt (km %.1f)", proj.trailKm)
+                name = name ?: plannerText(com.example.R.string.wp_name_point_km_fmt, plannerKm(proj.trailKm))
             )
             return
         }
@@ -375,7 +374,7 @@ fun RouteBuilderViewModel.addStopOrDetour(
                     lng = lng,
                     role = role,
                     legModeToNext = LegMode.SNAP,
-                    name = name ?: if (role == WaypointRole.OVERNIGHT) "Overnatning" else "Omvejspunkt",
+                    name = name ?: plannerText(if (role == WaypointRole.OVERNIGHT) com.example.R.string.wp_name_overnight else com.example.R.string.wp_name_detour),
                     linkedPoiId = linkedPoiId,
                     trailKm = null,
                     spotType = spotType,
@@ -455,7 +454,7 @@ fun RouteBuilderViewModel.addStopOrDetour(
     }
     val cand = OvernightCandidate(
         id = linkedPoiId ?: UUID.randomUUID().toString(),
-        name = name ?: if (role == WaypointRole.OVERNIGHT) "Overnatning" else "Stop",
+        name = name ?: plannerText(if (role == WaypointRole.OVERNIGHT) com.example.R.string.wp_name_overnight else com.example.R.string.wp_name_stop),
         type = spotType ?: "SHELTER",
         lat = lat,
         lng = lng,
@@ -540,8 +539,8 @@ fun RouteBuilderViewModel.moveWaypointOnTrailToKm(waypointId: String, rawTargetK
 
     val oldWp = wps[index]
     val updatedName = when (oldWp.role) {
-        WaypointRole.START -> String.format(Locale.GERMAN, "Start (km %.1f)", clampedKm)
-        WaypointRole.END -> String.format(Locale.GERMAN, "Slut (km %.1f)", clampedKm)
+        WaypointRole.START -> plannerText(com.example.R.string.wp_name_start_km_fmt, plannerKm(clampedKm))
+        WaypointRole.END -> plannerText(com.example.R.string.wp_name_end_km_fmt, plannerKm(clampedKm))
         else -> oldWp.name
     }
     val updatedWp = oldWp.copy(
@@ -587,7 +586,7 @@ fun RouteBuilderViewModel.moveWaypointOnTrailToKm(waypointId: String, rawTargetK
         }
     }
 
-    val kmLabel = if (finishDrag) null else String.format(Locale.GERMAN, "km %.1f", clampedKm)
+    val kmLabel = if (finishDrag) null else "km ${plannerKm(clampedKm)}"
     _uiState.update {
         it.copy(
             waypoints = wps,
@@ -671,7 +670,7 @@ internal fun RouteBuilderViewModel.addPointAtEndInternal(lat: Double, lng: Doubl
     val state = _uiState.value
     if (state.mode == PlannerMode.TRAIL && state.baseTrailSegments.isNotEmpty()) {
         val targetRole = if (state.isOvernightToolActive) WaypointRole.OVERNIGHT else WaypointRole.VIA
-        val defaultLabel = if (state.isOvernightToolActive) "Overnatning" else "Stop"
+        val defaultLabel = plannerText(if (state.isOvernightToolActive) com.example.R.string.wp_name_overnight else com.example.R.string.wp_name_stop)
         addStopOrDetour(
             lat = lat,
             lng = lng,

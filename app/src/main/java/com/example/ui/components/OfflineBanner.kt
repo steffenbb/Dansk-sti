@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -32,7 +34,10 @@ fun OfflineBanner(visible: Boolean, modifier: Modifier = Modifier) {
     AnimatedVisibility(visible = visible, enter = Motion.ExpandEnter, exit = Motion.ExpandExit, modifier = modifier) {
         Surface(
             color = DanskStiTheme.colors.warning.copy(alpha = com.example.ui.theme.Alpha.Tint),
-            modifier = Modifier.fillMaxWidth().testTag("offline_banner")
+            // Polish P4: announced by TalkBack when it appears
+            modifier = Modifier.fillMaxWidth()
+                .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
+                .testTag("offline_banner")
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),

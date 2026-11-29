@@ -449,7 +449,8 @@ fun HowToGuideScreen(
                             .testTag("how_to_guide_got_it_button")
                     ) {
                         Text(
-                            text = stringResource(R.string.how_to_guide_got_it_btn),
+                            // Polish P4: "Forstået – Kom i gang" on first launch, "Luk" when opened later
+                            text = stringResource(if (isFirstLaunchOnboarding) R.string.how_to_guide_got_it_btn else R.string.btn_close),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )

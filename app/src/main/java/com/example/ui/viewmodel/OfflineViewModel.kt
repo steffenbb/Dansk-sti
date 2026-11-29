@@ -79,16 +79,24 @@ class OfflineViewModel(application: Application) : AndroidViewModel(application)
         )
 
     fun setMapTilesWifiOnly(wifiOnly: Boolean) {
+        _brouterWifiOnly.value = wifiOnly
+        storageManager.setWifiOnlyDefault(wifiOnly)
         viewModelScope.launch {
             settingsRepository.setOfflineDownloadsWifiOnly(wifiOnly)
         }
     }
 
-    // BRouter offline data state
-    private val _brouterWifiOnly = MutableStateFlow(storageManager.isWifiOnlyDefault())
+    // BRouter offline data state – Polish P4: the same Wi-Fi setting as map downloads
+    private val _brouterWifiOnly = MutableStateFlow(settingsRepository.currentSettingsSnapshot().offlineDownloadsWifiOnly)
     private val _brouterDiskStateTrigger = MutableStateFlow(System.currentTimeMillis())
 
     init {
+        viewModelScope.launch {
+            settingsRepository.offlineDownloadsWifiOnlyFlow.collect { wifiOnly ->
+                _brouterWifiOnly.value = wifiOnly
+                storageManager.setWifiOnlyDefault(wifiOnly)
+            }
+        }
         checkForBRouterUpdates()
     }
 
@@ -172,10 +180,7 @@ class OfflineViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun setBRouterWifiOnly(wifiOnly: Boolean) {
-        _brouterWifiOnly.value = wifiOnly
-        storageManager.setWifiOnlyDefault(wifiOnly)
-    }
+    fun setBRouterWifiOnly(wifiOnly: Boolean) = setMapTilesWifiOnly(wifiOnly)
 
     fun downloadBRouterData(wifiOnly: Boolean = _brouterWifiOnly.value, forceUpdate: Boolean = false) {
         setBRouterWifiOnly(wifiOnly)

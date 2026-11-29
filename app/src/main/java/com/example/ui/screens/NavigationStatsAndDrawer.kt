@@ -596,7 +596,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column {
                             Text(
-                                text = nextOvernight?.name ?: "Overnatning",
+                                text = nextOvernight?.name ?: stringResource(R.string.nav_next_overnight),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -670,7 +670,7 @@ fun NavigationBottomOrSideControlsAndStats(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column {
                             Text(
-                                text = nextShop?.name ?: "Indkøb",
+                                text = nextShop?.name ?: stringResource(R.string.nav_next_shop_fallback),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,

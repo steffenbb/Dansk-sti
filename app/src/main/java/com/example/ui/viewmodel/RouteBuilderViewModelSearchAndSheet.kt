@@ -121,7 +121,7 @@ fun RouteBuilderViewModel.closeRouteLoop() {
     if (haversineM(startWp.lat, startWp.lng, endWp.lat, endWp.lng) < 5.0 && wps.size >= 3) {
         return
     }
-    addPointAtEndInternal(startWp.lat, startWp.lng, startWp.name ?: "Start")
+    addPointAtEndInternal(startWp.lat, startWp.lng, startWp.name ?: plannerText(com.example.R.string.wp_name_start))
 }
 
 /**

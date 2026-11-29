@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -173,6 +174,6 @@ fun LibrarySectionHeader(title: String) {
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = Spacing.s2)
+        modifier = Modifier.stiHeading().padding(top = Spacing.s2)
     )
 }

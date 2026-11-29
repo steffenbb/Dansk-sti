@@ -1,5 +1,7 @@
 package com.example.ui.screens.planner
 
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
@@ -340,7 +342,9 @@ fun PlannerBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    // Polish P4: route status changes ("Beregner rute …") are announced politely
+                    modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
                 ) {
                     // Polish P1: the engine badge only once there is a route, worded from resources
                     if (visibleWaypoints.size >= 2) {

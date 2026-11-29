@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -135,7 +136,7 @@ private fun SectionHeading(text: String, testTag: String) {
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).testTag(testTag)
+        modifier = Modifier.stiHeading().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).testTag(testTag)
     )
 }
 

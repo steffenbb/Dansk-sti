@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -304,6 +305,7 @@ fun TrailBrowserScreen(
             ) {
                 Text(
                     text = stringResource(R.string.nav_explore),
+                    modifier = Modifier.stiHeading(),
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )

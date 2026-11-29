@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.content.Intent
@@ -112,6 +113,7 @@ fun EmergencySosSheet(
 
             Text(
                 text = stringResource(R.string.ui_navigationscreen_dansk_n_dkald_112_74),
+                modifier = Modifier.stiHeading(),
                 style = MaterialTheme.typography.titleLarge,
                 color = danskStiColors.danger
             )

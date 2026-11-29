@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.stiHeading
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -38,6 +39,7 @@ fun RestrictedAreaInfoSheet(area: RestrictedArea, onDismiss: () -> Unit) {
         ) {
             Text(
                 text = SafetyAccess.areaTitle(area.kind, area.name, context),
+                modifier = Modifier.stiHeading(),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )

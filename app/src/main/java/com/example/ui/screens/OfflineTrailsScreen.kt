@@ -378,7 +378,7 @@ fun OfflineTrailsScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = stringResource(R.string.offline_wifi_only_map_tiles),
+                                    text = stringResource(R.string.downloads_wifi_only),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )

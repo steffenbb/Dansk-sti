@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.ui.theme.stiHeading
 import com.example.R
 
 import androidx.compose.ui.res.stringResource
@@ -189,6 +190,7 @@ fun MarkedRouteDetailSheet(
             // Route Name
             Text(
                 text = route.name,
+                modifier = Modifier.stiHeading(),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -407,7 +409,7 @@ fun MarkedRouteDetailSheet(
                                 savedTrail = res.getOrNull()
                             } else {
                                 val error = res.exceptionOrNull() ?: Exception()
-                                errorMessage = "Kunne ikke gemme rute. " + com.example.util.userMessageFor(error)
+                                errorMessage = context.getString(R.string.marked_route_save_failed_fmt, com.example.util.userMessageFor(error))
                             }
                         }
                     },

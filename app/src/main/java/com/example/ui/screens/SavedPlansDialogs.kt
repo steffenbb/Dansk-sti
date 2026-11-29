@@ -143,8 +143,8 @@ internal fun BRouterOfflineDataCard(
                     ) {
                         Text(
                             text = if (brouterState.currentSegmentName.isNotBlank())
-                                "Henter ${brouterState.currentSegmentName}..."
-                            else "Henter rutedata...",
+                                stringResource(R.string.brouter_downloading_segment_fmt, brouterState.currentSegmentName)
+                            else stringResource(R.string.brouter_downloading_generic),
                             style = MaterialTheme.typography.labelMedium
                         )
                         Text(
@@ -231,7 +231,7 @@ internal fun BRouterOfflineDataCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = stringResource(R.string.ui_offlinetrailsscreen_hent_kun_via_wi_fi_89), style = MaterialTheme.typography.bodyMedium)
+                        Text(text = stringResource(R.string.downloads_wifi_only), style = MaterialTheme.typography.bodyMedium)
                     }
                     Switch(
                         checked = brouterState.wifiOnly,
@@ -332,7 +332,9 @@ internal fun SavedPlansModalsAndDialogs(
     if (activeOfflineTargetName != null) {
         var includeAerial by remember { mutableStateOf(false) }
         var includeTerrain by remember { mutableStateOf(false) }
-        var wifiOnly by remember { mutableStateOf(false) }
+        // Polish P4: starts from the shared "large downloads over Wi-Fi only" setting
+        val dialogContext = androidx.compose.ui.platform.LocalContext.current
+        var wifiOnly by remember { mutableStateOf(com.example.DanskStiApp.getSettingsRepository(dialogContext).currentSettingsSnapshot().offlineDownloadsWifiOnly) }
         AlertDialog(
             onDismissRequest = onClearPendingOfflineDownload,
             title = {
@@ -390,7 +392,7 @@ internal fun SavedPlansModalsAndDialogs(
                             onCheckedChange = com.example.ui.components.hapticToggle { wifiOnly = it }
                         )
                         Text(
-                            text = stringResource(R.string.offline_wifi_only_map_tiles),
+                            text = stringResource(R.string.ui_offlinetrailsscreen_hent_kun_via_wi_fi_89),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }

@@ -10,6 +10,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -53,3 +55,6 @@ fun Modifier.bleedHorizontally(bleed: Dp): Modifier = layout { measurable, const
     val width = (placeable.width - 2 * px).coerceAtLeast(0)
     layout(width, placeable.height) { placeable.place(-px, 0) }
 }
+
+/** Polish P4: marks a screen or section title as a heading, so TalkBack users can jump between sections. */
+fun Modifier.stiHeading(): Modifier = this.semantics { heading() }

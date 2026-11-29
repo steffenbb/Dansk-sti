@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.ui.theme.stiHeading
 import com.example.R
 
 import androidx.compose.ui.res.stringResource
@@ -69,8 +70,18 @@ data class DataCreditItem(
     val description: String,
     val url: String,
     val icon: ImageVector,
-    val iconTint: Color
+    val iconTint: Color,
+    val group: CreditGroup = CreditGroup.PLACES
 )
+
+/** Polish P4: the credits are grouped under a few headings instead of one long uniform list. */
+enum class CreditGroup(val titleRes: Int) {
+    MAPS(R.string.credit_group_maps),
+    PLACES(R.string.credit_group_places),
+    WEATHER(R.string.credit_group_weather),
+    ROUTING(R.string.credit_group_routing),
+    MEDIA(R.string.credit_group_media)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,7 +105,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_osm_desc),
             url = "https://www.openstreetmap.org/copyright",
             icon = Icons.Rounded.Explore,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.PLACES
         ),
         DataCreditItem(
             title = "GeoFA / Naturstyrelsen",
@@ -103,7 +115,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_geofa_desc),
             url = "https://udinaturen.dk",
             icon = Icons.Rounded.Forest,
-            iconTint = danskStiColors.warning
+            iconTint = danskStiColors.warning,
+            group = CreditGroup.PLACES
         ),
         DataCreditItem(
             title = "Copernicus DEM via Open-Meteo",
@@ -112,7 +125,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_copernicus_desc),
             url = "https://spacedata.copernicus.eu/",
             icon = Icons.Rounded.Landscape,
-            iconTint = danskStiColors.success
+            iconTint = danskStiColors.success,
+            group = CreditGroup.WEATHER
         ),
         DataCreditItem(
             title = stringResource(R.string.credit_openmeteo_title),
@@ -121,7 +135,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_openmeteo_desc),
             url = "https://open-meteo.com/",
             icon = Icons.Rounded.Cloud,
-            iconTint = danskStiColors.plannedRoute
+            iconTint = danskStiColors.plannedRoute,
+            group = CreditGroup.WEATHER
         ),
         DataCreditItem(
             title = stringResource(R.string.credit_dmi_title),
@@ -130,7 +145,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_dmi_desc),
             url = "https://www.dmi.dk/friedata",
             icon = Icons.Rounded.Water,
-            iconTint = danskStiColors.water
+            iconTint = danskStiColors.water,
+            group = CreditGroup.WEATHER
         ),
         DataCreditItem(
             title = "Klimadatastyrelsen / Dataforsyningen",
@@ -139,7 +155,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_kds_desc),
             url = "https://dataforsyningen.dk/",
             icon = Icons.Rounded.Map,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.MAPS
         ),
         DataCreditItem(
             title = stringResource(R.string.credit_friluftskort_title),
@@ -148,7 +165,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_friluftskort_desc),
             url = "https://www.thunderforest.com/maps/outdoors/",
             icon = Icons.Rounded.Explore,
-            iconTint = danskStiColors.success
+            iconTint = danskStiColors.success,
+            group = CreditGroup.MAPS
         ),
         DataCreditItem(
             title = stringResource(R.string.credit_marked_routes_title),
@@ -157,7 +175,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_marked_routes_desc),
             url = "https://wiki.openstreetmap.org/wiki/Tag:route%3Dhiking",
             icon = Icons.Rounded.Explore,
-            iconTint = danskStiColors.warning
+            iconTint = danskStiColors.warning,
+            group = CreditGroup.PLACES
         ),
         DataCreditItem(
             title = "Danmarks Miljøportal",
@@ -166,7 +185,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_miljoportal_desc),
             url = "https://arealdata.miljoeportal.dk/",
             icon = Icons.Rounded.Forest,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.PLACES
         ),
         DataCreditItem(
             title = "BRouter",
@@ -175,7 +195,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_brouter_desc),
             url = "https://brouter.de/",
             icon = Icons.Rounded.Explore,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.ROUTING
         ),
         DataCreditItem(
             title = "Photon (Komoot)",
@@ -184,7 +205,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_photon_desc),
             url = "https://photon.komoot.io/",
             icon = Icons.Rounded.Map,
-            iconTint = danskStiColors.plannedRoute
+            iconTint = danskStiColors.plannedRoute,
+            group = CreditGroup.ROUTING
         ),
         DataCreditItem(
             title = stringResource(R.string.credit_wikimedia_title),
@@ -193,7 +215,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_wikimedia_desc),
             url = "https://commons.wikimedia.org/",
             icon = Icons.Rounded.Landscape,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.MEDIA
         ),
         DataCreditItem(
             title = "Natural Earth",
@@ -202,7 +225,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_natural_earth_desc),
             url = "https://www.naturalearthdata.com/",
             icon = Icons.Rounded.Map,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.MAPS
         ),
         DataCreditItem(
             title = "Figtree",
@@ -211,7 +235,8 @@ fun DataCreditsScreen(
             description = stringResource(R.string.credit_figtree_desc),
             url = "https://github.com/erikdkennedy/figtree",
             icon = Icons.Rounded.TextFields,
-            iconTint = colorScheme.primary
+            iconTint = colorScheme.primary,
+            group = CreditGroup.MEDIA
         )
     )
     val noBrowserText = stringResource(R.string.error_no_browser_found)
@@ -272,7 +297,18 @@ fun DataCreditsScreen(
                 )
             }
 
-            items(credits) { credit ->
+            // Polish P4: one heading per group, in a fixed order
+            credits.groupBy { it.group }.toSortedMap(compareBy { it.ordinal }).forEach { (group, groupCredits) ->
+            item(key = "credit_group_${group.name}") {
+                Text(
+                    text = stringResource(group.titleRes),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.stiHeading().padding(top = 8.dp).testTag("credit_group_${group.name.lowercase()}")
+                )
+            }
+            items(groupCredits) { credit ->
                 Card(
                     shape = com.example.ui.theme.CardShape,
                     colors = CardDefaults.cardColors(
@@ -383,6 +419,7 @@ fun DataCreditsScreen(
                         }
                     }
                 }
+            }
             }
 
             item {

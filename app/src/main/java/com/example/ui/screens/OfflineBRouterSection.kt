@@ -145,8 +145,8 @@ internal fun OfflineBRouterDenmarkCard(
                     ) {
                         Text(
                             text = if (brouterState.currentSegmentName.isNotBlank())
-                                "Henter ${brouterState.currentSegmentName}..."
-                            else "Henter rutedata...",
+                                stringResource(R.string.brouter_downloading_segment_fmt, brouterState.currentSegmentName)
+                            else stringResource(R.string.brouter_downloading_generic),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -262,7 +262,7 @@ internal fun OfflineBRouterDenmarkCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = stringResource(R.string.ui_offlinetrailsscreen_hent_kun_via_wi_fi_89),
+                            text = stringResource(R.string.downloads_wifi_only),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )

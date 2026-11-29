@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import androidx.compose.foundation.horizontalScroll
 import com.example.ui.theme.horizontalFadingEdges
 import androidx.compose.foundation.layout.Arrangement
@@ -142,7 +143,8 @@ fun ExploreFilterRow(
             DropdownMenu(expanded = showRegionMenu, onDismissRequest = { showRegionMenu = false }) {
                 REGIONS.forEach { reg ->
                     DropdownMenuItem(
-                        text = { Text(reg) },
+                        // Polish P4: "Alle" is the key for no region; it is shown in the app's language
+                        text = { Text(if (reg == "Alle") stringResource(R.string.explore_overnight_all) else reg) },
                         onClick = {
                             viewModel.setSelectedRegion(if (reg == "Alle") null else reg)
                             showRegionMenu = false
@@ -251,7 +253,7 @@ fun ExploreFilterRow(
                     Text(
                         stringResource(R.string.explore_filters),
                         style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.stiHeading().weight(1f)
                     )
                     TextButton(
                         onClick = hapticClick { viewModel.resetSheetFilters() },

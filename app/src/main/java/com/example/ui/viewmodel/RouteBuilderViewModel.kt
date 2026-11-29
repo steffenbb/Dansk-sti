@@ -573,7 +573,7 @@ class RouteBuilderViewModel(application: Application) : AndroidViewModel(applica
                 lng = startProj.lng,
                 role = WaypointRole.START,
                 legModeToNext = LegMode.TRAIL,
-                name = if (startKm > 0.1) String.format(Locale.GERMAN, "Start (km %.1f)", startKm) else "${trail.name} Start",
+                name = if (startKm > 0.1) plannerText(com.example.R.string.wp_name_start_km_fmt, plannerKm(startKm)) else plannerText(com.example.R.string.wp_name_trail_start_fmt, trail.name),
                 trailKm = startKm
             )
             val endWp = RouteWaypoint(
@@ -582,7 +582,7 @@ class RouteBuilderViewModel(application: Application) : AndroidViewModel(applica
                 lng = endProj.lng,
                 role = WaypointRole.END,
                 legModeToNext = LegMode.TRAIL,
-                name = if (endKm < totalKm - 0.1) String.format(Locale.GERMAN, "Slut (km %.1f)", endKm) else "${trail.name} Slut",
+                name = if (endKm < totalKm - 0.1) plannerText(com.example.R.string.wp_name_end_km_fmt, plannerKm(endKm)) else plannerText(com.example.R.string.wp_name_trail_end_fmt, trail.name),
                 trailKm = endKm
             )
 
@@ -601,7 +601,7 @@ class RouteBuilderViewModel(application: Application) : AndroidViewModel(applica
                                     lng = stagePt.lng,
                                     role = WaypointRole.OVERNIGHT,
                                     legModeToNext = LegMode.TRAIL,
-                                    name = stage.stopName.ifBlank { "Overnatning Dag ${stage.dayNumber}" },
+                                    name = stage.stopName.ifBlank { plannerText(com.example.R.string.wp_name_overnight_day_fmt, stage.dayNumber) },
                                     linkedPoiId = stage.spotId,
                                     trailKm = stageKm
                                 )

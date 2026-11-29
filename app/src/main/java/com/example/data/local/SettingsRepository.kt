@@ -182,7 +182,7 @@ data class AppSettings(
     val voiceGuidance: Boolean = false,
     val plannerCoachMarksSeen: Boolean = false,
     val hasSeenHowToGuide: Boolean = false,
-    val offlineDownloadsWifiOnly: Boolean = false,
+    val offlineDownloadsWifiOnly: Boolean = true,
     val watchTurnCuesEnabled: Boolean = true,
     val rainAlertEnabled: Boolean = true,
     val geofaBookingBackfillV28Done: Boolean = false,
@@ -306,7 +306,7 @@ class SettingsRepository(context: Context) {
         var cachedHasSeenHowToGuide: Boolean = false
 
         @Volatile
-        var cachedOfflineDownloadsWifiOnly: Boolean = false
+        var cachedOfflineDownloadsWifiOnly: Boolean = true // Polish P4: large downloads wait for Wi-Fi unless the user allows mobile data
 
         @Volatile
         private var lastInitializedContextId: Int = 0

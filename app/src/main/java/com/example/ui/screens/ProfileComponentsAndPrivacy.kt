@@ -1,5 +1,11 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Surface
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.Place
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -237,13 +243,14 @@ fun PrivacyScreen(
         onBack()
     }
 
+    // Polish P4: each service leads with what it is used for; the host names follow as small print
     val services = listOf(
-        stringResource(R.string.privacy_service_brouter_title) to stringResource(R.string.privacy_service_brouter_desc),
-        stringResource(R.string.privacy_service_overpass_title) to stringResource(R.string.privacy_service_overpass_desc),
-        stringResource(R.string.privacy_service_openmeteo_title) to stringResource(R.string.privacy_service_openmeteo_desc),
-        stringResource(R.string.privacy_service_dataforsyningen_title) to stringResource(R.string.privacy_service_dataforsyningen_desc),
-        stringResource(R.string.privacy_service_tiles_title) to stringResource(R.string.privacy_service_tiles_desc),
-        stringResource(R.string.privacy_service_wikimedia_title) to stringResource(R.string.privacy_service_wikimedia_desc)
+        PrivacyService(Icons.Rounded.Route, stringResource(R.string.privacy_service_brouter_purpose), stringResource(R.string.privacy_service_brouter_title), stringResource(R.string.privacy_service_brouter_desc)),
+        PrivacyService(Icons.Rounded.Place, stringResource(R.string.privacy_service_overpass_purpose), stringResource(R.string.privacy_service_overpass_title), stringResource(R.string.privacy_service_overpass_desc)),
+        PrivacyService(Icons.Rounded.WbSunny, stringResource(R.string.privacy_service_openmeteo_purpose), stringResource(R.string.privacy_service_openmeteo_title), stringResource(R.string.privacy_service_openmeteo_desc)),
+        PrivacyService(Icons.Rounded.Map, stringResource(R.string.privacy_service_dataforsyningen_purpose), stringResource(R.string.privacy_service_dataforsyningen_title), stringResource(R.string.privacy_service_dataforsyningen_desc)),
+        PrivacyService(Icons.Rounded.Layers, stringResource(R.string.privacy_service_tiles_purpose), stringResource(R.string.privacy_service_tiles_title), stringResource(R.string.privacy_service_tiles_desc)),
+        PrivacyService(Icons.Rounded.PhotoCamera, stringResource(R.string.privacy_service_wikimedia_purpose), stringResource(R.string.privacy_service_wikimedia_title), stringResource(R.string.privacy_service_wikimedia_desc))
     )
 
     Scaffold(
@@ -345,7 +352,9 @@ fun PrivacyScreen(
             }
 
             items(services.size) { index ->
-                val (serviceName, serviceDesc) = services[index]
+                val service = services[index]
+                val serviceName = service.host
+                val serviceDesc = service.description
                 Card(
                     shape = CardShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -358,12 +367,27 @@ fun PrivacyScreen(
                         modifier = Modifier.padding(Spacing.s4),
                         verticalArrangement = Arrangement.spacedBy(Spacing.s1)
                     ) {
-                        Text(
-                            text = serviceName,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Surface(shape = androidx.compose.foundation.shape.CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(36.dp)) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(service.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
+                                }
+                            }
+                            Spacer(modifier = Modifier.width(Spacing.s3))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = service.purpose,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = serviceName,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                         Text(
                             text = serviceDesc,
                             style = MaterialTheme.typography.bodyMedium,
@@ -461,7 +485,7 @@ internal fun ProfileStorageSectionCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.storage_wifi_only_downloads),
+                text = stringResource(R.string.downloads_wifi_only),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,

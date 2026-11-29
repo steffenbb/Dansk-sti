@@ -133,8 +133,19 @@ class SavedViewModel(application: Application) : AndroidViewModel(application) {
             }
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
-    private val _brouterWifiOnly = MutableStateFlow(storageManager.isWifiOnlyDefault())
+    // Polish P4: one "large downloads over Wi-Fi only" setting for maps and route data, kept in the
+    // app settings and mirrored to the route engine's own preference
+    private val downloadSettings get() = DanskStiApp.getSettingsRepository(app)
+    private val _brouterWifiOnly = MutableStateFlow(downloadSettings.currentSettingsSnapshot().offlineDownloadsWifiOnly)
     private val _brouterDiskStateTrigger = MutableStateFlow(System.currentTimeMillis())
+    init {
+        viewModelScope.launch {
+            downloadSettings.offlineDownloadsWifiOnlyFlow.collect { wifiOnly ->
+                _brouterWifiOnly.value = wifiOnly
+                storageManager.setWifiOnlyDefault(wifiOnly)
+            }
+        }
+    }
 
     private fun buildCurrentBRouterState(
         workInfos: List<WorkInfo> = emptyList(),
@@ -226,6 +237,7 @@ class SavedViewModel(application: Application) : AndroidViewModel(application) {
     fun setBRouterWifiOnly(enabled: Boolean) {
         _brouterWifiOnly.value = enabled
         storageManager.setWifiOnlyDefault(enabled)
+        viewModelScope.launch { downloadSettings.setOfflineDownloadsWifiOnly(enabled) }
     }
 
     fun downloadBRouterData() {

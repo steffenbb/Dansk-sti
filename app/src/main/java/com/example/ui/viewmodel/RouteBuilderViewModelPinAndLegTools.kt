@@ -24,7 +24,7 @@ fun RouteBuilderViewModel.insertViaPointOnLine(
 ) {
     val state = _uiState.value
     if (state.mode == PlannerMode.TRAIL && state.baseTrailSegments.isNotEmpty()) {
-        addStopOrDetour(lat, lng, WaypointRole.VIA, name ?: "Via", linkedPoiId)
+        addStopOrDetour(lat, lng, WaypointRole.VIA, name ?: plannerText(com.example.R.string.wp_name_via), linkedPoiId)
         return
     }
 

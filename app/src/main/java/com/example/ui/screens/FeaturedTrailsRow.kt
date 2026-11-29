@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import com.example.ui.theme.springClickable
 import com.example.ui.theme.bleedHorizontally
 import androidx.compose.foundation.BorderStroke
@@ -66,6 +67,7 @@ fun FeaturedTrailsSection(
     Column(modifier = modifier.fillMaxWidth().testTag("featured_trails_section"), verticalArrangement = Arrangement.spacedBy(Spacing.s2)) {
         Text(
             text = stringResource(R.string.explore_section_featured),
+            modifier = Modifier.stiHeading(),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface

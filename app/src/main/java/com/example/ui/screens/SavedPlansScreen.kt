@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import com.example.ui.theme.staggeredAppear
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -250,7 +251,7 @@ fun SavedPlansScreen(
                     text = stringResource(R.string.library_title),
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.stiHeading().weight(1f)
                 )
             }
             com.example.ui.components.OfflineBanner(visible = !isDeviceOnline)
@@ -556,7 +557,7 @@ fun SavedPlansScreen(
                                         )
                                         Spacer(modifier = Modifier.width(Spacing.s3))
                                         Text(
-                                            text = downloadProgressText.ifBlank { "Henter offline data..." },
+                                            text = downloadProgressText.ifBlank { stringResource(R.string.offline_downloading_generic) },
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer
                                         )

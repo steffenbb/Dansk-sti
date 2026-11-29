@@ -282,13 +282,7 @@ internal fun RouteBuilderViewModel.updateRouteStats(transform: ((RouteBuilderSta
     val travelHours = (stats.totalKm / speed) + (stats.ascentM / 10.0 / 60.0)
     val totalMinutes = (travelHours * 60).roundToInt()
 
-    val timeStr = if (totalMinutes >= 60) {
-        val h = totalMinutes / 60
-        val m = totalMinutes % 60
-        "ca. $h t $m min"
-    } else {
-        "ca. $totalMinutes min"
-    }
+    val timeStr = plannerDuration(totalMinutes)
 
     val isOffline = if (currentState.mode == PlannerMode.TRAIL && orderedLegs.all { it.legMode == LegMode.TRAIL }) {
         true

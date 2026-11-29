@@ -115,7 +115,8 @@ fun TrailHeroImage(hero: TrailHeroPhoto, modifier: Modifier = Modifier, collapse
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                // Polish P4: a taller touch area for the credit link (≈ 36 dp)
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp)
             )
         }
     }
@@ -132,7 +133,7 @@ fun TrailHeroToggleChip(showingPhoto: Boolean, onToggle: () -> Unit) {
             .clickable(onClick = com.example.ui.components.hapticClick { onToggle() })
             .testTag("trail_detail_hero_toggle")
     ) {
-        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = if (showingPhoto) Icons.Rounded.Map else Icons.Rounded.PhotoCamera,
                 contentDescription = null,

@@ -654,7 +654,6 @@
     <string name="trail_detail_osm_distance_fmt">Distance: %1$s</string>
     <string name="default_trail_name">Vandretur</string>
     <string name="share_current_location_message_fmt">Jeg vandrer på %1$s og befinder mig her:\nKort: https://maps.google.com/?q=%2$s,%3$s\nKoordinater: %2$s, %3$s\nDagens distance: %4$s km gået (Dag %5$d).\nSendt fra Dansk Sti</string>
-    <string name="storage_wifi_only_downloads">Kun på Wi-Fi (kortdownloads)</string>
     <string name="profile_voice_guidance_danish">Stemmeguidning (dansk oplæsning)</string>
     <string name="profile_danish_tts_missing_warning">Dansk stemme til oplæsning er ikke installeret på enheden. Installer dansk sprogpakke i systemindstillingerne.</string>
     <string name="profile_tts_fallback_to_danish_note">Stemmen for dit sprog er ikke installeret – vejledningen læses op på dansk</string>
@@ -753,7 +752,6 @@
     <string name="offline_type_custom_route">Rute</string>
     <string name="offline_type_plan">Turplan</string>
     <string name="offline_type_trail">Vandrerute</string>
-    <string name="offline_wifi_only_map_tiles">Kun på Wi-Fi (kortfliser)</string>
     <string name="packing_category_other">Andet</string>
     <string name="packing_copy_plan_subtitle_fmt">%1$s km · %2$s dage</string>
     <string name="packing_field_category">Kategori</string>
@@ -1625,4 +1623,38 @@
     <string name="kort_save_point_saved_fmt">Punkt “%1$s” gemt i Mine ture</string>
     <string name="undo_item_photo_fmt">Foto (%1$s)</string>
     <string name="undo_item_day_fmt">Dag %1$d</string>
+    <string name="wp_name_start">Start</string>
+    <string name="wp_name_start_km_fmt">Start (km %1$s)</string>
+    <string name="wp_name_end_km_fmt">Slut (km %1$s)</string>
+    <string name="wp_name_trail_start_fmt">%1$s Start</string>
+    <string name="wp_name_trail_end_fmt">%1$s Slut</string>
+    <string name="wp_name_overnight">Overnatning</string>
+    <string name="wp_name_overnight_km_fmt">Overnatning (km %1$s)</string>
+    <string name="wp_name_overnight_day_fmt">Overnatning Dag %1$d</string>
+    <string name="wp_name_stage_end_day_fmt">Etapeslut Dag %1$d</string>
+    <string name="wp_name_stage_end_day_km_fmt">Etapeslut Dag %1$d (km %2$s)</string>
+    <string name="wp_name_via">Via</string>
+    <string name="wp_name_detour">Omvejspunkt</string>
+    <string name="wp_name_stop">Stop</string>
+    <string name="wp_name_point_km_fmt">Punkt (km %1$s)</string>
+    <string name="planner_time_estimate_h_m_fmt">ca. %1$d t %2$d min</string>
+    <string name="planner_time_estimate_m_fmt">ca. %1$d min</string>
+    <string name="brouter_downloading_segment_fmt">Henter %1$s …</string>
+    <string name="brouter_downloading_generic">Henter rutedata …</string>
+    <string name="offline_downloading_generic">Henter offline-data …</string>
+    <string name="nav_next_shop_fallback">Indkøb</string>
+    <string name="marked_route_save_failed_fmt">Kunne ikke gemme ruten. %1$s</string>
+    <string name="compass_points_csv">N,NØ,Ø,SØ,S,SV,V,NV</string>
+    <string name="downloads_wifi_only">Store downloads kun via Wi-Fi</string>
+    <string name="privacy_service_brouter_purpose">Ruteberegning</string>
+    <string name="privacy_service_overpass_purpose">Stier og steder fra OpenStreetMap</string>
+    <string name="privacy_service_openmeteo_purpose">Vejr, solnedgang og højder</string>
+    <string name="privacy_service_dataforsyningen_purpose">Danske kort, luftfoto og højdemodel</string>
+    <string name="privacy_service_tiles_purpose">Kortbilleder</string>
+    <string name="privacy_service_wikimedia_purpose">Rutefotos</string>
+    <string name="credit_group_maps">Kort</string>
+    <string name="credit_group_places">Stier, steder og natur</string>
+    <string name="credit_group_weather">Vejr, tidevand og højder</string>
+    <string name="credit_group_routing">Ruteberegning og søgning</string>
+    <string name="credit_group_media">Fotos og skrifttype</string>
 </resources>

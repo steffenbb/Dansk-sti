@@ -685,9 +685,11 @@ fun computeOffRouteDirectionOrArrow(
     mapMode: NavigationMapMode
 ): Pair<Float?, String> {
     val normalizedBearing = ((bearingToPointAhead % 360f) + 360f) % 360f
-    val compassLabels = arrayOf("N", "NØ", "Ø", "SØ", "S", "SV", "V", "NV")
+    // Polish P4: compass points and "mod …" in the app's language (N/NE/E… in English)
+    val compassLabels = (com.example.util.AppLocaleHelper.strOrNull(null, R.string.compass_points_csv) ?: "N,NØ,Ø,SØ,S,SV,V,NV").split(',')
     val sectorIndex = (((normalizedBearing + 22.5f) % 360f) / 45f).toInt().coerceIn(0, 7)
-    val textDirection = "mod ${compassLabels[sectorIndex]}"
+    val label = compassLabels.getOrElse(sectorIndex) { "" }
+    val textDirection = com.example.util.AppLocaleHelper.strOrNull(null, R.string.nav_direction_mod_format, label) ?: "mod $label"
     if (deviceHeadingDegrees == null || deviceHeadingDegrees.isNaN()) {
         return null to textDirection
     }

@@ -635,7 +635,6 @@ Karte: https://maps.google.com/?q=%2$s,%3$s
 Koordinaten: %2$s, %3$s
 Heutige Strecke: %4$s km gewandert (Tag %5$d).
 Gesendet von Dansk Sti</string>
-    <string name="storage_wifi_only_downloads">Nur über WLAN (Karten-Downloads)</string>
     <string name="profile_voice_guidance_danish">Sprachführung (gesprochene Abbiegehinweise)</string>
     <string name="profile_danish_tts_missing_warning">Dänische Sprachausgabe ist auf diesem Gerät nicht installiert. Installiere das dänische Sprachpaket in den Systemeinstellungen.</string>
     <string name="profile_tts_fallback_to_danish_note">Die Stimme für Ihre Sprache ist nicht installiert – Ansagen erfolgen auf Dänisch</string>
@@ -731,7 +730,6 @@ Gesendet von Dansk Sti</string>
     <string name="offline_type_custom_route">Route</string>
     <string name="offline_type_plan">Tourenplan</string>
     <string name="offline_type_trail">Wanderweg</string>
-    <string name="offline_wifi_only_map_tiles">Nur über WLAN (Kartenkacheln)</string>
     <string name="packing_category_other">Sonstiges</string>
     <string name="packing_copy_plan_subtitle_fmt">%1$s km · %2$s Tage</string>
     <string name="packing_field_category">Kategorie</string>
@@ -1603,4 +1601,38 @@ Gesendet von Dansk Sti</string>
     <string name="kort_save_point_saved_fmt">Punkt „%1$s“ in Meine Touren gespeichert</string>
     <string name="undo_item_photo_fmt">Foto (%1$s)</string>
     <string name="undo_item_day_fmt">Tag %1$d</string>
+    <string name="wp_name_start">Start</string>
+    <string name="wp_name_start_km_fmt">Start (km %1$s)</string>
+    <string name="wp_name_end_km_fmt">Ziel (km %1$s)</string>
+    <string name="wp_name_trail_start_fmt">%1$s Start</string>
+    <string name="wp_name_trail_end_fmt">%1$s Ziel</string>
+    <string name="wp_name_overnight">Übernachtung</string>
+    <string name="wp_name_overnight_km_fmt">Übernachtung (km %1$s)</string>
+    <string name="wp_name_overnight_day_fmt">Übernachtung Tag %1$d</string>
+    <string name="wp_name_stage_end_day_fmt">Etappenende Tag %1$d</string>
+    <string name="wp_name_stage_end_day_km_fmt">Etappenende Tag %1$d (km %2$s)</string>
+    <string name="wp_name_via">Via</string>
+    <string name="wp_name_detour">Umwegpunkt</string>
+    <string name="wp_name_stop">Halt</string>
+    <string name="wp_name_point_km_fmt">Punkt (km %1$s)</string>
+    <string name="planner_time_estimate_h_m_fmt">ca. %1$d Std. %2$d Min.</string>
+    <string name="planner_time_estimate_m_fmt">ca. %1$d Min.</string>
+    <string name="brouter_downloading_segment_fmt">%1$s wird geladen …</string>
+    <string name="brouter_downloading_generic">Routendaten werden geladen …</string>
+    <string name="offline_downloading_generic">Offline-Daten werden geladen …</string>
+    <string name="nav_next_shop_fallback">Einkaufen</string>
+    <string name="marked_route_save_failed_fmt">Die Route konnte nicht gespeichert werden. %1$s</string>
+    <string name="compass_points_csv">N,NO,O,SO,S,SW,W,NW</string>
+    <string name="downloads_wifi_only">Große Downloads nur über WLAN</string>
+    <string name="privacy_service_brouter_purpose">Routenberechnung</string>
+    <string name="privacy_service_overpass_purpose">Wege und Orte aus OpenStreetMap</string>
+    <string name="privacy_service_openmeteo_purpose">Wetter, Sonnenuntergang und Höhen</string>
+    <string name="privacy_service_dataforsyningen_purpose">Dänische Karten, Luftbilder und Höhenmodell</string>
+    <string name="privacy_service_tiles_purpose">Kartenbilder</string>
+    <string name="privacy_service_wikimedia_purpose">Routenfotos</string>
+    <string name="credit_group_maps">Karten</string>
+    <string name="credit_group_places">Wege, Orte und Natur</string>
+    <string name="credit_group_weather">Wetter, Gezeiten und Höhen</string>
+    <string name="credit_group_routing">Routenberechnung und Suche</string>
+    <string name="credit_group_media">Fotos und Schrift</string>
 </resources>

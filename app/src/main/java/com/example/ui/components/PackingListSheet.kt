@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.stiHeading
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -169,6 +170,7 @@ fun PackingListContent(
                     )
                     Text(
                         text = stringResource(R.string.packing_list_title),
+                        modifier = Modifier.stiHeading(),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.stiHeading
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -218,7 +219,7 @@ fun ProfileScreen(
                 text = stringResource(R.string.profile_title),
                 style = MaterialTheme.typography.displayLarge,
                 color = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier.testTag("profile_screen_title")
+                modifier = Modifier.stiHeading().testTag("profile_screen_title")
             )
         }
 
