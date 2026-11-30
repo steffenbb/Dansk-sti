@@ -117,8 +117,8 @@
     <string name="privacy_service_overpass_desc">Modtager kortudsnit eller rutekorridorer ved opslag af vandreruter, shelters, vandposter, toiletter, indkøb, kollektiv trafik og adgangsforhold i OpenStreetMap. Ingen konto, annoncer eller sporing. Reserveserverne bruges kun, når hovedserveren ikke svarer. De modtager de samme kortudsnit som hovedserveren.</string>
     <string name="privacy_service_openmeteo_title">api.open-meteo.com</string>
     <string name="privacy_service_openmeteo_desc">Modtager koordinater langs ruten ved hentning af lokale vejrudsigter, solnedgangstider og terrænhøjder (Copernicus DEM).</string>
-    <string name="privacy_service_dataforsyningen_title">api.dataforsyningen.dk</string>
-    <string name="privacy_service_dataforsyningen_desc">Modtager kortudsnit (bounding box) ved visning og offline-download af Skærmkortet, GeoDanmark Luftfoto og Danmarks Højdemodel (DHM).</string>
+    <string name="privacy_service_dataforsyningen_title">wms.datafordeler.dk</string>
+    <string name="privacy_service_dataforsyningen_desc">Modtager kortudsnit (bounding box) ved visning og offline-download af Skærmkortet, GeoDanmark Luftfoto og Danmarks Højdemodel (DHM) fra Datafordeleren.</string>
     <string name="privacy_service_tiles_title">Kortfliseudbyderen (tile provider)</string>
     <string name="privacy_service_tiles_desc">Den valgte kortfliseudbyder (Dataforsyningen, Thunderforest Outdoors, OpenTopoMap eller OpenStreetMap) modtager kortflise-koordinater (zoom, x, y) for det viste kortområde.</string>
 

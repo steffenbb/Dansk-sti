@@ -50,6 +50,9 @@ data class StorageCheckResult(
 )
 
 object OfflineDownloadManager {
+    /** Tiles probed by [measureAverageTileSize]. */
+    const val MEASURE_SAMPLE_TILES = 6
+
 
     const val MAX_PROVIDER_ALLOWED_TILES = 15000
     const val MAX_AREA_DOWNLOAD_TILES = 15000
@@ -361,8 +364,11 @@ object OfflineDownloadManager {
      * Measures the real average tile size from the first 20 tiles.
      */
     suspend fun measureAverageTileSize(tiles: List<Long>): Long = withContext(Dispatchers.IO) {
-        val sampleTiles = tiles.take(20)
+        // A handful of real tiles is enough for an average and keeps the "Hent offline" dialog quick
+        val sampleTiles = tiles.take(MEASURE_SAMPLE_TILES)
         if (sampleTiles.isEmpty()) return@withContext 10240L // Default ~10 KB
+        // Without a map key every probe is refused; use the typical size instead of waiting on refusals
+        if (!DanskStiTileSourceHelper.hasValidKey) return@withContext 10480L
 
         val tileSource = DanskStiTileSource.instance
         var measuredCount = 0
@@ -380,6 +386,8 @@ object OfflineDownloadManager {
                     setRequestProperty("User-Agent", com.example.util.network.NetworkConstants.USER_AGENT)
                 }
 
+                // Only a served tile counts: an error body (401/403/404) is not a tile size
+                if (conn.responseCode != 200) continue
                 val contentLength = conn.contentLengthLong
                 if (contentLength > 0) {
                     totalBytes += contentLength

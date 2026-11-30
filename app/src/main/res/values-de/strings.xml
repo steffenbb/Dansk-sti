@@ -99,8 +99,8 @@
     <string name="privacy_service_overpass_desc">Empfängt Kartenausschnitte oder Routenkorridore bei der Abfrage von Wanderwegen, Sheltern, Wasserstellen, Toiletten, Einkaufsmöglichkeiten, ÖPNV und Zugangsregeln in OpenStreetMap. Kein Konto, keine Werbung, kein Tracking.</string>
     <string name="privacy_service_openmeteo_title">api.open-meteo.com</string>
     <string name="privacy_service_openmeteo_desc">Empfängt Koordinaten entlang der Route beim Abruf lokaler Wettervorhersagen, Sonnenuntergangszeiten und Geländehöhen (Copernicus DEM).</string>
-    <string name="privacy_service_dataforsyningen_title">api.dataforsyningen.dk</string>
-    <string name="privacy_service_dataforsyningen_desc">Empfängt Kartenausschnitte (Bounding Box) bei der Anzeige und beim Offline-Download von Skærmkortet, GeoDanmark Luftbildern und Dänemarks Höhenmodell (DHM).</string>
+    <string name="privacy_service_dataforsyningen_title">wms.datafordeler.dk</string>
+    <string name="privacy_service_dataforsyningen_desc">Empfängt Kartenausschnitte (Bounding Box) bei der Anzeige und beim Offline-Download von Skærmkortet, GeoDanmark Luftbildern und Dänemarks Höhenmodell (DHM) von Datafordeleren.</string>
     <string name="privacy_service_tiles_title">Kartenkachel-Anbieter (Tile Provider)</string>
     <string name="privacy_service_tiles_desc">Der gewählte Kartenkachel-Anbieter (Dataforsyningen, Thunderforest Outdoors, OpenTopoMap oder OpenStreetMap) empfängt Kachelkoordinaten (Zoom, x, y) für den angezeigten Kartenbereich.</string>
     <string name="location_permission_required_title">Standortberechtigung erforderlich</string>

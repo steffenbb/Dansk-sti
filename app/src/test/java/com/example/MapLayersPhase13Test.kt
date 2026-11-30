@@ -93,11 +93,11 @@ class MapLayersPhase13Test {
         val tileIndex = org.osmdroid.util.MapTileIndex.getTileIndex(12, 2170, 1290)
         val url = luftfotoSource.getTileURLString(tileIndex)
 
-        assertTrue("URL must point to Dataforsyningen ortofoto endpoint", url.startsWith("https://api.dataforsyningen.dk/orto_foraar_DAF"))
+        assertTrue("URL must point to the Datafordeler ortofoto endpoint", url.startsWith("https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS"))
         assertTrue("Must use WMS 1.1.1 or 1.3.0", url.contains("SERVICE=WMS"))
         assertTrue("Must specify layer orto_foraar", url.contains("LAYERS=orto_foraar"))
         assertTrue("Must request Web Mercator EPSG:3857", url.contains("SRS=EPSG:3857"))
-        assertTrue("Must include API token parameter", url.contains("token=test_api_key_123"))
+        assertTrue("Must include the Datafordeler apikey parameter", url.contains("apikey=test_api_key_123"))
         assertTrue("Must have BBOX parameter", url.contains("BBOX="))
     }
 

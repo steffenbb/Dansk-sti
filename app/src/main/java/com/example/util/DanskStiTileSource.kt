@@ -60,6 +60,27 @@ import kotlin.math.roundToInt
 /**
  * Result of parsing Skærmkortet WMS GetCapabilities.
  */
+/**
+ * Datafordeleren WMS endpoints (Klimadatastyrelsen). Since Dataforsyningen's move to a new platform
+ * on 30 Nov 2026 the old api.dataforsyningen.dk "_DAF" forwards no longer serve these maps; Datafordeleren
+ * serves the same layers directly. The key goes in the URL as `apikey=`.
+ */
+object DatafordelerEndpoints {
+    const val HOST = "https://wms.datafordeler.dk"
+    const val SKAERMKORT = "$HOST/DKskaermkort/topo_skaermkort/1.0.0/wms"
+    const val ORTOFOTO_FORAAR = "$HOST/GeoDanmarkOrto/orto_foraar/1.0.0/WMS"
+    const val DHM = "$HOST/DHMNedboer/dhm/1.0.0/wms"
+
+    /** GetMap in Web Mercator for one 256 px tile. */
+    fun getMapUrl(endpoint: String, layer: String, format: String, transparent: Boolean, bbox: String, apiKey: String): String =
+        "$endpoint?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=$format" +
+            (if (transparent) "&TRANSPARENT=TRUE" else "") +
+            "&LAYERS=$layer&STYLES=&WIDTH=256&HEIGHT=256&SRS=EPSG:3857&BBOX=$bbox&apikey=$apiKey"
+
+    fun capabilitiesUrl(endpoint: String, apiKey: String): String =
+        "$endpoint?SERVICE=WMS&REQUEST=GetCapabilities&apikey=$apiKey"
+}
+
 data class SkaermkortCapabilities(
     val allLayerNames: List<String>,
     val mutedOrGreyLayerName: String?,
@@ -67,7 +88,7 @@ data class SkaermkortCapabilities(
 )
 
 /**
- * Result of parsing Dataforsyningen DHM ("dhm" / "dhm_DAF") WMS GetCapabilities.
+ * Result of parsing the DHM WMS GetCapabilities (Datafordeleren DHMNedboer/dhm).
  */
 data class DhmCapabilities(
     val serviceEndpoint: String,
@@ -97,12 +118,12 @@ class DanskStiTileSource(
     18,
     256,
     ".jpg",
-    arrayOf("https://api.dataforsyningen.dk/topo_skaermkort_DAF")
+    arrayOf(DatafordelerEndpoints.SKAERMKORT)
 ) {
 
     override fun getTileURLString(pMapTileIndex: Long): String {
         val bbox = DanskStiTileSourceHelper.computeWebMercatorBbox(pMapTileIndex)
-        return "https://api.dataforsyningen.dk/topo_skaermkort_DAF?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=$wmsLayerName&STYLES=&WIDTH=256&HEIGHT=256&SRS=EPSG:3857&BBOX=$bbox&token=$apiKey"
+        return DatafordelerEndpoints.getMapUrl(DatafordelerEndpoints.SKAERMKORT, wmsLayerName, "image/jpeg", false, bbox, apiKey)
     }
 
     override fun getDrawable(aFilePath: String?): Drawable? {
@@ -278,7 +299,7 @@ class DanskStiLuftfotoTileSource(
     19,
     256,
     ".jpg",
-    arrayOf("https://api.dataforsyningen.dk/orto_foraar_DAF")
+    arrayOf(DatafordelerEndpoints.ORTOFOTO_FORAAR)
 ) {
     init {
         DLog.run { i("DanskStiTileSource", "Initialized GeoDanmark Ortofoto WMS in EPSG:3857 (layer=orto_foraar)") }
@@ -286,7 +307,7 @@ class DanskStiLuftfotoTileSource(
 
     override fun getTileURLString(pMapTileIndex: Long): String {
         val bbox = DanskStiTileSourceHelper.computeWebMercatorBbox(pMapTileIndex)
-        return "https://api.dataforsyningen.dk/orto_foraar_DAF?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=orto_foraar&STYLES=&WIDTH=256&HEIGHT=256&SRS=EPSG:3857&BBOX=$bbox&token=$apiKey"
+        return DatafordelerEndpoints.getMapUrl(DatafordelerEndpoints.ORTOFOTO_FORAAR, "orto_foraar", "image/jpeg", false, bbox, apiKey)
     }
 }
 
@@ -298,7 +319,7 @@ class DanskStiLuftfotoTileSource(
 class DanskStiDhmHillshadeTileSource(
     private val apiKey: String,
     val layerName: String = "dhm_terraen_skyggekort",
-    val serviceEndpoint: String = "https://api.dataforsyningen.dk/dhm_DAF"
+    val serviceEndpoint: String = DatafordelerEndpoints.DHM
 ) : OnlineTileSourceBase(
     "DanskSti_DHM_Hillshade",
     7,
@@ -309,7 +330,7 @@ class DanskStiDhmHillshadeTileSource(
 ) {
     override fun getTileURLString(pMapTileIndex: Long): String {
         val bbox = DanskStiTileSourceHelper.computeWebMercatorBbox(pMapTileIndex)
-        return "$serviceEndpoint?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=$layerName&STYLES=&WIDTH=256&HEIGHT=256&SRS=EPSG:3857&BBOX=$bbox&token=$apiKey"
+        return DatafordelerEndpoints.getMapUrl(serviceEndpoint, layerName, "image/png", true, bbox, apiKey)
     }
 
     override fun getDrawable(aFilePath: String?): Drawable? {
@@ -355,7 +376,7 @@ class DanskStiDhmHillshadeTileSource(
 class DanskStiDhmContourTileSource(
     private val apiKey: String,
     val layerName: String = "dhm_kurve_traditionel",
-    val serviceEndpoint: String = "https://api.dataforsyningen.dk/dhm_DAF"
+    val serviceEndpoint: String = DatafordelerEndpoints.DHM
 ) : OnlineTileSourceBase(
     "DanskSti_DHM_Contours",
     14,
@@ -366,7 +387,7 @@ class DanskStiDhmContourTileSource(
 ) {
     override fun getTileURLString(pMapTileIndex: Long): String {
         val bbox = DanskStiTileSourceHelper.computeWebMercatorBbox(pMapTileIndex)
-        return "$serviceEndpoint?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=$layerName&STYLES=&WIDTH=256&HEIGHT=256&SRS=EPSG:3857&BBOX=$bbox&token=$apiKey"
+        return DatafordelerEndpoints.getMapUrl(serviceEndpoint, layerName, "image/png", true, bbox, apiKey)
     }
 }
 
@@ -668,15 +689,14 @@ object DanskStiTileSourceHelper {
             .build()
     }
 
+    /**
+     * The key for Datafordeleren's map services: DATAFORDELER_API_KEY from .env. The older names are
+     * still read as a fallback, so a build where the Datafordeler key was put in one of them works too.
+     */
     val sharedKey: String by lazy {
         try {
-            val dataKey = BuildConfig.DATAFORSYNINGEN_API_KEY
-            val skmKey = BuildConfig.SKM_API_KEY
-            when {
-                dataKey.isNotBlank() && dataKey != "DEFAULT_KEY" -> dataKey
-                skmKey.isNotBlank() && skmKey != "DEFAULT_KEY" -> skmKey
-                else -> ""
-            }
+            listOf(BuildConfig.DATAFORDELER_API_KEY, BuildConfig.DATAFORSYNINGEN_API_KEY, BuildConfig.SKM_API_KEY)
+                .firstOrNull { it.isNotBlank() && it != "DEFAULT_KEY" } ?: ""
         } catch (e: Throwable) {
             ""
         }
@@ -816,7 +836,7 @@ object DanskStiTileSourceHelper {
      */
     fun parseDhmCapabilitiesXml(
         xml: String,
-        serviceEndpoint: String = "https://api.dataforsyningen.dk/dhm_DAF"
+        serviceEndpoint: String = DatafordelerEndpoints.DHM
     ): DhmCapabilities {
         val layerNames = extractWmsLayerNames(xml)
         layerNames.forEach { name ->
@@ -897,43 +917,12 @@ object DanskStiTileSourceHelper {
         return result
     }
 
-    suspend fun fetchSkaermkortCapabilities(
-        apiKey: String = sharedKey,
-        client: OkHttpClient = httpClient
-    ): SkaermkortCapabilities? = withContext(Dispatchers.IO) {
-        if (apiKey.isBlank()) return@withContext null
-        val url = "https://api.dataforsyningen.dk/topo_skaermkort_DAF?SERVICE=WMS&REQUEST=GetCapabilities&token=$apiKey"
-        try {
-            val req = Request.Builder()
-                .url(url)
-                .header("User-Agent", com.example.util.network.NetworkConstants.USER_AGENT)
-                .get()
-                .build()
-            client.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) {
-                    Log.w(TAG, "Skærmkort GetCapabilities HTTP ${resp.code}")
-                    return@withContext null
-                }
-                val xml = resp.body?.string() ?: return@withContext null
-                parseSkaermkortCapabilitiesXml(xml)
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Skærmkort GetCapabilities failed: ${e.message}")
-            null
-        }
-    }
-
-    suspend fun fetchDhmCapabilities(
-        apiKey: String = sharedKey,
-        client: OkHttpClient = httpClient
-    ): DhmCapabilities? = withContext(Dispatchers.IO) {
-        if (apiKey.isBlank()) return@withContext null
-        val endpoints = listOf(
-            "https://api.dataforsyningen.dk/dhm_DAF",
-            "https://api.dataforsyningen.dk/dhm"
-        )
-        for (endpoint in endpoints) {
-            val url = "$endpoint?SERVICE=WMS&REQUEST=GetCapabilities&token=$apiKey"
+    /**
+     * GET with a short retry on 401: a newly created Datafordeler key is not known to all of
+     * Datafordeleren's servers for the first minutes, so a single refusal is not final.
+     */
+    private fun fetchCapabilitiesXml(url: String, client: OkHttpClient, label: String, attempts: Int = 3): String? {
+        repeat(attempts) { attempt ->
             try {
                 val req = Request.Builder()
                     .url(url)
@@ -943,16 +932,39 @@ object DanskStiTileSourceHelper {
                 client.newCall(req).execute().use { resp ->
                     if (resp.isSuccessful) {
                         val xml = resp.body?.string()
-                        if (!xml.isNullOrBlank() && xml.contains("<Layer", ignoreCase = true)) {
-                            return@withContext parseDhmCapabilitiesXml(xml, endpoint)
-                        }
+                        if (!xml.isNullOrBlank() && xml.contains("<Layer", ignoreCase = true)) return xml
+                    } else {
+                        Log.w(TAG, "$label GetCapabilities HTTP ${resp.code} (attempt ${attempt + 1})")
+                        if (resp.code != 401) return null
                     }
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "DHM GetCapabilities attempt failed: ${e.message}")
+                Log.w(TAG, "$label GetCapabilities failed: ${e.message}")
+                return null
             }
         }
-        null
+        return null
+    }
+
+    suspend fun fetchSkaermkortCapabilities(
+        apiKey: String = sharedKey,
+        client: OkHttpClient = httpClient
+    ): SkaermkortCapabilities? = withContext(Dispatchers.IO) {
+        if (apiKey.isBlank()) return@withContext null
+        val xml = fetchCapabilitiesXml(DatafordelerEndpoints.capabilitiesUrl(DatafordelerEndpoints.SKAERMKORT, apiKey), client, "Skærmkort")
+            ?: return@withContext null
+        parseSkaermkortCapabilitiesXml(xml)
+    }
+
+    suspend fun fetchDhmCapabilities(
+        apiKey: String = sharedKey,
+        client: OkHttpClient = httpClient
+    ): DhmCapabilities? = withContext(Dispatchers.IO) {
+        if (apiKey.isBlank()) return@withContext null
+        val endpoint = DatafordelerEndpoints.DHM
+        val xml = fetchCapabilitiesXml(DatafordelerEndpoints.capabilitiesUrl(endpoint, apiKey), client, "DHM")
+            ?: return@withContext null
+        parseDhmCapabilitiesXml(xml, endpoint)
     }
 
     fun ensureCapabilitiesLoadedAsync() {

@@ -99,8 +99,8 @@
     <string name="privacy_service_overpass_desc">Receives map bounding boxes or route corridors when looking up hiking trails, shelters, water taps, toilets, shops, public transit and access rules in OpenStreetMap. No account, ads or tracking.</string>
     <string name="privacy_service_openmeteo_title">api.open-meteo.com</string>
     <string name="privacy_service_openmeteo_desc">Receives coordinates along the route when fetching local weather forecasts, sunset times and terrain elevations (Copernicus DEM).</string>
-    <string name="privacy_service_dataforsyningen_title">api.dataforsyningen.dk</string>
-    <string name="privacy_service_dataforsyningen_desc">Receives map bounding boxes when viewing and downloading Skærmkortet, GeoDanmark Aerial Imagery and Denmark’s Elevation Model (DHM).</string>
+    <string name="privacy_service_dataforsyningen_title">wms.datafordeler.dk</string>
+    <string name="privacy_service_dataforsyningen_desc">Receives map bounding boxes when viewing and downloading Skærmkortet, GeoDanmark Aerial Imagery and Denmark’s Elevation Model (DHM) from Datafordeleren.</string>
     <string name="privacy_service_tiles_title">Map tile provider</string>
     <string name="privacy_service_tiles_desc">The selected map tile provider (Dataforsyningen, Thunderforest Outdoors, OpenTopoMap or OpenStreetMap) receives tile coordinates (zoom, x, y) for the visible map area.</string>
     <string name="location_permission_required_title">Location permission required</string>

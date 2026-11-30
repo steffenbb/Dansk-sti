@@ -153,12 +153,12 @@ class FixRound3Part3Test {
 
         val hsUrl = hillshade.getTileURLString(tileZoom13)
         val ctUrl = contour.getTileURLString(tileZoom16)
-        assertTrue(hsUrl.contains("dhm_DAF"))
+        assertTrue(hsUrl.startsWith("https://wms.datafordeler.dk/DHMNedboer/dhm/1.0.0/wms"))
         assertTrue(hsUrl.contains("LAYERS=dhm_terraen_skyggekort"))
         assertTrue(hsUrl.contains("TRANSPARENT=TRUE"))
         assertTrue(hsUrl.contains("FORMAT=image/png"))
 
-        assertTrue(ctUrl.contains("dhm_DAF"))
+        assertTrue(ctUrl.startsWith("https://wms.datafordeler.dk/DHMNedboer/dhm/1.0.0/wms"))
         assertTrue(ctUrl.contains("LAYERS=dhm_kurve_traditionel"))
         assertEquals(14, contour.minimumZoomLevel)
 
